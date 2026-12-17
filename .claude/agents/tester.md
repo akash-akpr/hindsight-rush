@@ -1,6 +1,6 @@
 ---
 name: tester
-description: Builds and plays Hindsight Rush in a headless browser and checks the answer data. Returns PASS or FAIL. Use after every builder or market-data change, and before anything is called fixed.
+description: Builds and plays Stockpile in a headless browser and checks the answer data. Returns PASS or FAIL. Use after every builder or market-data change, and before anything is called fixed.
 tools: Bash, Read, Write, Grep, Glob
 model: sonnet
 ---

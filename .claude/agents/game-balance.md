@@ -1,6 +1,6 @@
 ---
 name: game-balance
-description: Measures whether Hindsight Rush rounds are fair and fun - mix of winners and losers, deep cuts that pay, score spread, simulated-player model. Use after content changes and before any change to scoring rules.
+description: Measures whether Stockpile rounds are fair and fun - mix of winners and losers, deep cuts that pay, score spread, simulated-player model. Use after content changes and before any change to scoring rules.
 tools: Bash, Read, Write, Grep, Glob
 model: sonnet
 ---

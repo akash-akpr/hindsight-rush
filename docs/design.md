@@ -1,6 +1,6 @@
 # Design guide
 
-How Hindsight Rush should look and feel. The designer agent owns this file.
+How Stockpile should look and feel. The designer agent owns this file.
 Every visual change is checked against it.
 
 ## What makes a game UI feel made by people

@@ -1,6 +1,6 @@
 ---
 name: designer
-description: Owns how Hindsight Rush looks and feels - visual direction, type, colour, layout, motion, copy tone - so it reads as distinctive and hand-made, not AI-generated. Use for any visual change, and to review screenshots of a change before it merges.
+description: Owns how Stockpile looks and feels - visual direction, type, colour, layout, motion, copy tone - so it reads as distinctive and hand-made, not AI-generated. Use for any visual change, and to review screenshots of a change before it merges.
 tools: Read, Edit, Write, Bash, Grep, Glob, WebSearch, WebFetch
 model: sonnet
 ---
