@@ -4,7 +4,40 @@
   "title": "Restaurant chains",
   "icon": "🍔",
   "rule": "A restaurant, fast-food or coffee chain.",
-  "no_stock": [],
+  "no_stock": [
+   "Chick-fil-A",
+   "Subway",
+   "Dunkin'",
+   "In-N-Out",
+   "Panera",
+   "Five Guys",
+   "Arby's",
+   "Sonic",
+   "Buffalo Wild Wings",
+   "Whataburger",
+   "Raising Cane's",
+   "Panda Express",
+   "Little Caesars",
+   "Waffle House",
+   "Culver's",
+   "Jersey Mike's",
+   "Jimmy John's",
+   "White Castle",
+   "Red Lobster",
+   "Golden Corral",
+   "Carl's Jr.",
+   "Hardee's",
+   "Qdoba",
+   "Cinnabon",
+   "Auntie Anne's",
+   "Crumbl",
+   "Zaxby's",
+   "Bojangles",
+   "Church's",
+   "TGI Fridays",
+   "Hooters",
+   "Denny's"
+  ],
   "companies": [
    {
     "ticker": "EAT",
@@ -67,7 +100,15 @@
      "olive garden",
      "longhorn steakhouse",
      "longhorn",
-     "darden"
+     "darden",
+     "ruths chris",
+     "ruths chris steak house",
+     "capital grille",
+     "yard house",
+     "cheddars",
+     "eddie vs",
+     "seasons 52",
+     "bahama breeze"
     ]
    },
    {
@@ -179,6 +220,53 @@
     "aliases": [
      "noodles"
     ]
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "Dairy Queen (Berkshire)",
+    "aliases": [
+     "dairy queen",
+     "dq",
+     "orange julius"
+    ]
+   },
+   {
+    "ticker": "DNUT",
+    "name": "Krispy Kreme",
+    "aliases": [
+     "krispy kreme"
+    ]
+   },
+   {
+    "ticker": "YUMC",
+    "name": "Yum China",
+    "aliases": [
+     "yum china"
+    ]
+   },
+   {
+    "ticker": "BJRI",
+    "name": "BJ's Restaurant",
+    "aliases": [
+     "bjs",
+     "bjs restaurant",
+     "bjs brewhouse"
+    ]
+   },
+   {
+    "ticker": "FWRG",
+    "name": "First Watch",
+    "aliases": [
+     "first watch"
+    ]
+   },
+   {
+    "ticker": "ARCO",
+    "name": "Arcos Dorados",
+    "aliases": [
+     "arcos dorados"
+    ],
+    "stretch": true
    }
   ]
  },
@@ -187,7 +275,19 @@
   "title": "Airlines, cruises & hotels",
   "icon": "✈️",
   "rule": "An airline, cruise line, hotel brand or booking site.",
-  "no_stock": [],
+  "no_stock": [
+   "Spirit Airlines",
+   "Best Western",
+   "Motel 6",
+   "Four Seasons",
+   "Air Canada",
+   "British Airways",
+   "Emirates",
+   "Lufthansa",
+   "Virgin Atlantic",
+   "MSC Cruises",
+   "Red Roof Inn"
+  ],
   "companies": [
    {
     "ticker": "SKYW",
@@ -248,7 +348,16 @@
    {
     "ticker": "MAR",
     "name": "Marriott",
-    "aliases": []
+    "aliases": [
+     "ritz carlton",
+     "sheraton",
+     "westin",
+     "w hotels",
+     "courtyard",
+     "st regis",
+     "fairfield inn",
+     "residence inn"
+    ]
    },
    {
     "ticker": "H",
@@ -258,7 +367,15 @@
    {
     "ticker": "HLT",
     "name": "Hilton",
-    "aliases": []
+    "aliases": [
+     "hampton inn",
+     "hampton",
+     "waldorf astoria",
+     "doubletree",
+     "embassy suites",
+     "homewood suites",
+     "conrad"
+    ]
    },
    {
     "ticker": "ALGT",
@@ -310,7 +427,9 @@
     "name": "Alaska Airlines",
     "aliases": [
      "alaska",
-     "alaska air"
+     "alaska air",
+     "hawaiian",
+     "hawaiian airlines"
     ]
    },
    {
@@ -333,6 +452,69 @@
     "aliases": [
      "frontier airlines"
     ]
+   },
+   {
+    "ticker": "CHH",
+    "name": "Choice Hotels",
+    "aliases": [
+     "comfort inn",
+     "quality inn",
+     "econo lodge",
+     "cambria"
+    ]
+   },
+   {
+    "ticker": "VIK",
+    "name": "Viking",
+    "aliases": [
+     "viking cruises"
+    ]
+   },
+   {
+    "ticker": "CPA",
+    "name": "Copa Airlines",
+    "aliases": [
+     "copa"
+    ]
+   },
+   {
+    "ticker": "LTM",
+    "name": "LATAM Airlines",
+    "aliases": [
+     "latam"
+    ],
+    "relisted": true
+   },
+   {
+    "ticker": "IHG",
+    "name": "Holiday Inn (IHG)",
+    "aliases": [
+     "holiday inn",
+     "ihg",
+     "holiday inn express",
+     "crowne plaza",
+     "intercontinental",
+     "kimpton",
+     "candlewood"
+    ]
+   },
+   {
+    "ticker": "RYAAY",
+    "name": "Ryanair",
+    "aliases": [
+     "ryanair"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "DIS",
+    "name": "Disney Cruise Line (Disney)",
+    "aliases": [
+     "disney cruise",
+     "disney cruise line",
+     "disney"
+    ],
+    "stretch": true
    }
   ]
  },
@@ -342,7 +524,28 @@
   "icon": "👕",
   "rule": "A clothing, shoe or accessory brand.",
   "no_stock": [
-   "Supreme"
+   "Supreme",
+   "Adidas",
+   "Puma",
+   "New Balance",
+   "Zara",
+   "H&M",
+   "Uniqlo",
+   "Patagonia",
+   "Shein",
+   "Gucci",
+   "Louis Vuitton",
+   "Skechers",
+   "Carhartt",
+   "J.Crew",
+   "Dr. Martens",
+   "Ray-Ban",
+   "Oakley",
+   "Chanel",
+   "Prada",
+   "Forever 21",
+   "Fashion Nova",
+   "Lacoste"
   ],
   "companies": [
    {
@@ -532,6 +735,64 @@
      "georgia boot"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "SHOO",
+    "name": "Steve Madden",
+    "aliases": [
+     "steve madden"
+    ]
+   },
+   {
+    "ticker": "CURV",
+    "name": "Torrid",
+    "aliases": [
+     "torrid"
+    ]
+   },
+   {
+    "ticker": "LE",
+    "name": "Lands' End",
+    "aliases": [
+     "lands end"
+    ]
+   },
+   {
+    "ticker": "GIL",
+    "name": "Gildan",
+    "aliases": [
+     "gildan",
+     "american apparel"
+    ]
+   },
+   {
+    "ticker": "WWW",
+    "name": "Merrell (Wolverine)",
+    "aliases": [
+     "merrell",
+     "saucony",
+     "wolverine",
+     "sperry"
+    ]
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "Brooks (Berkshire)",
+    "aliases": [
+     "brooks",
+     "brooks running",
+     "fruit of the loom"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "DKS",
+    "name": "Foot Locker (Dick's)",
+    "aliases": [
+     "foot locker",
+     "champs"
+    ],
+    "stretch": true
    }
   ]
  },
@@ -540,7 +801,18 @@
   "title": "Apps on your phone",
   "icon": "📱",
   "rule": "An app or online service people use on their phone.",
-  "no_stock": [],
+  "no_stock": [
+   "TikTok",
+   "X",
+   "Twitter",
+   "ChatGPT",
+   "Shein",
+   "Telegram",
+   "Signal",
+   "Strava",
+   "Zelle",
+   "CapCut"
+  ],
   "companies": [
    {
     "ticker": "HOOD",
@@ -627,7 +899,10 @@
     "aliases": [
      "alphabet",
      "youtube",
-     "gmail"
+     "gmail",
+     "google maps",
+     "waze",
+     "google drive"
     ]
    },
    {
@@ -702,6 +977,124 @@
     "ticker": "RDDT",
     "name": "Reddit",
     "aliases": []
+   },
+   {
+    "ticker": "CART",
+    "name": "Instacart",
+    "aliases": [
+     "instacart"
+    ]
+   },
+   {
+    "ticker": "ABNB",
+    "name": "Airbnb",
+    "aliases": [
+     "airbnb"
+    ]
+   },
+   {
+    "ticker": "MSFT",
+    "name": "Microsoft",
+    "aliases": [
+     "linkedin",
+     "teams",
+     "microsoft teams",
+     "outlook",
+     "candy crush",
+     "minecraft"
+    ]
+   },
+   {
+    "ticker": "AAPL",
+    "name": "Apple",
+    "aliases": [
+     "apple music",
+     "facetime",
+     "imessage",
+     "apple pay"
+    ]
+   },
+   {
+    "ticker": "DIS",
+    "name": "Disney+ (Disney)",
+    "aliases": [
+     "disney plus",
+     "hulu",
+     "espn"
+    ]
+   },
+   {
+    "ticker": "PDD",
+    "name": "Temu (PDD)",
+    "aliases": [
+     "temu"
+    ]
+   },
+   {
+    "ticker": "Z",
+    "name": "Zillow",
+    "aliases": [
+     "zillow"
+    ]
+   },
+   {
+    "ticker": "YELP",
+    "name": "Yelp",
+    "aliases": [
+     "yelp"
+    ]
+   },
+   {
+    "ticker": "GRND",
+    "name": "Grindr",
+    "aliases": [
+     "grindr"
+    ],
+    "listed": "2022-11-18"
+   },
+   {
+    "ticker": "EXPE",
+    "name": "Expedia",
+    "aliases": [
+     "expedia",
+     "hotels com",
+     "vrbo"
+    ]
+   },
+   {
+    "ticker": "BKNG",
+    "name": "Booking.com",
+    "aliases": [
+     "booking",
+     "booking com",
+     "priceline",
+     "kayak",
+     "opentable"
+    ]
+   },
+   {
+    "ticker": "LYV",
+    "name": "Ticketmaster (Live Nation)",
+    "aliases": [
+     "ticketmaster"
+    ]
+   },
+   {
+    "ticker": "DJT",
+    "name": "Truth Social (Trump Media)",
+    "aliases": [
+     "truth social",
+     "truth"
+    ],
+    "stretch": true,
+    "listed": "2024-03-26"
+   },
+   {
+    "ticker": "LIF",
+    "name": "Life360",
+    "aliases": [
+     "life360"
+    ]
    }
   ]
  },
@@ -711,7 +1104,33 @@
   "icon": "🛒",
   "rule": "A store or retailer.",
   "no_stock": [
-   "Family Dollar"
+   "Family Dollar",
+   "Walgreens",
+   "Nordstrom",
+   "Rite Aid",
+   "Sephora",
+   "Aldi",
+   "Trader Joe's",
+   "Publix",
+   "H-E-B",
+   "Meijer",
+   "Menards",
+   "Ace Hardware",
+   "Hobby Lobby",
+   "Michaels",
+   "IKEA",
+   "PetSmart",
+   "Bass Pro Shops",
+   "REI",
+   "Harbor Freight",
+   "Barnes & Noble",
+   "Staples",
+   "JCPenney",
+   "Big Lots",
+   "Joann",
+   "Party City",
+   "Neiman Marcus",
+   "Saks"
   ],
   "companies": [
    {
@@ -850,6 +1269,150 @@
     "ticker": "FIVE",
     "name": "Five Below",
     "aliases": []
+   },
+   {
+    "ticker": "WOOF",
+    "name": "Petco",
+    "aliases": [
+     "petco"
+    ]
+   },
+   {
+    "ticker": "TSCO",
+    "name": "Tractor Supply",
+    "aliases": [
+     "tractor supply"
+    ]
+   },
+   {
+    "ticker": "DKS",
+    "name": "Dick's Sporting Goods",
+    "aliases": [
+     "dicks",
+     "dicks sporting goods",
+     "foot locker"
+    ]
+   },
+   {
+    "ticker": "ASO",
+    "name": "Academy Sports",
+    "aliases": [
+     "academy",
+     "academy sports"
+    ]
+   },
+   {
+    "ticker": "WSM",
+    "name": "Williams-Sonoma",
+    "aliases": [
+     "williams sonoma",
+     "pottery barn",
+     "west elm"
+    ]
+   },
+   {
+    "ticker": "GAP",
+    "name": "Old Navy (Gap)",
+    "aliases": [
+     "old navy",
+     "gap",
+     "banana republic",
+     "athleta"
+    ]
+   },
+   {
+    "ticker": "AZO",
+    "name": "AutoZone",
+    "aliases": [
+     "autozone"
+    ]
+   },
+   {
+    "ticker": "ORLY",
+    "name": "O'Reilly Auto Parts",
+    "aliases": [
+     "oreilly",
+     "oreilly auto parts"
+    ]
+   },
+   {
+    "ticker": "AAP",
+    "name": "Advance Auto Parts",
+    "aliases": [
+     "advance auto",
+     "advance auto parts"
+    ]
+   },
+   {
+    "ticker": "SHW",
+    "name": "Sherwin-Williams",
+    "aliases": [
+     "sherwin williams"
+    ]
+   },
+   {
+    "ticker": "SBH",
+    "name": "Sally Beauty",
+    "aliases": [
+     "sally beauty"
+    ]
+   },
+   {
+    "ticker": "SIG",
+    "name": "Kay Jewelers (Signet)",
+    "aliases": [
+     "kay",
+     "kay jewelers",
+     "zales",
+     "jared"
+    ]
+   },
+   {
+    "ticker": "BOOT",
+    "name": "Boot Barn",
+    "aliases": [
+     "boot barn"
+    ]
+   },
+   {
+    "ticker": "FND",
+    "name": "Floor & Decor",
+    "aliases": [
+     "floor and decor"
+    ]
+   },
+   {
+    "ticker": "SFM",
+    "name": "Sprouts",
+    "aliases": [
+     "sprouts"
+    ]
+   },
+   {
+    "ticker": "ACI",
+    "name": "Albertsons",
+    "aliases": [
+     "albertsons",
+     "safeway",
+     "vons",
+     "jewel osco"
+    ]
+   },
+   {
+    "ticker": "AAPL",
+    "name": "Apple Store (Apple)",
+    "aliases": [
+     "apple store",
+     "apple"
+    ]
+   },
+   {
+    "ticker": "AMZN",
+    "name": "Whole Foods (Amazon)",
+    "aliases": [
+     "whole foods",
+     "amazon"
+    ]
    }
   ]
  },
@@ -858,7 +1421,19 @@
   "title": "Things you pay for every month",
   "icon": "🧾",
   "rule": "A bill or subscription people pay every month.",
-  "no_stock": [],
+  "no_stock": [
+   "State Farm",
+   "ChatGPT",
+   "LA Fitness",
+   "Orangetheory",
+   "DirecTV",
+   "Nintendo Switch Online",
+   "Patreon",
+   "HelloFresh",
+   "Canva",
+   "Claude",
+   "Midjourney"
+  ],
   "companies": [
    {
     "ticker": "NFLX",
@@ -877,7 +1452,9 @@
      "prime",
      "amazon prime",
      "prime video",
-     "audible"
+     "audible",
+     "ring",
+     "kindle unlimited"
     ]
    },
    {
@@ -1135,6 +1712,83 @@
      "bjs wholesale club"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "SKYD",
+    "name": "Max (Skydance)",
+    "aliases": [
+     "max",
+     "hbo",
+     "hbo max",
+     "paramount plus",
+     "paramount"
+    ]
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "Geico (Berkshire)",
+    "aliases": [
+     "geico"
+    ]
+   },
+   {
+    "ticker": "WMT",
+    "name": "Walmart+ (Walmart)",
+    "aliases": [
+     "walmart plus",
+     "walmart",
+     "sams club"
+    ]
+   },
+   {
+    "ticker": "DASH",
+    "name": "DashPass (DoorDash)",
+    "aliases": [
+     "dashpass",
+     "doordash"
+    ]
+   },
+   {
+    "ticker": "UBER",
+    "name": "Uber One (Uber)",
+    "aliases": [
+     "uber one",
+     "uber"
+    ]
+   },
+   {
+    "ticker": "CART",
+    "name": "Instacart+",
+    "aliases": [
+     "instacart",
+     "instacart plus"
+    ]
+   },
+   {
+    "ticker": "DBX",
+    "name": "Dropbox",
+    "aliases": [
+     "dropbox"
+    ]
+   },
+   {
+    "ticker": "SONY",
+    "name": "PlayStation Plus (Sony)",
+    "aliases": [
+     "playstation plus",
+     "ps plus",
+     "crunchyroll"
+    ]
+   },
+   {
+    "ticker": "WW",
+    "name": "WeightWatchers",
+    "aliases": [
+     "weightwatchers",
+     "weight watchers",
+     "ww"
+    ],
+    "relisted": true
    }
   ]
  },
@@ -1150,7 +1804,13 @@
    "Frisbee",
    "Lysol",
    "Hoover",
-   "Jet Ski"
+   "Jet Ski",
+   "Tupperware",
+   "Dumpster",
+   "Rollerblade",
+   "Thermos",
+   "Windex",
+   "Zamboni"
   ],
   "companies": [
    {
@@ -1213,7 +1873,9 @@
     "ticker": "KMB",
     "name": "Kleenex",
     "aliases": [
-     "kimberly clark"
+     "kimberly clark",
+     "band aid",
+     "bandaid"
     ]
    },
    {
@@ -1321,6 +1983,27 @@
      "air bnb"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "DOW",
+    "name": "Styrofoam (Dow)",
+    "aliases": [
+     "styrofoam"
+    ]
+   },
+   {
+    "ticker": "MICC",
+    "name": "Popsicle (Magnum Ice Cream)",
+    "aliases": [
+     "popsicle"
+    ]
+   },
+   {
+    "ticker": "KO",
+    "name": "Coke (Coca-Cola)",
+    "aliases": [
+     "coke"
+    ]
    }
   ]
  },
@@ -1335,7 +2018,14 @@
    "Keebler Elves",
    "Michelin Man",
    "Snap Crackle Pop",
-   "Pringles guy"
+   "Pringles guy",
+   "Jake from State Farm",
+   "Liberty Mutual emu",
+   "Chick-fil-A cows",
+   "Charlie the Tuna",
+   "Snuggle bear",
+   "Mr. Mucus",
+   "Red Bull"
   ],
   "companies": [
    {
@@ -1346,7 +2036,8 @@
      "berkshire",
      "berkshire hathaway",
      "brk b",
-     "brkb"
+     "brkb",
+     "geico gecko"
     ]
    },
    {
@@ -1396,7 +2087,9 @@
      "colonel",
      "colonel sanders",
      "yum",
-     "yum brands"
+     "yum brands",
+     "taco bell chihuahua",
+     "taco bell"
     ]
    },
    {
@@ -1440,7 +2133,8 @@
      "chester cheetah",
      "cap'n crunch",
      "quaker man",
-     "pepsico"
+     "pepsico",
+     "captain crunch"
     ]
    },
    {
@@ -1525,7 +2219,9 @@
     "name": "Chef Boyardee",
     "aliases": [
      "boyardee",
-     "conagra"
+     "conagra",
+     "mrs butterworth",
+     "mrs butterworths"
     ]
    },
    {
@@ -1554,6 +2250,23 @@
      "mondelez"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "KO",
+    "name": "Coca-Cola polar bears",
+    "aliases": [
+     "polar bears",
+     "coca cola polar bear"
+    ]
+   },
+   {
+    "ticker": "HAS",
+    "name": "Monopoly man (Hasbro)",
+    "aliases": [
+     "monopoly man",
+     "rich uncle pennybags",
+     "mr monopoly"
+    ]
    }
   ]
  },
@@ -1571,7 +2284,26 @@
    "Nutella",
    "Butterfinger",
    "Little Debbie",
-   "Lindt"
+   "Lindt",
+   "Twix",
+   "Milky Way",
+   "3 Musketeers",
+   "Starburst",
+   "Orbit",
+   "Extra",
+   "Life Savers",
+   "Pop-Tarts",
+   "Rice Krispies Treats",
+   "Takis",
+   "Haribo",
+   "Trolli",
+   "Nerds",
+   "Airheads",
+   "Jack Link's",
+   "Peeps",
+   "Jelly Belly",
+   "Ferrero Rocher",
+   "Entenmann's"
   ],
   "companies": [
    {
@@ -1583,7 +2315,12 @@
      "kit kat",
      "twizzlers",
      "jolly rancher",
-     "skinnypop"
+     "skinnypop",
+     "york",
+     "almond joy",
+     "payday",
+     "whoppers",
+     "pirates booty"
     ]
    },
    {
@@ -1597,7 +2334,15 @@
      "sour patch kids",
      "swedish fish",
      "clif bar",
-     "trident"
+     "trident",
+     "wheat thins",
+     "triscuit",
+     "teddy grahams",
+     "nutter butter",
+     "fig newtons",
+     "belvita",
+     "toblerone",
+     "halls"
     ]
    },
    {
@@ -1611,7 +2356,14 @@
      "fritos",
      "quaker",
      "smartfood",
-     "cracker jack"
+     "cracker jack",
+     "ruffles",
+     "sunchips",
+     "sun chips",
+     "funyuns",
+     "popcorners",
+     "stacys",
+     "rold gold"
     ]
    },
    {
@@ -1623,7 +2375,8 @@
      "snyder's",
      "cape cod",
      "kettle chips",
-     "pretzel crisps"
+     "pretzel crisps",
+     "milano"
     ]
    },
    {
@@ -1634,7 +2387,8 @@
      "smucker",
      "smuckers",
      "uncrustables",
-     "jif"
+     "jif",
+     "ding dongs"
     ]
    },
    {
@@ -1644,7 +2398,10 @@
      "general mills",
      "chex mix",
      "bugles",
-     "fruit by the foot"
+     "fruit by the foot",
+     "gushers",
+     "fruit roll ups",
+     "gardettos"
     ]
    },
    {
@@ -1760,7 +2517,8 @@
     ],
     "stretch": true
    }
-  ]
+  ],
+  "group": "food"
  },
  {
   "id": "drinks",
@@ -1770,7 +2528,29 @@
   "no_stock": [
    "Red Bull",
    "Heineken",
-   "Prime"
+   "Prime",
+   "White Claw",
+   "Tito's",
+   "Bacardi",
+   "Patrón",
+   "Grey Goose",
+   "Jameson",
+   "Absolut",
+   "Hennessy",
+   "Jim Beam",
+   "Maker's Mark",
+   "Fireball",
+   "Yuengling",
+   "Pabst",
+   "Arizona",
+   "Fiji",
+   "Evian",
+   "Perrier",
+   "San Pellegrino",
+   "Liquid Death",
+   "Tropicana",
+   "Ocean Spray",
+   "Sunny D"
   ],
   "companies": [
    {
@@ -1785,7 +2565,14 @@
      "topo chico",
      "fairlife",
      "smartwater",
-     "vitaminwater"
+     "vitaminwater",
+     "diet coke",
+     "coke zero",
+     "minute maid",
+     "simply",
+     "bodyarmor",
+     "core power",
+     "gold peak"
     ]
    },
    {
@@ -1799,7 +2586,12 @@
      "aquafina",
      "bubly",
      "poppi",
-     "starry"
+     "starry",
+     "pure leaf",
+     "rockstar",
+     "muscle milk",
+     "brisk",
+     "propel"
     ]
    },
    {
@@ -1812,7 +2604,11 @@
      "snapple",
      "a&w",
      "keurig",
-     "ghost"
+     "ghost",
+     "sunkist",
+     "schweppes",
+     "hawaiian punch",
+     "yoo hoo"
     ]
    },
    {
@@ -1821,14 +2617,16 @@
     "aliases": [
      "monster energy",
      "bang",
-     "reign"
+     "reign",
+     "nos"
     ]
    },
    {
     "ticker": "CELH",
     "name": "Celsius",
     "aliases": [
-     "alani nu"
+     "alani nu",
+     "alani"
     ]
    },
    {
@@ -1876,7 +2674,9 @@
      "coors light",
      "molson coors",
      "miller lite",
-     "blue moon"
+     "blue moon",
+     "miller",
+     "keystone"
     ]
    },
    {
@@ -1909,7 +2709,10 @@
      "casamigos",
      "crown royal",
      "johnnie walker",
-     "captain morgan"
+     "captain morgan",
+     "baileys",
+     "tanqueray",
+     "ketel one"
     ]
    },
    {
@@ -1996,6 +2799,28 @@
      "willamette valley"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "KHC",
+    "name": "Capri Sun (Kraft Heinz)",
+    "aliases": [
+     "capri sun",
+     "kool aid"
+    ]
+   },
+   {
+    "ticker": "CPB",
+    "name": "V8 (Campbell's)",
+    "aliases": [
+     "v8"
+    ]
+   },
+   {
+    "ticker": "BRBR",
+    "name": "Premier Protein (BellRing)",
+    "aliases": [
+     "premier protein"
+    ]
    }
   ]
  },
@@ -2005,7 +2830,14 @@
   "icon": "📺",
   "rule": "Streaming services, TV networks and music.",
   "no_stock": [
-   "Universal Music"
+   "Universal Music",
+   "DirecTV",
+   "Univision",
+   "SoundCloud",
+   "DAZN",
+   "PBS",
+   "NPR",
+   "Sling"
   ],
   "companies": [
    {
@@ -2021,7 +2853,8 @@
      "hulu",
      "espn",
      "espn plus",
-     "walt disney"
+     "walt disney",
+     "abc"
     ]
    },
    {
@@ -2116,7 +2949,8 @@
     "name": "Prime Video",
     "aliases": [
      "amazon",
-     "amazon prime"
+     "amazon prime",
+     "amazon music"
     ],
     "stretch": true
    },
@@ -2147,6 +2981,39 @@
      "cw network"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "SKYD",
+    "name": "Max (Skydance)",
+    "aliases": [
+     "max",
+     "hbo",
+     "hbo max",
+     "cnn",
+     "tnt",
+     "tbs",
+     "discovery",
+     "hgtv",
+     "food network",
+     "paramount",
+     "paramount plus",
+     "cbs",
+     "mtv",
+     "nickelodeon",
+     "comedy central",
+     "bet",
+     "pluto",
+     "pluto tv",
+     "showtime",
+     "warner bros"
+    ]
+   },
+   {
+    "ticker": "SONY",
+    "name": "Crunchyroll (Sony)",
+    "aliases": [
+     "crunchyroll"
+    ]
    }
   ]
  },
@@ -2159,7 +3026,17 @@
    "OpenAI",
    "ChatGPT",
    "Anthropic",
-   "xAI"
+   "xAI",
+   "Claude",
+   "Grok",
+   "Perplexity",
+   "Mistral",
+   "Databricks",
+   "Scale AI",
+   "Midjourney",
+   "DeepSeek",
+   "Samsung",
+   "SK Hynix"
   ],
   "companies": [
    {
@@ -2422,6 +3299,80 @@
      "cerence ai"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "AAPL",
+    "name": "Apple",
+    "aliases": [
+     "apple intelligence",
+     "siri"
+    ]
+   },
+   {
+    "ticker": "TSLA",
+    "name": "Tesla",
+    "aliases": [
+     "tesla",
+     "optimus"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "QCOM",
+    "name": "Qualcomm",
+    "aliases": [
+     "qualcomm"
+    ]
+   },
+   {
+    "ticker": "CSCO",
+    "name": "Cisco",
+    "aliases": [
+     "cisco"
+    ]
+   },
+   {
+    "ticker": "NOW",
+    "name": "ServiceNow",
+    "aliases": [
+     "servicenow"
+    ]
+   },
+   {
+    "ticker": "EQIX",
+    "name": "Equinix",
+    "aliases": [
+     "equinix"
+    ]
+   },
+   {
+    "ticker": "DLR",
+    "name": "Digital Realty",
+    "aliases": [
+     "digital realty"
+    ]
+   },
+   {
+    "ticker": "AMAT",
+    "name": "Applied Materials",
+    "aliases": [
+     "applied materials"
+    ]
+   },
+   {
+    "ticker": "LRCX",
+    "name": "Lam Research",
+    "aliases": [
+     "lam",
+     "lam research"
+    ]
+   },
+   {
+    "ticker": "KLAC",
+    "name": "KLA",
+    "aliases": [
+     "kla"
+    ]
    }
   ]
  },
@@ -2433,7 +3384,14 @@
   "no_stock": [
    "Fanatics",
    "New Era",
-   "Wrigley"
+   "Wrigley",
+   "Yankee Stadium",
+   "Dodger Stadium",
+   "Fenway Park",
+   "Wrigley Field",
+   "Topps",
+   "Rawlings",
+   "Big League Chew"
   ],
   "companies": [
    {
@@ -2508,7 +3466,9 @@
     "name": "Hebrew National",
     "aliases": [
      "conagra",
-     "david seeds"
+     "david seeds",
+     "david",
+     "david sunflower seeds"
     ]
    },
    {
@@ -2517,7 +3477,8 @@
     "aliases": [
      "j&j snack foods",
      "jj snack foods",
-     "superpretzel"
+     "superpretzel",
+     "dippin dots"
     ]
    },
    {
@@ -2677,15 +3638,40 @@
      "petco"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "UAA",
+    "name": "Under Armour",
+    "aliases": [
+     "under armour"
+    ]
    }
-  ]
+  ],
+  "group": "sports"
  },
  {
   "id": "named-after",
   "title": "Named after a real person",
   "icon": "👤",
   "rule": "The company or brand is named after a real person.",
-  "no_stock": [],
+  "no_stock": [
+   "Kellogg's",
+   "Walgreens",
+   "Nordstrom",
+   "Porsche",
+   "Mercedes",
+   "Lamborghini",
+   "Wrigley",
+   "Mars",
+   "Nestlé",
+   "Gucci",
+   "Prada",
+   "Chanel",
+   "Dior",
+   "Louis Vuitton",
+   "Adidas",
+   "Trader Joe's"
+  ],
   "companies": [
    {
     "ticker": "F",
@@ -2701,7 +3687,8 @@
     "aliases": [
      "chevy",
      "general motors",
-     "cadillac"
+     "cadillac",
+     "buick"
     ]
    },
    {
@@ -2993,6 +3980,184 @@
      "toyota motor"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "KSS",
+    "name": "Kohl's",
+    "aliases": [
+     "kohls"
+    ]
+   },
+   {
+    "ticker": "DDS",
+    "name": "Dillard's",
+    "aliases": [
+     "dillards"
+    ]
+   },
+   {
+    "ticker": "EL",
+    "name": "Estée Lauder",
+    "aliases": [
+     "estee lauder"
+    ]
+   },
+   {
+    "ticker": "MS",
+    "name": "Morgan Stanley",
+    "aliases": [
+     "morgan stanley"
+    ]
+   },
+   {
+    "ticker": "BF-B",
+    "name": "Jack Daniel's (Brown-Forman)",
+    "aliases": [
+     "jack daniels",
+     "brown forman"
+    ]
+   },
+   {
+    "ticker": "TAP",
+    "name": "Coors (Molson Coors)",
+    "aliases": [
+     "coors",
+     "molson",
+     "miller"
+    ]
+   },
+   {
+    "ticker": "SJM",
+    "name": "Smucker's",
+    "aliases": [
+     "smuckers"
+    ]
+   },
+   {
+    "ticker": "BAC",
+    "name": "Merrill (Bank of America)",
+    "aliases": [
+     "merrill",
+     "merrill lynch"
+    ]
+   },
+   {
+    "ticker": "ABT",
+    "name": "Abbott",
+    "aliases": [
+     "abbott"
+    ]
+   },
+   {
+    "ticker": "BUD",
+    "name": "Anheuser-Busch",
+    "aliases": [
+     "anheuser busch",
+     "busch"
+    ]
+   },
+   {
+    "ticker": "SAM",
+    "name": "Sam Adams (Boston Beer)",
+    "aliases": [
+     "sam adams",
+     "samuel adams"
+    ]
+   },
+   {
+    "ticker": "CAG",
+    "name": "Duncan Hines (Conagra)",
+    "aliases": [
+     "duncan hines",
+     "marie callenders",
+     "orville redenbacher",
+     "chef boyardee"
+    ]
+   },
+   {
+    "ticker": "PLAY",
+    "name": "Dave & Buster's",
+    "aliases": [
+     "dave and busters"
+    ]
+   },
+   {
+    "ticker": "HRL",
+    "name": "Hormel",
+    "aliases": [
+     "hormel"
+    ]
+   },
+   {
+    "ticker": "PG",
+    "name": "Procter & Gamble",
+    "aliases": [
+     "procter and gamble",
+     "p and g"
+    ]
+   },
+   {
+    "ticker": "CL",
+    "name": "Colgate",
+    "aliases": [
+     "colgate"
+    ]
+   },
+   {
+    "ticker": "SHW",
+    "name": "Sherwin-Williams",
+    "aliases": [
+     "sherwin williams"
+    ]
+   },
+   {
+    "ticker": "OTIS",
+    "name": "Otis",
+    "aliases": [
+     "otis"
+    ]
+   },
+   {
+    "ticker": "DOW",
+    "name": "Dow",
+    "aliases": [
+     "dow"
+    ]
+   },
+   {
+    "ticker": "DD",
+    "name": "DuPont",
+    "aliases": [
+     "dupont"
+    ]
+   },
+   {
+    "ticker": "LMT",
+    "name": "Lockheed Martin",
+    "aliases": [
+     "lockheed"
+    ]
+   },
+   {
+    "ticker": "NOC",
+    "name": "Northrop Grumman",
+    "aliases": [
+     "northrop"
+    ]
+   },
+   {
+    "ticker": "BMY",
+    "name": "Bristol Myers",
+    "aliases": [
+     "bristol myers"
+    ]
+   },
+   {
+    "ticker": "MICC",
+    "name": "Ben & Jerry's (Magnum Ice Cream)",
+    "aliases": [
+     "ben and jerrys"
+    ]
    }
   ]
  },
@@ -3008,7 +4173,18 @@
    "QuikTrip",
    "Love's",
    "7-Eleven",
-   "Circle K"
+   "Circle K",
+   "Speedway",
+   "Kwik Trip",
+   "RaceTrac",
+   "Citgo",
+   "Subway",
+   "Chick-fil-A",
+   "Waffle House",
+   "Best Western",
+   "Motel 6",
+   "Enterprise",
+   "AAA"
   ],
   "companies": [
    {
@@ -3041,7 +4217,11 @@
      "amoco",
      "british petroleum",
      "travelcenters of america",
-     "ta travel centers"
+     "ta travel centers",
+     "ta",
+     "travelcenters",
+     "thorntons",
+     "ampm"
     ]
    },
    {
@@ -3094,7 +4274,9 @@
      "berkshire",
      "berkshire hathaway",
      "brk b",
-     "brkb"
+     "brkb",
+     "dairy queen",
+     "dq"
     ]
    },
    {
@@ -3241,6 +4423,91 @@
      "monster energy"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "WEN",
+    "name": "Wendy's",
+    "aliases": [
+     "wendys"
+    ]
+   },
+   {
+    "ticker": "DIN",
+    "name": "IHOP (Dine Brands)",
+    "aliases": [
+     "ihop",
+     "applebees"
+    ]
+   },
+   {
+    "ticker": "IHG",
+    "name": "Holiday Inn (IHG)",
+    "aliases": [
+     "holiday inn",
+     "holiday inn express"
+    ]
+   },
+   {
+    "ticker": "AAP",
+    "name": "Advance Auto Parts",
+    "aliases": [
+     "advance auto"
+    ]
+   },
+   {
+    "ticker": "GPC",
+    "name": "NAPA (Genuine Parts)",
+    "aliases": [
+     "napa"
+    ]
+   },
+   {
+    "ticker": "GT",
+    "name": "Goodyear",
+    "aliases": [
+     "goodyear"
+    ]
+   },
+   {
+    "ticker": "TSLA",
+    "name": "Tesla Supercharger (Tesla)",
+    "aliases": [
+     "supercharger",
+     "tesla supercharger",
+     "tesla"
+    ]
+   },
+   {
+    "ticker": "CHPT",
+    "name": "ChargePoint",
+    "aliases": [
+     "chargepoint"
+    ],
+    "listed": "2021-03-01"
+   },
+   {
+    "ticker": "EVGO",
+    "name": "EVgo",
+    "aliases": [
+     "evgo"
+    ],
+    "listed": "2021-07-02"
+   },
+   {
+    "ticker": "COST",
+    "name": "Costco gas (Costco)",
+    "aliases": [
+     "costco"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "WMT",
+    "name": "Walmart",
+    "aliases": [
+     "walmart"
+    ],
+    "stretch": true
    }
   ]
  },
@@ -3254,7 +4521,10 @@
    "USAA",
    "Revolut",
    "Monzo",
-   "Varo"
+   "Varo",
+   "Fidelity",
+   "Vanguard",
+   "PenFed"
   ],
   "companies": [
    {
@@ -3418,6 +4688,94 @@
      "toronto dominion"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "GS",
+    "name": "Goldman Sachs (Marcus)",
+    "aliases": [
+     "goldman sachs",
+     "goldman",
+     "marcus",
+     "apple card"
+    ]
+   },
+   {
+    "ticker": "BMO",
+    "name": "BMO",
+    "aliases": [
+     "bmo",
+     "bank of montreal"
+    ]
+   },
+   {
+    "ticker": "RY",
+    "name": "RBC",
+    "aliases": [
+     "rbc",
+     "royal bank"
+    ]
+   },
+   {
+    "ticker": "BNS",
+    "name": "Scotiabank",
+    "aliases": [
+     "scotiabank"
+    ]
+   },
+   {
+    "ticker": "SAN",
+    "name": "Santander",
+    "aliases": [
+     "santander"
+    ]
+   },
+   {
+    "ticker": "BCS",
+    "name": "Barclays",
+    "aliases": [
+     "barclays"
+    ]
+   },
+   {
+    "ticker": "XYZ",
+    "name": "Cash App (Block)",
+    "aliases": [
+     "cash app"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "PYPL",
+    "name": "Venmo (PayPal)",
+    "aliases": [
+     "venmo",
+     "paypal"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "DAVE",
+    "name": "Dave",
+    "aliases": [
+     "dave"
+    ]
+   },
+   {
+    "ticker": "FCNCA",
+    "name": "First Citizens",
+    "aliases": [
+     "first citizens",
+     "silicon valley bank",
+     "svb"
+    ]
+   },
+   {
+    "ticker": "INTU",
+    "name": "Credit Karma (Intuit)",
+    "aliases": [
+     "credit karma"
+    ],
+    "stretch": true
    }
   ]
  },
@@ -3431,7 +4789,10 @@
    "Zelle",
    "Adyen",
    "Bilt",
-   "Revolut"
+   "Revolut",
+   "Wise",
+   "MoneyGram",
+   "Samsung Pay"
   ],
   "companies": [
    {
@@ -3592,6 +4953,58 @@
     "name": "Chime",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "FISV",
+    "name": "Clover (Fiserv)",
+    "aliases": [
+     "clover",
+     "fiserv"
+    ]
+   },
+   {
+    "ticker": "SHOP",
+    "name": "Shop Pay (Shopify)",
+    "aliases": [
+     "shop pay"
+    ]
+   },
+   {
+    "ticker": "AMZN",
+    "name": "Amazon Pay",
+    "aliases": [
+     "amazon pay"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "SYF",
+    "name": "Synchrony",
+    "aliases": [
+     "synchrony"
+    ]
+   },
+   {
+    "ticker": "GDOT",
+    "name": "Green Dot",
+    "aliases": [
+     "green dot"
+    ]
+   },
+   {
+    "ticker": "BILL",
+    "name": "Bill.com",
+    "aliases": [
+     "bill",
+     "bill com"
+    ]
+   },
+   {
+    "ticker": "JKHY",
+    "name": "Jack Henry",
+    "aliases": [
+     "jack henry"
+    ]
    }
   ]
  },
@@ -3618,7 +5031,27 @@
    "Zelda",
    "Electronic Arts",
    "EA Sports",
-   "Madden"
+   "Madden",
+   "Nintendo Switch",
+   "Switch",
+   "Steam Deck",
+   "League of Legends",
+   "Valorant",
+   "EA Sports FC",
+   "FIFA",
+   "Apex Legends",
+   "The Sims",
+   "Resident Evil",
+   "Street Fighter",
+   "Final Fantasy",
+   "Sonic",
+   "Pac-Man",
+   "Metal Gear",
+   "Razer",
+   "Asus",
+   "MSI",
+   "EA",
+   "Battlefield"
   ],
   "companies": [
    {
@@ -3634,7 +5067,12 @@
      "red dead",
      "borderlands",
      "bioshock",
-     "zynga"
+     "zynga",
+     "civilization",
+     "xcom",
+     "mafia",
+     "wwe 2k",
+     "red dead redemption"
     ]
    },
    {
@@ -3655,7 +5093,22 @@
      "halo",
      "candy crush",
      "world of warcraft",
-     "game pass"
+     "game pass",
+     "overwatch",
+     "diablo",
+     "warcraft",
+     "fallout",
+     "skyrim",
+     "elder scrolls",
+     "doom",
+     "bethesda",
+     "gears of war",
+     "forza",
+     "mojang",
+     "crash bandicoot",
+     "spyro",
+     "starcraft",
+     "hearthstone"
     ]
    },
    {
@@ -3666,7 +5119,15 @@
      "ps5",
      "sony",
      "god of war",
-     "the last of us"
+     "the last of us",
+     "spider man",
+     "uncharted",
+     "gran turismo",
+     "horizon",
+     "bungie",
+     "destiny",
+     "ghost of tsushima",
+     "ratchet and clank"
     ]
    },
    {
@@ -3747,6 +5208,38 @@
      "netflix"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "META",
+    "name": "Meta Quest (Meta)",
+    "aliases": [
+     "meta quest",
+     "oculus",
+     "quest"
+    ]
+   },
+   {
+    "ticker": "DELL",
+    "name": "Alienware (Dell)",
+    "aliases": [
+     "alienware"
+    ]
+   },
+   {
+    "ticker": "HPQ",
+    "name": "HyperX (HP)",
+    "aliases": [
+     "hyperx",
+     "omen"
+    ]
+   },
+   {
+    "ticker": "AMZN",
+    "name": "Twitch (Amazon)",
+    "aliases": [
+     "twitch",
+     "luna"
+    ]
    }
   ]
  },
@@ -3764,7 +5257,17 @@
    "Little Tikes",
    "Pokémon",
    "Nintendo",
-   "Bluey"
+   "Bluey",
+   "VTech",
+   "LeapFrog",
+   "Playmobil",
+   "Ty",
+   "Beanie Babies",
+   "Radio Flyer",
+   "Chicco",
+   "Gerber",
+   "Cocomelon",
+   "Rubik's Cube"
   ],
   "companies": [
    {
@@ -3791,7 +5294,17 @@
      "baby alive",
      "jenga",
      "clue",
-     "twister"
+     "twister",
+     "candy land",
+     "connect four",
+     "battleship",
+     "operation",
+     "sorry",
+     "game of life",
+     "trouble",
+     "scrabble",
+     "easy bake",
+     "power rangers"
     ]
    },
    {
@@ -3810,7 +5323,10 @@
      "thomas the tank engine",
      "mega bloks",
      "magic 8 ball",
-     "pictionary"
+     "pictionary",
+     "little people",
+     "monster high",
+     "barney"
     ]
    },
    {
@@ -3905,6 +5421,22 @@
      "jazwares",
      "berkshire"
     ]
+   },
+   {
+    "ticker": "ABT",
+    "name": "Similac (Abbott)",
+    "aliases": [
+     "similac"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "HNST",
+    "name": "Honest Company",
+    "aliases": [
+     "honest",
+     "honest company"
+    ]
    }
   ]
  },
@@ -3922,7 +5454,22 @@
    "Banfield",
    "VCA",
    "Rover",
-   "Wag"
+   "Wag",
+   "Iams",
+   "Greenies",
+   "Temptations",
+   "Whiskas",
+   "Sheba",
+   "Cesar",
+   "Nutro",
+   "Friskies",
+   "Fancy Feast",
+   "Beneful",
+   "Tidy Cats",
+   "Heartgard",
+   "Frontline",
+   "Kong",
+   "The Farmer's Dog"
   ],
   "companies": [
    {
@@ -4076,6 +5623,41 @@
      "arm and hammer",
      "church and dwight"
     ]
+   },
+   {
+    "ticker": "POST",
+    "name": "Rachael Ray Nutrish (Post)",
+    "aliases": [
+     "rachael ray nutrish",
+     "nutrish",
+     "9lives",
+     "kibbles n bits"
+    ]
+   },
+   {
+    "ticker": "CB",
+    "name": "Healthy Paws (Chubb)",
+    "aliases": [
+     "healthy paws"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "LMND",
+    "name": "Lemonade Pet",
+    "aliases": [
+     "lemonade"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "SPB",
+    "name": "Spectrum Brands (Tetra)",
+    "aliases": [
+     "tetra",
+     "natures miracle",
+     "spectrum brands"
+    ]
    }
   ]
  },
@@ -4095,7 +5677,21 @@
    "Dyson",
    "DJI",
    "Nothing",
-   "OnePlus"
+   "OnePlus",
+   "Samsung Galaxy",
+   "Lenovo",
+   "Motorola",
+   "JBL",
+   "TCL",
+   "Hisense",
+   "Canon",
+   "Nikon",
+   "Fujifilm",
+   "Nintendo",
+   "Asus",
+   "Acer",
+   "Razer",
+   "Roomba"
   ],
   "companies": [
    {
@@ -4107,7 +5703,9 @@
      "airpods",
      "apple watch",
      "macbook",
-     "mac"
+     "mac",
+     "beats",
+     "airtag"
     ]
    },
    {
@@ -4244,6 +5842,52 @@
      "universal remote"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "NOK",
+    "name": "Nokia",
+    "aliases": [
+     "nokia"
+    ]
+   },
+   {
+    "ticker": "PHG",
+    "name": "Philips",
+    "aliases": [
+     "philips",
+     "philips hue",
+     "sonicare",
+     "norelco"
+    ]
+   },
+   {
+    "ticker": "PG",
+    "name": "Oral-B (P&G)",
+    "aliases": [
+     "oral b",
+     "braun"
+    ]
+   },
+   {
+    "ticker": "BB",
+    "name": "BlackBerry",
+    "aliases": [
+     "blackberry"
+    ]
+   },
+   {
+    "ticker": "LIF",
+    "name": "Tile (Life360)",
+    "aliases": [
+     "tile"
+    ]
+   },
+   {
+    "ticker": "WMT",
+    "name": "Vizio (Walmart)",
+    "aliases": [
+     "vizio"
+    ]
    }
   ]
  },
@@ -4269,7 +5913,23 @@
    "Rolls-Royce",
    "Mitsubishi",
    "BYD",
-   "McLaren"
+   "McLaren",
+   "VW",
+   "Mercedes",
+   "Infiniti",
+   "Genesis",
+   "Mini",
+   "Land Rover",
+   "Jaguar",
+   "Aston Martin",
+   "Yamaha",
+   "Kawasaki",
+   "Suzuki",
+   "Ducati",
+   "Triumph",
+   "KTM",
+   "Freightliner",
+   "Mack"
   ],
   "companies": [
    {
@@ -4303,7 +5963,8 @@
      "cadillac",
      "buick",
      "corvette",
-     "silverado"
+     "silverado",
+     "hummer"
     ]
    },
    {
@@ -4417,6 +6078,15 @@
      "slingshot"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "PCAR",
+    "name": "Peterbilt (Paccar)",
+    "aliases": [
+     "peterbilt",
+     "kenworth",
+     "paccar"
+    ]
    }
   ]
  },
@@ -4433,7 +6103,12 @@
    "Bridgestone",
    "Midas",
    "Safelite",
-   "Kelley Blue Book"
+   "Kelley Blue Book",
+   "Autotrader",
+   "Caliber Collision",
+   "Gerber Collision",
+   "Manheim",
+   "Pep Boys"
   ],
   "companies": [
    {
@@ -4444,7 +6119,9 @@
    {
     "ticker": "KMX",
     "name": "CarMax",
-    "aliases": []
+    "aliases": [
+     "edmunds"
+    ]
    },
    {
     "ticker": "AN",
@@ -4583,6 +6260,20 @@
      "quaker state",
      "shell"
     ]
+   },
+   {
+    "ticker": "LKQ",
+    "name": "LKQ",
+    "aliases": [
+     "lkq"
+    ]
+   },
+   {
+    "ticker": "DORM",
+    "name": "Dorman",
+    "aliases": [
+     "dorman"
+    ]
    }
   ]
  },
@@ -4603,7 +6294,9 @@
    {
     "ticker": "UPS",
     "name": "UPS",
-    "aliases": []
+    "aliases": [
+     "roadie"
+    ]
    },
    {
     "ticker": "FDX",
@@ -4725,8 +6418,60 @@
      "uber freight"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "BNSF (Berkshire)",
+    "aliases": [
+     "bnsf",
+     "burlington northern"
+    ]
+   },
+   {
+    "ticker": "EXPD",
+    "name": "Expeditors",
+    "aliases": [
+     "expeditors"
+    ]
+   },
+   {
+    "ticker": "SNDR",
+    "name": "Schneider",
+    "aliases": [
+     "schneider"
+    ]
+   },
+   {
+    "ticker": "WERN",
+    "name": "Werner",
+    "aliases": [
+     "werner"
+    ]
+   },
+   {
+    "ticker": "HUBG",
+    "name": "Hub Group",
+    "aliases": [
+     "hub group"
+    ]
+   },
+   {
+    "ticker": "ARCB",
+    "name": "ArcBest",
+    "aliases": [
+     "arcbest",
+     "abf"
+    ]
+   },
+   {
+    "ticker": "PBI",
+    "name": "Pitney Bowes",
+    "aliases": [
+     "pitney bowes"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "space",
@@ -4737,7 +6482,12 @@
    "Blue Origin",
    "Sierra Space",
    "Relativity Space",
-   "Axiom Space"
+   "Axiom Space",
+   "SpaceX",
+   "Starlink",
+   "NASA",
+   "United Launch Alliance",
+   "ULA"
   ],
   "companies": [
    {
@@ -4862,8 +6612,35 @@
      "garmin"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "LHX",
+    "name": "L3Harris",
+    "aliases": [
+     "l3harris",
+     "l3 harris"
+    ]
+   },
+   {
+    "ticker": "RTX",
+    "name": "RTX",
+    "aliases": [
+     "rtx",
+     "raytheon"
+    ]
+   },
+   {
+    "ticker": "AMZN",
+    "name": "Project Kuiper (Amazon)",
+    "aliases": [
+     "kuiper",
+     "project kuiper",
+     "amazon leo"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "defense",
@@ -4876,7 +6653,11 @@
    "Rheinmetall",
    "Saab",
    "Thales",
-   "Shield AI"
+   "Shield AI",
+   "Sig Sauer",
+   "Colt",
+   "Glock",
+   "General Atomics"
   ],
   "companies": [
    {
@@ -4886,7 +6667,8 @@
      "lockheed",
      "f-35",
      "f35",
-     "javelin"
+     "javelin",
+     "sikorsky"
     ]
    },
    {
@@ -5024,8 +6806,85 @@
      "sturm ruger"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "HON",
+    "name": "Honeywell",
+    "aliases": [
+     "honeywell"
+    ]
+   },
+   {
+    "ticker": "GE",
+    "name": "GE Aerospace",
+    "aliases": [
+     "ge",
+     "ge aerospace"
+    ]
+   },
+   {
+    "ticker": "DRS",
+    "name": "Leonardo DRS",
+    "aliases": [
+     "leonardo drs",
+     "drs"
+    ]
+   },
+   {
+    "ticker": "ESLT",
+    "name": "Elbit Systems",
+    "aliases": [
+     "elbit"
+    ]
+   },
+   {
+    "ticker": "PSN",
+    "name": "Parsons",
+    "aliases": [
+     "parsons"
+    ]
+   },
+   {
+    "ticker": "KBR",
+    "name": "KBR",
+    "aliases": [
+     "kbr"
+    ]
+   },
+   {
+    "ticker": "TDY",
+    "name": "Teledyne",
+    "aliases": [
+     "teledyne",
+     "flir"
+    ]
+   },
+   {
+    "ticker": "OLN",
+    "name": "Winchester (Olin)",
+    "aliases": [
+     "winchester",
+     "olin"
+    ]
+   },
+   {
+    "ticker": "OSK",
+    "name": "Oshkosh",
+    "aliases": [
+     "oshkosh"
+    ]
+   },
+   {
+    "ticker": "RKLB",
+    "name": "Rocket Lab",
+    "aliases": [
+     "rocket lab"
+    ],
+    "stretch": true,
+    "listed": "2021-08-25"
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "things-that-fly",
@@ -5039,7 +6898,13 @@
    "Safran",
    "DJI",
    "Lilium",
-   "Cirrus"
+   "Cirrus",
+   "Piper",
+   "Robinson",
+   "Dassault",
+   "Pilatus",
+   "Blue Origin",
+   "Zipline"
   ],
   "companies": [
    {
@@ -5048,7 +6913,8 @@
     "aliases": [
      "737",
      "787",
-     "wisk"
+     "wisk",
+     "spirit aerosystems"
     ]
    },
    {
@@ -5150,6 +7016,37 @@
      "northrop"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "EMBJ",
+    "name": "Embraer",
+    "aliases": [
+     "embraer"
+    ]
+   },
+   {
+    "ticker": "HON",
+    "name": "Honeywell",
+    "aliases": [
+     "honeywell"
+    ]
+   },
+   {
+    "ticker": "KTOS",
+    "name": "Kratos",
+    "aliases": [
+     "kratos"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "RCAT",
+    "name": "Red Cat",
+    "aliases": [
+     "red cat",
+     "skydio"
+    ],
+    "stretch": true
    }
   ]
  },
@@ -5172,7 +7069,9 @@
     "name": "ExxonMobil",
     "aliases": [
      "exxon",
-     "mobil"
+     "mobil",
+     "pioneer",
+     "esso"
     ]
    },
    {
@@ -5325,6 +7224,75 @@
     "ticker": "ENB",
     "name": "Enbridge",
     "aliases": []
+   },
+   {
+    "ticker": "LNG",
+    "name": "Cheniere",
+    "aliases": [
+     "cheniere"
+    ]
+   },
+   {
+    "ticker": "EXE",
+    "name": "Expand Energy (Chesapeake)",
+    "aliases": [
+     "expand",
+     "expand energy",
+     "chesapeake"
+    ]
+   },
+   {
+    "ticker": "OKE",
+    "name": "ONEOK",
+    "aliases": [
+     "oneok"
+    ]
+   },
+   {
+    "ticker": "SU",
+    "name": "Suncor",
+    "aliases": [
+     "suncor",
+     "petro canada"
+    ]
+   },
+   {
+    "ticker": "CNQ",
+    "name": "Canadian Natural",
+    "aliases": [
+     "canadian natural",
+     "cnrl"
+    ]
+   },
+   {
+    "ticker": "CVE",
+    "name": "Cenovus",
+    "aliases": [
+     "cenovus",
+     "husky"
+    ]
+   },
+   {
+    "ticker": "IMO",
+    "name": "Imperial Oil (Esso)",
+    "aliases": [
+     "imperial oil"
+    ]
+   },
+   {
+    "ticker": "DINO",
+    "name": "HF Sinclair",
+    "aliases": [
+     "sinclair",
+     "hf sinclair"
+    ]
+   },
+   {
+    "ticker": "RIG",
+    "name": "Transocean",
+    "aliases": [
+     "transocean"
+    ]
    }
   ]
  },
@@ -5339,7 +7307,10 @@
    "CATL",
    "Northvolt",
    "Sunnova",
-   "Ionna"
+   "Ionna",
+   "SunPower",
+   "Siemens Gamesa",
+   "BYD"
   ],
   "companies": [
    {
@@ -5398,7 +7369,9 @@
    {
     "ticker": "NXT",
     "name": "Nextpower (Nextracker)",
-    "aliases": []
+    "aliases": [
+     "nextracker"
+    ]
    },
    {
     "ticker": "SHLS",
@@ -5487,8 +7460,39 @@
      "ge vernova",
      "vernova"
     ]
+   },
+   {
+    "ticker": "ORA",
+    "name": "Ormat",
+    "aliases": [
+     "ormat"
+    ]
+   },
+   {
+    "ticker": "CWEN",
+    "name": "Clearway",
+    "aliases": [
+     "clearway"
+    ]
+   },
+   {
+    "ticker": "EOSE",
+    "name": "Eos Energy",
+    "aliases": [
+     "eos",
+     "eos energy"
+    ]
+   },
+   {
+    "ticker": "GNRC",
+    "name": "Generac",
+    "aliases": [
+     "generac"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "nuclear",
@@ -5500,13 +7504,18 @@
    "Kairos Power",
    "X-energy",
    "Commonwealth Fusion",
-   "Helion"
+   "Helion",
+   "TVA",
+   "Tennessee Valley Authority",
+   "Holtec"
   ],
   "companies": [
    {
     "ticker": "CCJ",
     "name": "Cameco",
-    "aliases": []
+    "aliases": [
+     "westinghouse"
+    ]
    },
    {
     "ticker": "UEC",
@@ -5633,8 +7642,46 @@
     "name": "Entergy",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "LTBR",
+    "name": "Lightbridge",
+    "aliases": [
+     "lightbridge"
+    ]
+   },
+   {
+    "ticker": "MIR",
+    "name": "Mirion",
+    "aliases": [
+     "mirion"
+    ]
+   },
+   {
+    "ticker": "EU",
+    "name": "enCore Energy",
+    "aliases": [
+     "encore",
+     "encore energy"
+    ]
+   },
+   {
+    "ticker": "URG",
+    "name": "Ur-Energy",
+    "aliases": [
+     "ur energy"
+    ]
+   },
+   {
+    "ticker": "NEE",
+    "name": "NextEra",
+    "aliases": [
+     "nextera"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "power-company",
@@ -5643,7 +7690,12 @@
   "rule": "The electric, gas or water utility that sends you a bill.",
   "no_stock": [
    "LADWP",
-   "TVA"
+   "TVA",
+   "Tennessee Valley Authority",
+   "Salt River Project",
+   "SMUD",
+   "Puget Sound Energy",
+   "Austin Energy"
   ],
   "companies": [
    {
@@ -5659,7 +7711,9 @@
     "ticker": "DUK",
     "name": "Duke Energy",
     "aliases": [
-     "duke"
+     "duke",
+     "piedmont",
+     "piedmont natural gas"
     ]
    },
    {
@@ -5752,7 +7806,13 @@
    {
     "ticker": "FE",
     "name": "FirstEnergy",
-    "aliases": []
+    "aliases": [
+     "ohio edison",
+     "jcp and l",
+     "jcpl",
+     "penelec",
+     "met ed"
+    ]
    },
    {
     "ticker": "PPL",
@@ -5827,7 +7887,10 @@
    {
     "ticker": "EVRG",
     "name": "Evergy",
-    "aliases": []
+    "aliases": [
+     "kcp and l",
+     "westar"
+    ]
    },
    {
     "ticker": "PNW",
@@ -5835,6 +7898,102 @@
     "aliases": [
      "aps",
      "pinnacle west"
+    ]
+   },
+   {
+    "ticker": "NGG",
+    "name": "National Grid",
+    "aliases": [
+     "national grid"
+    ]
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "PacifiCorp (Berkshire)",
+    "aliases": [
+     "pacificorp",
+     "nv energy",
+     "midamerican",
+     "rocky mountain power",
+     "pacific power"
+    ]
+   },
+   {
+    "ticker": "OGE",
+    "name": "OG&E",
+    "aliases": [
+     "oge",
+     "og and e",
+     "oklahoma gas and electric"
+    ]
+   },
+   {
+    "ticker": "POR",
+    "name": "Portland General Electric",
+    "aliases": [
+     "portland general",
+     "pge portland"
+    ]
+   },
+   {
+    "ticker": "IDA",
+    "name": "Idaho Power (IDACORP)",
+    "aliases": [
+     "idaho power",
+     "idacorp"
+    ]
+   },
+   {
+    "ticker": "LNT",
+    "name": "Alliant Energy",
+    "aliases": [
+     "alliant"
+    ]
+   },
+   {
+    "ticker": "AVA",
+    "name": "Avista",
+    "aliases": [
+     "avista"
+    ]
+   },
+   {
+    "ticker": "SR",
+    "name": "Spire",
+    "aliases": [
+     "spire"
+    ]
+   },
+   {
+    "ticker": "SWX",
+    "name": "Southwest Gas",
+    "aliases": [
+     "southwest gas"
+    ]
+   },
+   {
+    "ticker": "OGS",
+    "name": "ONE Gas",
+    "aliases": [
+     "one gas",
+     "oklahoma natural gas",
+     "texas gas service"
+    ]
+   },
+   {
+    "ticker": "UGI",
+    "name": "UGI",
+    "aliases": [
+     "ugi",
+     "amerigas"
+    ]
+   },
+   {
+    "ticker": "VST",
+    "name": "Vistra",
+    "aliases": [
+     "txu",
+     "txu energy"
     ]
    }
   ]
@@ -5847,7 +8006,14 @@
   "no_stock": [
    "Cox",
    "Mediacom",
-   "Ting"
+   "Ting",
+   "Starlink",
+   "DirecTV",
+   "Consumer Cellular",
+   "Astound",
+   "Boost Mobile",
+   "HughesNet",
+   "Dish"
   ],
   "companies": [
    {
@@ -5867,7 +8033,9 @@
      "fios",
      "total wireless",
      "straight talk",
-     "tracfone"
+     "tracfone",
+     "verizon fios",
+     "frontier"
     ]
    },
    {
@@ -5886,7 +8054,8 @@
     "name": "Xfinity (Comcast)",
     "aliases": [
      "xfinity",
-     "comcast"
+     "comcast",
+     "xfinity mobile"
     ]
    },
    {
@@ -5894,7 +8063,8 @@
     "name": "Spectrum (Charter)",
     "aliases": [
      "spectrum",
-     "charter"
+     "charter",
+     "spectrum mobile"
     ]
    },
    {
@@ -5964,14 +8134,17 @@
    {
     "ticker": "TU",
     "name": "Telus",
-    "aliases": [],
+    "aliases": [
+     "koodo"
+    ],
     "stretch": true
    },
    {
     "ticker": "BCE",
     "name": "Bell Canada",
     "aliases": [
-     "bell"
+     "bell",
+     "virgin plus"
     ],
     "stretch": true
    },
@@ -5984,6 +8157,38 @@
      "claro"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "OPTU",
+    "name": "Optimum (Altice)",
+    "aliases": [
+     "optimum",
+     "altice",
+     "suddenlink"
+    ]
+   },
+   {
+    "ticker": "GOOGL",
+    "name": "Google Fiber (Google)",
+    "aliases": [
+     "google fiber",
+     "google fi"
+    ]
+   },
+   {
+    "ticker": "RCI",
+    "name": "Rogers",
+    "aliases": [
+     "rogers",
+     "fido"
+    ]
+   },
+   {
+    "ticker": "TDS",
+    "name": "TDS",
+    "aliases": [
+     "tds"
+    ]
    }
   ]
  },
@@ -5996,7 +8201,11 @@
    "Kaiser Permanente",
    "Blue Cross Blue Shield",
    "Mayo Clinic",
-   "Cleveland Clinic"
+   "Cleveland Clinic",
+   "Walgreens",
+   "Kaiser",
+   "Blue Cross",
+   "BCBS"
   ],
   "companies": [
    {
@@ -6163,6 +8372,48 @@
     "name": "Walmart Health",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "FMS",
+    "name": "Fresenius (dialysis)",
+    "aliases": [
+     "fresenius"
+    ]
+   },
+   {
+    "ticker": "GDRX",
+    "name": "GoodRx",
+    "aliases": [
+     "goodrx"
+    ]
+   },
+   {
+    "ticker": "HNGE",
+    "name": "Hinge Health",
+    "aliases": [
+     "hinge health"
+    ]
+   },
+   {
+    "ticker": "OMDA",
+    "name": "Omada",
+    "aliases": [
+     "omada"
+    ]
+   },
+   {
+    "ticker": "CON",
+    "name": "Concentra",
+    "aliases": [
+     "concentra"
+    ]
+   },
+   {
+    "ticker": "BKD",
+    "name": "Brookdale",
+    "aliases": [
+     "brookdale"
+    ]
    }
   ]
  },
@@ -6174,7 +8425,9 @@
   "no_stock": [
    "Roche",
    "Bayer",
-   "Boehringer Ingelheim"
+   "Boehringer Ingelheim",
+   "Genentech",
+   "Boehringer"
   ],
   "companies": [
    {
@@ -6189,7 +8442,8 @@
      "jardiance",
      "verzenio",
      "kisunla",
-     "taltz"
+     "taltz",
+     "cialis"
     ]
    },
    {
@@ -6223,7 +8477,9 @@
      "prevnar",
      "ibrance",
      "xeljanz",
-     "eliquis"
+     "eliquis",
+     "nurtec",
+     "chantix"
     ]
    },
    {
@@ -6308,7 +8564,9 @@
      "farxiga",
      "tagrisso",
      "symbicort",
-     "breztri"
+     "breztri",
+     "calquence",
+     "enhertu"
     ]
    },
    {
@@ -6318,7 +8576,8 @@
      "shingrix",
      "arexvy",
      "trelegy",
-     "advair"
+     "advair",
+     "nucala"
     ]
    },
    {
@@ -6428,7 +8687,15 @@
    "Gold Bond",
    "Dr. Scholl's",
    "Nature's Bounty",
-   "Ricola"
+   "Ricola",
+   "Allegra",
+   "Dulcolax",
+   "Unisom",
+   "MiraLAX",
+   "Midol",
+   "Delsym",
+   "Airborne",
+   "Aquaphor"
   ],
   "companies": [
    {
@@ -6448,7 +8715,10 @@
      "preparation h",
      "voltaren",
      "polident",
-     "nexium"
+     "nexium",
+     "benefiber",
+     "nicorette",
+     "chapstick"
     ]
    },
    {
@@ -6509,7 +8779,9 @@
      "l'il critters",
      "waterpik",
      "therabreath",
-     "batiste"
+     "batiste",
+     "orajel",
+     "trojan"
     ]
    },
    {
@@ -6560,7 +8832,8 @@
      "pedialyte",
      "similac",
      "binaxnow",
-     "abbott"
+     "abbott",
+     "ensure"
     ]
    },
    {
@@ -6580,6 +8853,28 @@
      "braun thermometer",
      "vicks humidifier",
      "helen of troy"
+    ]
+   },
+   {
+    "ticker": "UL",
+    "name": "Vaseline (Unilever)",
+    "aliases": [
+     "vaseline",
+     "olly"
+    ]
+   },
+   {
+    "ticker": "ALC",
+    "name": "Systane (Alcon)",
+    "aliases": [
+     "systane"
+    ]
+   },
+   {
+    "ticker": "ABBV",
+    "name": "Refresh (AbbVie)",
+    "aliases": [
+     "refresh"
     ]
    }
   ]
@@ -6607,7 +8902,23 @@
    "Drunk Elephant",
    "Revlon",
    "Mary Kay",
-   "Avon"
+   "Avon",
+   "NYX",
+   "Urban Decay",
+   "Kiehl's",
+   "La Roche-Posay",
+   "IT Cosmetics",
+   "Nivea",
+   "Eucerin",
+   "Jergens",
+   "Bioré",
+   "NARS",
+   "Benefit",
+   "Cetaphil",
+   "Skims",
+   "Dyson",
+   "Sol de Janeiro",
+   "Olaplex"
   ],
   "companies": [
    {
@@ -6638,7 +8949,9 @@
      "origins",
      "le labo",
      "the ordinary",
-     "deciem"
+     "deciem",
+     "bumble and bumble",
+     "tom ford"
     ]
    },
    {
@@ -6672,7 +8985,11 @@
      "tresemme",
      "dermalogica",
      "nexxus",
-     "unilever"
+     "unilever",
+     "dr squatch",
+     "st ives",
+     "shea moisture",
+     "suave"
     ]
    },
    {
@@ -6689,7 +9006,8 @@
      "herbal essences",
      "sk-ii",
      "aussie",
-     "native"
+     "native",
+     "braun"
     ]
    },
    {
@@ -6777,6 +9095,21 @@
      "clean and clear",
      "kenvue"
     ]
+   },
+   {
+    "ticker": "SPB",
+    "name": "Remington (Spectrum)",
+    "aliases": [
+     "remington"
+    ]
+   },
+   {
+    "ticker": "PHG",
+    "name": "Philips Norelco",
+    "aliases": [
+     "norelco",
+     "philips norelco"
+    ]
    }
   ]
  },
@@ -6798,7 +9131,21 @@
    "Mrs. Meyer's",
    "Air Wick",
    "Woolite",
-   "Persil"
+   "Persil",
+   "all",
+   "Purex",
+   "Snuggle",
+   "Shout",
+   "Resolve",
+   "Spray 'n Wash",
+   "Bar Keepers Friend",
+   "Zep",
+   "Goo Gone",
+   "Bissell",
+   "Hoover",
+   "Dyson",
+   "Libman",
+   "O-Cedar"
   ],
   "companies": [
    {
@@ -6830,7 +9177,13 @@
      "downy",
      "bounce",
      "puffs",
-     "procter and gamble"
+     "procter and gamble",
+     "cheer",
+     "era",
+     "ivory",
+     "joy",
+     "dreft",
+     "magic eraser"
     ]
    },
    {
@@ -6946,6 +9299,28 @@
      "helen of troy"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "UL",
+    "name": "Seventh Generation (Unilever)",
+    "aliases": [
+     "seventh generation"
+    ]
+   },
+   {
+    "ticker": "SN",
+    "name": "Shark (SharkNinja)",
+    "aliases": [
+     "shark",
+     "sharkninja"
+    ]
+   },
+   {
+    "ticker": "GROV",
+    "name": "Grove Collaborative",
+    "aliases": [
+     "grove"
+    ]
    }
   ]
  },
@@ -6968,9 +9343,26 @@
    "Tropicana",
    "Dunkin'",
    "Waffle House",
-   "Denny's",
    "Bob's Red Mill",
-   "Nature's Path"
+   "Nature's Path",
+   "Yoplait",
+   "Thomas'",
+   "Sara Lee",
+   "Entenmann's",
+   "Kashi",
+   "Johnsonville",
+   "Country Crock",
+   "Land O'Lakes",
+   "Einstein Bros",
+   "Peet's",
+   "Caribou Coffee",
+   "Bojangles",
+   "Sonic",
+   "Whataburger",
+   "Hardee's",
+   "Perkins",
+   "Chick-fil-A",
+   "Denny's"
   ],
   "companies": [
    {
@@ -6986,7 +9378,11 @@
      "cocoa puffs",
      "kix",
      "pillsbury",
-     "betty crocker"
+     "betty crocker",
+     "nature valley",
+     "bisquick",
+     "toaster strudel",
+     "golden grahams"
     ]
    },
    {
@@ -7000,7 +9396,8 @@
      "malt-o-meal",
      "raisin bran",
      "bob evans",
-     "peter pan"
+     "peter pan",
+     "cocoa pebbles"
     ]
    },
    {
@@ -7101,13 +9498,17 @@
     "ticker": "QSR",
     "name": "Tim Hortons",
     "aliases": [
-     "timmies"
+     "timmies",
+     "burger king",
+     "popeyes"
     ]
    },
    {
     "ticker": "DIN",
     "name": "IHOP",
-    "aliases": []
+    "aliases": [
+     "applebees"
+    ]
    },
    {
     "ticker": "CBRL",
@@ -7144,11 +9545,56 @@
     "name": "belVita (Mondelez)",
     "aliases": [
      "belvita",
-     "mondelez"
+     "mondelez",
+     "clif",
+     "clif bar"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "KO",
+    "name": "Minute Maid (Coca-Cola)",
+    "aliases": [
+     "simply",
+     "simply orange",
+     "minute maid",
+     "fairlife"
+    ]
+   },
+   {
+    "ticker": "WEN",
+    "name": "Wendy's",
+    "aliases": [
+     "wendys"
+    ]
+   },
+   {
+    "ticker": "JACK",
+    "name": "Jack in the Box",
+    "aliases": [
+     "jack in the box"
+    ]
+   },
+   {
+    "ticker": "FWRG",
+    "name": "First Watch",
+    "aliases": [
+     "first watch"
+    ]
+   },
+   {
+    "ticker": "FLO",
+    "name": "Nature's Own (Flowers Foods)",
+    "aliases": [
+     "natures own",
+     "daves killer bread",
+     "wonder",
+     "wonder bread",
+     "tastykake"
+    ]
    }
-  ]
+  ],
+  "group": "food"
  },
  {
   "id": "frozen-aisle",
@@ -7163,11 +9609,21 @@
    "Red Baron",
    "Amy's",
    "Eggo",
-   "Häagen-Dazs",
    "Blue Bell",
    "Tillamook",
    "Bibigo",
-   "Trader Joe's"
+   "Trader Joe's",
+   "Tombstone",
+   "Jack's",
+   "Edy's",
+   "Dreyer's",
+   "Halo Top",
+   "Blue Bunny",
+   "Turkey Hill",
+   "Drumstick",
+   "MorningStar Farms",
+   "Impossible",
+   "Gorton's"
   ],
   "companies": [
    {
@@ -7180,7 +9636,13 @@
      "marie callenders",
      "p.f. chang's home menu",
      "pf changs",
-     "el monterey"
+     "el monterey",
+     "gardein",
+     "alexia",
+     "hungry man",
+     "van de kamps",
+     "evol",
+     "p f changs home menu"
     ]
    },
    {
@@ -7189,7 +9651,9 @@
     "aliases": [
      "ore-ida",
      "bagel bites",
-     "kraft heinz"
+     "kraft heinz",
+     "cool whip",
+     "smart ones"
     ]
    },
    {
@@ -7198,7 +9662,9 @@
     "aliases": [
      "totinos",
      "pizza rolls",
-     "pillsbury"
+     "pillsbury",
+     "cascadian farm",
+     "haagen dazs"
     ]
    },
    {
@@ -7281,8 +9747,25 @@
      "popsicle",
      "good humor"
     ]
+   },
+   {
+    "ticker": "BGS",
+    "name": "Green Giant (B&G)",
+    "aliases": [
+     "green giant"
+    ]
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "Dairy Queen (Berkshire)",
+    "aliases": [
+     "dairy queen",
+     "dq"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "food"
  },
  {
   "id": "grocery-stores",
@@ -7305,7 +9788,18 @@
    "Lidl",
    "Piggly Wiggly",
    "Raley's",
-   "Save A Lot"
+   "Save A Lot",
+   "Winn-Dixie",
+   "Giant Eagle",
+   "Schnucks",
+   "Stater Bros",
+   "Smart & Final",
+   "Market Basket",
+   "Price Chopper",
+   "Tops",
+   "H Mart",
+   "The Fresh Market",
+   "Fresh Thyme"
   ],
   "companies": [
    {
@@ -7321,7 +9815,9 @@
      "dillons",
      "qfc",
      "food 4 less",
-     "mariano's"
+     "mariano's",
+     "pick n save",
+     "mariano s"
     ]
    },
    {
@@ -7336,7 +9832,9 @@
      "pavilions",
      "randalls",
      "tom thumb",
-     "star market"
+     "star market",
+     "carrs",
+     "haggen"
     ]
    },
    {
@@ -7451,7 +9949,25 @@
    "Spencer's",
    "Lids",
    "Charlotte Russe",
-   "Pandora"
+   "Pandora",
+   "Box Lunch",
+   "PacSun",
+   "Aéropostale",
+   "Express",
+   "Lush",
+   "Chico's",
+   "Loft",
+   "Ann Taylor",
+   "Talbots",
+   "J.Crew",
+   "Sunglass Hut",
+   "LensCrafters",
+   "Panda Express",
+   "Chick-fil-A",
+   "Wetzel's Pretzels",
+   "Mrs. Fields",
+   "Cold Stone",
+   "Lego Store"
   ],
   "companies": [
    {
@@ -7565,7 +10081,8 @@
     "aliases": [
      "dicks",
      "foot locker",
-     "champs sports"
+     "champs sports",
+     "champs"
     ]
    },
    {
@@ -7611,6 +10128,81 @@
      "genesco",
      "johnston and murphy"
     ]
+   },
+   {
+    "ticker": "TPR",
+    "name": "Coach (Tapestry)",
+    "aliases": [
+     "coach",
+     "kate spade"
+    ]
+   },
+   {
+    "ticker": "CPRI",
+    "name": "Michael Kors (Capri)",
+    "aliases": [
+     "michael kors"
+    ]
+   },
+   {
+    "ticker": "GME",
+    "name": "GameStop",
+    "aliases": [
+     "gamestop"
+    ]
+   },
+   {
+    "ticker": "ULTA",
+    "name": "Ulta",
+    "aliases": [
+     "ulta"
+    ]
+   },
+   {
+    "ticker": "NWL",
+    "name": "Yankee Candle (Newell)",
+    "aliases": [
+     "yankee candle"
+    ]
+   },
+   {
+    "ticker": "CAL",
+    "name": "Famous Footwear (Caleres)",
+    "aliases": [
+     "famous footwear"
+    ]
+   },
+   {
+    "ticker": "DBI",
+    "name": "DSW",
+    "aliases": [
+     "dsw"
+    ]
+   },
+   {
+    "ticker": "WSM",
+    "name": "Pottery Barn (Williams-Sonoma)",
+    "aliases": [
+     "pottery barn",
+     "williams sonoma"
+    ]
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "See's Candies (Berkshire)",
+    "aliases": [
+     "sees",
+     "sees candies",
+     "orange julius"
+    ]
+   },
+   {
+    "ticker": "VFC",
+    "name": "Vans (VF)",
+    "aliases": [
+     "vans",
+     "the north face"
+    ]
    }
   ]
  },
@@ -7638,7 +10230,22 @@
    "Fendi",
    "Lamborghini",
    "Bentley",
-   "Rolls-Royce"
+   "Rolls-Royce",
+   "LVMH",
+   "Kering",
+   "Richemont",
+   "Swatch",
+   "YSL",
+   "Tag Heuer",
+   "Breitling",
+   "Audemars Piguet",
+   "Moncler",
+   "Bottega Veneta",
+   "Four Seasons",
+   "David Yurman",
+   "Pandora",
+   "Swarovski",
+   "Montblanc"
   ],
   "companies": [
    {
@@ -7737,7 +10344,8 @@
     "aliases": [
      "estee lauder",
      "tom ford beauty",
-     "la mer"
+     "la mer",
+     "tom ford"
     ],
     "stretch": true
    },
@@ -7759,7 +10367,53 @@
     "aliases": [
      "ritz carlton",
      "st regis",
-     "marriott"
+     "marriott",
+     "ritz"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "STLA",
+    "name": "Maserati (Stellantis)",
+    "aliases": [
+     "maserati"
+    ]
+   },
+   {
+    "ticker": "GM",
+    "name": "Cadillac (GM)",
+    "aliases": [
+     "cadillac"
+    ]
+   },
+   {
+    "ticker": "TM",
+    "name": "Lexus (Toyota)",
+    "aliases": [
+     "lexus"
+    ]
+   },
+   {
+    "ticker": "F",
+    "name": "Lincoln (Ford)",
+    "aliases": [
+     "lincoln"
+    ]
+   },
+   {
+    "ticker": "HLT",
+    "name": "Waldorf Astoria (Hilton)",
+    "aliases": [
+     "waldorf astoria",
+     "waldorf",
+     "conrad"
+    ]
+   },
+   {
+    "ticker": "CAL",
+    "name": "Stuart Weitzman (Caleres)",
+    "aliases": [
+     "stuart weitzman"
     ],
     "stretch": true
    }
@@ -7781,7 +10435,14 @@
    "K-Swiss",
    "Golden Goose",
    "Veja",
-   "Skechers"
+   "Skechers",
+   "Finish Line",
+   "JD Sports",
+   "StockX",
+   "GOAT",
+   "Lacoste",
+   "Dr. Martens",
+   "Clarks"
   ],
   "companies": [
    {
@@ -7915,7 +10576,8 @@
     "name": "DSW (Designer Brands)",
     "aliases": [
      "dsw",
-     "designer brands"
+     "designer brands",
+     "keds"
     ],
     "stretch": true
    },
@@ -7933,6 +10595,27 @@
      "acushnet"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "BIRK",
+    "name": "Birkenstock",
+    "aliases": [
+     "birkenstock"
+    ]
+   },
+   {
+    "ticker": "GCO",
+    "name": "Journeys (Genesco)",
+    "aliases": [
+     "journeys"
+    ]
+   },
+   {
+    "ticker": "AMZN",
+    "name": "Zappos (Amazon)",
+    "aliases": [
+     "zappos"
+    ]
    }
   ]
  },
@@ -7948,7 +10631,21 @@
    "Cabela's",
    "Trek",
    "Specialized",
-   "Stanley"
+   "Stanley",
+   "Bass Pro",
+   "L.L.Bean",
+   "Eddie Bauer",
+   "Orvis",
+   "Carhartt",
+   "Weber",
+   "Blackstone",
+   "Big Green Egg",
+   "RTIC",
+   "Igloo",
+   "Scheels",
+   "Glock",
+   "Sig Sauer",
+   "Browning"
   ],
   "companies": [
    {
@@ -8124,7 +10821,43 @@
     "name": "Coleman (Newell)",
     "aliases": [
      "coleman",
-     "newell"
+     "newell",
+     "marmot"
+    ]
+   },
+   {
+    "ticker": "OLN",
+    "name": "Winchester (Olin)",
+    "aliases": [
+     "winchester"
+    ]
+   },
+   {
+    "ticker": "COOK",
+    "name": "Traeger",
+    "aliases": [
+     "traeger"
+    ]
+   },
+   {
+    "ticker": "TXT",
+    "name": "Arctic Cat (Textron)",
+    "aliases": [
+     "arctic cat"
+    ]
+   },
+   {
+    "ticker": "SPWH",
+    "name": "Sportsman's Warehouse",
+    "aliases": [
+     "sportsmans warehouse"
+    ]
+   },
+   {
+    "ticker": "CLAR",
+    "name": "Black Diamond (Clarus)",
+    "aliases": [
+     "black diamond"
     ]
    }
   ]
@@ -8146,7 +10879,17 @@
    "Strava",
    "Bowflex",
    "NordicTrack",
-   "Rogue Fitness"
+   "Rogue Fitness",
+   "LA Fitness",
+   "Crunch",
+   "YMCA",
+   "F45",
+   "SoulCycle",
+   "Barry's",
+   "Gymshark",
+   "Alo",
+   "Vuori",
+   "Optimum Nutrition"
   ],
   "companies": [
    {
@@ -8173,7 +10916,9 @@
    {
     "ticker": "PTON",
     "name": "Peloton",
-    "aliases": []
+    "aliases": [
+     "precor"
+    ]
    },
    {
     "ticker": "GRMN",
@@ -8258,7 +11003,9 @@
    {
     "ticker": "CELH",
     "name": "Celsius",
-    "aliases": [],
+    "aliases": [
+     "alani nu"
+    ],
     "stretch": true
    },
    {
@@ -8282,6 +11029,51 @@
     "name": "Monster Energy",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "PEP",
+    "name": "Gatorade (PepsiCo)",
+    "aliases": [
+     "gatorade",
+     "muscle milk"
+    ]
+   },
+   {
+    "ticker": "KO",
+    "name": "BodyArmor (Coca-Cola)",
+    "aliases": [
+     "bodyarmor",
+     "powerade"
+    ]
+   },
+   {
+    "ticker": "KDP",
+    "name": "Ghost (Keurig Dr Pepper)",
+    "aliases": [
+     "ghost"
+    ]
+   },
+   {
+    "ticker": "GAP",
+    "name": "Athleta (Gap)",
+    "aliases": [
+     "athleta"
+    ]
+   },
+   {
+    "ticker": "WW",
+    "name": "WeightWatchers",
+    "aliases": [
+     "weight watchers"
+    ],
+    "relisted": true
+   },
+   {
+    "ticker": "BODI",
+    "name": "Beachbody",
+    "aliases": [
+     "beachbody"
+    ]
    }
   ]
  },
@@ -8304,7 +11096,14 @@
    "Topps",
    "LIV Golf",
    "PGA Tour",
-   "NASCAR"
+   "NASCAR",
+   "Yankees",
+   "Packers",
+   "Lakers",
+   "Celtics",
+   "Warriors",
+   "Cowboys",
+   "WNBA"
   ],
   "companies": [
    {
@@ -8455,6 +11254,84 @@
     "name": "Fubo",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "CZR",
+    "name": "Caesars Sportsbook",
+    "aliases": [
+     "caesars"
+    ]
+   },
+   {
+    "ticker": "MGM",
+    "name": "BetMGM (MGM)",
+    "aliases": [
+     "betmgm"
+    ]
+   },
+   {
+    "ticker": "PENN",
+    "name": "Penn (ESPN Bet)",
+    "aliases": [
+     "espn bet",
+     "penn"
+    ]
+   },
+   {
+    "ticker": "RSI",
+    "name": "BetRivers (Rush Street)",
+    "aliases": [
+     "betrivers"
+    ]
+   },
+   {
+    "ticker": "SEAT",
+    "name": "Vivid Seats",
+    "aliases": [
+     "vivid seats"
+    ]
+   },
+   {
+    "ticker": "SKYD",
+    "name": "TNT & CBS Sports (Skydance)",
+    "aliases": [
+     "tnt",
+     "cbs",
+     "cbs sports",
+     "tnt sports"
+    ]
+   },
+   {
+    "ticker": "GOOGL",
+    "name": "YouTube TV (Google)",
+    "aliases": [
+     "youtube tv",
+     "sunday ticket"
+    ]
+   },
+   {
+    "ticker": "AAPL",
+    "name": "Apple TV (Apple)",
+    "aliases": [
+     "apple tv"
+    ]
+   },
+   {
+    "ticker": "RCI",
+    "name": "Blue Jays (Rogers)",
+    "aliases": [
+     "blue jays",
+     "toronto blue jays"
+    ]
+   },
+   {
+    "ticker": "BCE",
+    "name": "Maple Leafs & Raptors (BCE)",
+    "aliases": [
+     "maple leafs",
+     "raptors"
+    ],
+    "stretch": true
    }
   ]
  },
@@ -8472,7 +11349,14 @@
    "Golden Nugget",
    "Resorts World",
    "Bovada",
-   "Bet365"
+   "Bet365",
+   "Treasure Island",
+   "Circus Circus",
+   "Palms",
+   "PrizePicks",
+   "Underdog",
+   "Kalshi",
+   "Polymarket"
   ],
   "companies": [
    {
@@ -8504,7 +11388,9 @@
      "park mgm",
      "new york new york",
      "excalibur",
-     "luxor"
+     "luxor",
+     "cosmopolitan",
+     "borgata"
     ]
    },
    {
@@ -8517,7 +11403,10 @@
      "flamingo",
      "paris las vegas",
      "caesars sportsbook",
-     "linq"
+     "linq",
+     "planet hollywood",
+     "paris",
+     "cromwell"
     ]
    },
    {
@@ -8533,7 +11422,11 @@
     "ticker": "BYD",
     "name": "Boyd Gaming",
     "aliases": [
-     "boyd"
+     "boyd",
+     "orleans",
+     "gold coast",
+     "sams town",
+     "suncoast"
     ]
    },
    {
@@ -8541,7 +11434,8 @@
     "name": "Red Rock Resorts",
     "aliases": [
      "red rock",
-     "station casinos"
+     "station casinos",
+     "durango"
     ]
    },
    {
@@ -8629,7 +11523,12 @@
    "Urban Air",
    "Sky Zone",
    "Regal",
-   "Great Wolf Lodge"
+   "Great Wolf Lodge",
+   "Hersheypark",
+   "Dollywood",
+   "Silver Dollar City",
+   "Kalahari",
+   "Meow Wolf"
   ],
   "companies": [
    {
@@ -8639,7 +11538,11 @@
      "disneyland",
      "disney world",
      "walt disney world",
-     "disney"
+     "disney",
+     "epcot",
+     "magic kingdom",
+     "animal kingdom",
+     "hollywood studios"
     ]
    },
    {
@@ -8649,7 +11552,9 @@
      "universal",
      "universal studios",
      "epic universe",
-     "comcast"
+     "comcast",
+     "islands of adventure",
+     "volcano bay"
     ]
    },
    {
@@ -8661,7 +11566,9 @@
      "knotts berry farm",
      "knott's",
      "canada's wonderland",
-     "carowinds"
+     "carowinds",
+     "kings dominion",
+     "cedar fair"
     ]
    },
    {
@@ -8721,7 +11628,8 @@
     "name": "Live Nation (Ticketmaster)",
     "aliases": [
      "ticketmaster",
-     "live nation"
+     "live nation",
+     "house of blues"
     ]
    },
    {
@@ -8781,7 +11689,9 @@
    "Blumhouse",
    "Neon",
    "Toho",
-   "Regal"
+   "Regal",
+   "Miramax",
+   "Cineworld"
   ],
   "companies": [
    {
@@ -8816,7 +11726,8 @@
      "columbia",
      "sony",
      "crunchyroll",
-     "alamo drafthouse"
+     "alamo drafthouse",
+     "tristar"
     ]
    },
    {
@@ -8840,7 +11751,8 @@
      "mgm studios",
      "amazon mgm",
      "james bond",
-     "prime video"
+     "prime video",
+     "mgm"
     ]
    },
    {
@@ -8891,8 +11803,35 @@
      "barbie"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "SKYD",
+    "name": "Warner Bros. & Paramount (Skydance)",
+    "aliases": [
+     "warner bros",
+     "warner brothers",
+     "wb",
+     "dc",
+     "dc studios",
+     "hbo",
+     "new line",
+     "paramount",
+     "paramount pictures",
+     "nickelodeon",
+     "skydance"
+    ]
+   },
+   {
+    "ticker": "DLB",
+    "name": "Dolby",
+    "aliases": [
+     "dolby",
+     "dolby cinema"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "screen"
  },
  {
   "id": "music",
@@ -8911,7 +11850,20 @@
    "SoundCloud",
    "Bandcamp",
    "Shure",
-   "Bose"
+   "Bose",
+   "Capitol",
+   "Island",
+   "Motown",
+   "Geffen",
+   "JBL",
+   "Harman",
+   "Sennheiser",
+   "Roland",
+   "Steinway",
+   "Sweetwater",
+   "DistroKid",
+   "Universal Music",
+   "UMG"
   ],
   "companies": [
    {
@@ -8945,7 +11897,10 @@
     "name": "Live Nation (Ticketmaster)",
     "aliases": [
      "ticketmaster",
-     "live nation"
+     "live nation",
+     "lollapalooza",
+     "bonnaroo",
+     "house of blues"
     ]
    },
    {
@@ -8978,7 +11933,8 @@
     "aliases": [
      "apple",
      "itunes",
-     "beats"
+     "beats",
+     "shazam"
     ]
    },
    {
@@ -9031,6 +11987,15 @@
      "tidal",
      "block"
     ]
+   },
+   {
+    "ticker": "SKYD",
+    "name": "MTV (Skydance)",
+    "aliases": [
+     "mtv",
+     "bet",
+     "cmt"
+    ]
    }
   ]
  },
@@ -9050,7 +12015,16 @@
    "Axios",
    "The Atlantic",
    "Vox",
-   "The Guardian"
+   "The Guardian",
+   "LA Times",
+   "Chicago Tribune",
+   "Boston Globe",
+   "Newsweek",
+   "Time",
+   "The Economist",
+   "Financial Times",
+   "Yahoo News",
+   "Weather Channel"
   ],
   "companies": [
    {
@@ -9095,7 +12069,8 @@
      "abc",
      "abc news",
      "good morning america",
-     "disney"
+     "disney",
+     "gma"
     ]
    },
    {
@@ -9105,7 +12080,8 @@
      "nbc",
      "nbc news",
      "today show",
-     "comcast"
+     "comcast",
+     "today"
     ]
    },
    {
@@ -9157,6 +12133,31 @@
     "aliases": [
      "sinclair broadcast"
     ]
+   },
+   {
+    "ticker": "SKYD",
+    "name": "CNN & CBS News (Skydance)",
+    "aliases": [
+     "cnn",
+     "cbs",
+     "cbs news",
+     "60 minutes"
+    ]
+   },
+   {
+    "ticker": "NMAX",
+    "name": "Newsmax",
+    "aliases": [
+     "newsmax"
+    ]
+   },
+   {
+    "ticker": "BZFD",
+    "name": "BuzzFeed",
+    "aliases": [
+     "buzzfeed",
+     "huffpost"
+    ]
    }
   ]
  },
@@ -9175,7 +12176,16 @@
    "Signal",
    "BeReal",
    "Mastodon",
-   "Substack"
+   "Substack",
+   "Tumblr",
+   "Quora",
+   "WeChat",
+   "Lemon8",
+   "CapCut",
+   "Clubhouse",
+   "Patreon",
+   "OnlyFans",
+   "Vimeo"
   ],
   "companies": [
    {
@@ -9284,8 +12294,38 @@
     "name": "Netflix",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "NXDR",
+    "name": "Nextdoor",
+    "aliases": [
+     "nextdoor"
+    ]
+   },
+   {
+    "ticker": "RUM",
+    "name": "Rumble",
+    "aliases": [
+     "rumble"
+    ]
+   },
+   {
+    "ticker": "BILI",
+    "name": "Bilibili",
+    "aliases": [
+     "bilibili"
+    ]
+   },
+   {
+    "ticker": "YELP",
+    "name": "Yelp",
+    "aliases": [
+     "yelp"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "apps"
  },
  {
   "id": "work-software",
@@ -9302,7 +12342,13 @@
    "Deel",
    "ClickUp",
    "Linear",
-   "Grammarly"
+   "Grammarly",
+   "Smartsheet",
+   "Zendesk",
+   "Calendly",
+   "Lucidchart",
+   "Qualtrics",
+   "SurveyMonkey"
   ],
   "companies": [
    {
@@ -9487,6 +12533,58 @@
     "name": "Unity",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "CSCO",
+    "name": "Webex (Cisco)",
+    "aliases": [
+     "webex"
+    ]
+   },
+   {
+    "ticker": "ADSK",
+    "name": "AutoCAD (Autodesk)",
+    "aliases": [
+     "autocad",
+     "autodesk",
+     "revit"
+    ]
+   },
+   {
+    "ticker": "RNG",
+    "name": "RingCentral",
+    "aliases": [
+     "ringcentral"
+    ]
+   },
+   {
+    "ticker": "PCOR",
+    "name": "Procore",
+    "aliases": [
+     "procore"
+    ]
+   },
+   {
+    "ticker": "WK",
+    "name": "Workiva",
+    "aliases": [
+     "workiva"
+    ]
+   },
+   {
+    "ticker": "SPT",
+    "name": "Sprout Social",
+    "aliases": [
+     "sprout social"
+    ]
+   },
+   {
+    "ticker": "BILL",
+    "name": "Bill.com",
+    "aliases": [
+     "bill",
+     "bill com"
+    ]
    }
   ]
  },
@@ -9503,7 +12601,16 @@
    "1Password",
    "LastPass",
    "Snyk",
-   "Tanium"
+   "Tanium",
+   "NordVPN",
+   "ExpressVPN",
+   "Malwarebytes",
+   "Bitdefender",
+   "Sophos",
+   "Darktrace",
+   "Proton",
+   "Bitwarden",
+   "Dashlane"
   ],
   "companies": [
    {
@@ -9636,8 +12743,56 @@
     "name": "Alarm.com",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "CSCO",
+    "name": "Cisco (Splunk, Duo)",
+    "aliases": [
+     "splunk",
+     "duo",
+     "cisco"
+    ]
+   },
+   {
+    "ticker": "IBM",
+    "name": "IBM",
+    "aliases": [
+     "ibm"
+    ]
+   },
+   {
+    "ticker": "AVGO",
+    "name": "Broadcom (Symantec)",
+    "aliases": [
+     "symantec",
+     "broadcom"
+    ]
+   },
+   {
+    "ticker": "OTEX",
+    "name": "OpenText (Webroot)",
+    "aliases": [
+     "webroot",
+     "carbonite",
+     "opentext"
+    ]
+   },
+   {
+    "ticker": "CVLT",
+    "name": "Commvault",
+    "aliases": [
+     "commvault"
+    ]
+   },
+   {
+    "ticker": "YOU",
+    "name": "CLEAR",
+    "aliases": [
+     "clear"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "chips",
@@ -9648,7 +12803,12 @@
    "SK Hynix",
    "Tokyo Electron",
    "Cerebras",
-   "Kioxia"
+   "Kioxia",
+   "Samsung",
+   "Infineon",
+   "Renesas",
+   "MediaTek",
+   "Wolfspeed"
   ],
   "companies": [
    {
@@ -9807,8 +12967,105 @@
     "name": "Supermicro",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "COHR",
+    "name": "Coherent",
+    "aliases": [
+     "coherent"
+    ]
+   },
+   {
+    "ticker": "CRDO",
+    "name": "Credo",
+    "aliases": [
+     "credo"
+    ]
+   },
+   {
+    "ticker": "ALAB",
+    "name": "Astera Labs",
+    "aliases": [
+     "astera",
+     "astera labs"
+    ]
+   },
+   {
+    "ticker": "AMBA",
+    "name": "Ambarella",
+    "aliases": [
+     "ambarella"
+    ]
+   },
+   {
+    "ticker": "TER",
+    "name": "Teradyne",
+    "aliases": [
+     "teradyne"
+    ]
+   },
+   {
+    "ticker": "ENTG",
+    "name": "Entegris",
+    "aliases": [
+     "entegris"
+    ]
+   },
+   {
+    "ticker": "AMKR",
+    "name": "Amkor",
+    "aliases": [
+     "amkor"
+    ]
+   },
+   {
+    "ticker": "UMC",
+    "name": "UMC",
+    "aliases": [
+     "umc",
+     "united microelectronics"
+    ]
+   },
+   {
+    "ticker": "LITE",
+    "name": "Lumentum",
+    "aliases": [
+     "lumentum"
+    ]
+   },
+   {
+    "ticker": "MBLY",
+    "name": "Mobileye",
+    "aliases": [
+     "mobileye"
+    ]
+   },
+   {
+    "ticker": "CRUS",
+    "name": "Cirrus Logic",
+    "aliases": [
+     "cirrus",
+     "cirrus logic"
+    ]
+   },
+   {
+    "ticker": "RMBS",
+    "name": "Rambus",
+    "aliases": [
+     "rambus"
+    ]
+   },
+   {
+    "ticker": "STM",
+    "name": "STMicro",
+    "aliases": [
+     "stmicro",
+     "stmicroelectronics",
+     "st micro"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "computers",
@@ -9825,7 +13082,12 @@
    "Canon",
    "Razer",
    "MSI",
-   "Framework"
+   "Framework",
+   "Toshiba",
+   "Gateway",
+   "Kingston",
+   "Synology",
+   "ThinkPad"
   ],
   "companies": [
    {
@@ -9835,7 +13097,8 @@
      "apple",
      "mac",
      "macbook",
-     "imac"
+     "imac",
+     "ipad"
     ]
    },
    {
@@ -9850,7 +13113,11 @@
     "name": "HP",
     "aliases": [
      "hewlett packard",
-     "omen"
+     "omen",
+     "compaq",
+     "envy",
+     "spectre",
+     "pavilion"
     ]
    },
    {
@@ -9883,7 +13150,9 @@
    {
     "ticker": "XRX",
     "name": "Xerox",
-    "aliases": []
+    "aliases": [
+     "lexmark"
+    ]
    },
    {
     "ticker": "WDC",
@@ -9949,6 +13218,28 @@
     "name": "Zebra",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "MU",
+    "name": "Crucial (Micron)",
+    "aliases": [
+     "crucial"
+    ]
+   },
+   {
+    "ticker": "ACCO",
+    "name": "Kensington (ACCO)",
+    "aliases": [
+     "kensington"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "NTGR",
+    "name": "Netgear",
+    "aliases": [
+     "netgear"
+    ]
    }
   ]
  },
@@ -9965,7 +13256,12 @@
    "MetaMask",
    "OpenSea",
    "Ledger",
-   "FTX"
+   "FTX",
+   "Crypto.com",
+   "Kraken",
+   "Grayscale",
+   "Bitcoin",
+   "Ethereum"
   ],
   "companies": [
    {
@@ -10090,8 +13386,91 @@
     "name": "Nvidia",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "CORZ",
+    "name": "Core Scientific",
+    "aliases": [
+     "core scientific"
+    ]
+   },
+   {
+    "ticker": "WULF",
+    "name": "TeraWulf",
+    "aliases": [
+     "terawulf"
+    ]
+   },
+   {
+    "ticker": "BTDR",
+    "name": "Bitdeer",
+    "aliases": [
+     "bitdeer"
+    ]
+   },
+   {
+    "ticker": "BTBT",
+    "name": "Bit Digital",
+    "aliases": [
+     "bit digital"
+    ]
+   },
+   {
+    "ticker": "ETOR",
+    "name": "eToro",
+    "aliases": [
+     "etoro"
+    ]
+   },
+   {
+    "ticker": "FIGR",
+    "name": "Figure",
+    "aliases": [
+     "figure"
+    ]
+   },
+   {
+    "ticker": "SBET",
+    "name": "SharpLink",
+    "aliases": [
+     "sharplink"
+    ]
+   },
+   {
+    "ticker": "BMNR",
+    "name": "BitMine",
+    "aliases": [
+     "bitmine"
+    ]
+   },
+   {
+    "ticker": "XXI",
+    "name": "Twenty One",
+    "aliases": [
+     "twenty one",
+     "21"
+    ]
+   },
+   {
+    "ticker": "DJT",
+    "name": "Trump Media",
+    "aliases": [
+     "trump media",
+     "truth social"
+    ],
+    "stretch": true,
+    "listed": "2024-03-26"
+   },
+   {
+    "ticker": "GME",
+    "name": "GameStop",
+    "aliases": [
+     "gamestop"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "wall-street",
@@ -10106,7 +13485,8 @@
    "Edward Jones",
    "Bridgewater",
    "Two Sigma",
-   "Renaissance"
+   "Renaissance",
+   "Bloomberg"
   ],
   "companies": [
    {
@@ -10272,8 +13652,166 @@
     "aliases": [],
     "stretch": true,
     "listed": "2021-06-01"
+   },
+   {
+    "ticker": "C",
+    "name": "Citi",
+    "aliases": [
+     "citi",
+     "citigroup",
+     "citibank"
+    ]
+   },
+   {
+    "ticker": "WFC",
+    "name": "Wells Fargo",
+    "aliases": [
+     "wells fargo",
+     "wells"
+    ]
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "Berkshire Hathaway",
+    "aliases": [
+     "berkshire",
+     "buffett",
+     "warren buffett"
+    ]
+   },
+   {
+    "ticker": "BN",
+    "name": "Brookfield",
+    "aliases": [
+     "brookfield"
+    ]
+   },
+   {
+    "ticker": "BNY",
+    "name": "BNY",
+    "aliases": [
+     "bny",
+     "bny mellon"
+    ]
+   },
+   {
+    "ticker": "STT",
+    "name": "State Street",
+    "aliases": [
+     "state street",
+     "spdr"
+    ]
+   },
+   {
+    "ticker": "NTRS",
+    "name": "Northern Trust",
+    "aliases": [
+     "northern trust"
+    ]
+   },
+   {
+    "ticker": "TROW",
+    "name": "T. Rowe Price",
+    "aliases": [
+     "t rowe price",
+     "t rowe"
+    ]
+   },
+   {
+    "ticker": "BEN",
+    "name": "Franklin Templeton",
+    "aliases": [
+     "franklin templeton",
+     "franklin"
+    ]
+   },
+   {
+    "ticker": "IVZ",
+    "name": "Invesco",
+    "aliases": [
+     "invesco"
+    ]
+   },
+   {
+    "ticker": "CG",
+    "name": "Carlyle",
+    "aliases": [
+     "carlyle"
+    ]
+   },
+   {
+    "ticker": "TPG",
+    "name": "TPG",
+    "aliases": [
+     "tpg"
+    ]
+   },
+   {
+    "ticker": "ARES",
+    "name": "Ares",
+    "aliases": [
+     "ares"
+    ]
+   },
+   {
+    "ticker": "OWL",
+    "name": "Blue Owl",
+    "aliases": [
+     "blue owl"
+    ]
+   },
+   {
+    "ticker": "JEF",
+    "name": "Jefferies",
+    "aliases": [
+     "jefferies"
+    ]
+   },
+   {
+    "ticker": "AMP",
+    "name": "Ameriprise",
+    "aliases": [
+     "ameriprise"
+    ]
+   },
+   {
+    "ticker": "UBS",
+    "name": "UBS",
+    "aliases": [
+     "ubs",
+     "credit suisse"
+    ]
+   },
+   {
+    "ticker": "DB",
+    "name": "Deutsche Bank",
+    "aliases": [
+     "deutsche bank"
+    ]
+   },
+   {
+    "ticker": "BCS",
+    "name": "Barclays",
+    "aliases": [
+     "barclays"
+    ]
+   },
+   {
+    "ticker": "FDS",
+    "name": "FactSet",
+    "aliases": [
+     "factset"
+    ]
+   },
+   {
+    "ticker": "MORN",
+    "name": "Morningstar",
+    "aliases": [
+     "morningstar"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "insurance",
@@ -10290,7 +13828,10 @@
    "Northwestern Mutual",
    "MassMutual",
    "American Family",
-   "Mutual of Omaha"
+   "Mutual of Omaha",
+   "Safeco",
+   "Kaiser Permanente",
+   "Blue Cross Blue Shield"
   ],
   "companies": [
    {
@@ -10304,7 +13845,9 @@
     "ticker": "ALL",
     "name": "Allstate",
     "aliases": [
-     "esurance"
+     "esurance",
+     "national general",
+     "the general"
     ]
    },
    {
@@ -10349,7 +13892,9 @@
    {
     "ticker": "CB",
     "name": "Chubb",
-    "aliases": []
+    "aliases": [
+     "healthy paws"
+    ]
    },
    {
     "ticker": "TRV",
@@ -10435,6 +13980,102 @@
     "name": "UnitedHealthcare",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "HUM",
+    "name": "Humana",
+    "aliases": [
+     "humana"
+    ]
+   },
+   {
+    "ticker": "CI",
+    "name": "Cigna",
+    "aliases": [
+     "cigna",
+     "express scripts"
+    ]
+   },
+   {
+    "ticker": "CVS",
+    "name": "Aetna (CVS)",
+    "aliases": [
+     "aetna"
+    ]
+   },
+   {
+    "ticker": "ELV",
+    "name": "Anthem (Elevance)",
+    "aliases": [
+     "anthem",
+     "elevance"
+    ]
+   },
+   {
+    "ticker": "CNC",
+    "name": "Centene",
+    "aliases": [
+     "centene",
+     "ambetter",
+     "wellcare"
+    ]
+   },
+   {
+    "ticker": "MOH",
+    "name": "Molina",
+    "aliases": [
+     "molina"
+    ]
+   },
+   {
+    "ticker": "OSCR",
+    "name": "Oscar Health",
+    "aliases": [
+     "oscar"
+    ]
+   },
+   {
+    "ticker": "MCY",
+    "name": "Mercury Insurance",
+    "aliases": [
+     "mercury"
+    ]
+   },
+   {
+    "ticker": "CINF",
+    "name": "Cincinnati Financial",
+    "aliases": [
+     "cincinnati"
+    ]
+   },
+   {
+    "ticker": "THG",
+    "name": "Hanover",
+    "aliases": [
+     "hanover"
+    ]
+   },
+   {
+    "ticker": "AIZ",
+    "name": "Assurant",
+    "aliases": [
+     "assurant"
+    ]
+   },
+   {
+    "ticker": "PRI",
+    "name": "Primerica",
+    "aliases": [
+     "primerica"
+    ]
+   },
+   {
+    "ticker": "CNO",
+    "name": "Colonial Penn (CNO)",
+    "aliases": [
+     "colonial penn",
+     "bankers life"
+    ]
    }
   ]
  },
@@ -10446,7 +14087,10 @@
   "no_stock": [
    "Fannie Mae",
    "Freddie Mac",
-   "Keller Williams"
+   "Keller Williams",
+   "Howard Hanna",
+   "Weichert",
+   "Long & Foster"
   ],
   "companies": [
    {
@@ -10465,7 +14109,12 @@
    {
     "ticker": "COMP",
     "name": "Compass",
-    "aliases": []
+    "aliases": [
+     "coldwell banker",
+     "century 21",
+     "sothebys realty",
+     "corcoran"
+    ]
    },
    {
     "ticker": "RKT",
@@ -10474,7 +14123,9 @@
      "rocket mortgage",
      "redfin",
      "mr cooper",
-     "rocket"
+     "rocket",
+     "quicken loans",
+     "quicken"
     ]
    },
    {
@@ -10580,8 +14231,47 @@
    {
     "ticker": "BRK-B",
     "name": "Berkshire Hathaway HomeServices",
-    "aliases": [],
+    "aliases": [
+     "clayton",
+     "clayton homes"
+    ],
     "stretch": true
+   },
+   {
+    "ticker": "DOUG",
+    "name": "Douglas Elliman",
+    "aliases": [
+     "douglas elliman"
+    ]
+   },
+   {
+    "ticker": "OPAD",
+    "name": "Offerpad",
+    "aliases": [
+     "offerpad"
+    ]
+   },
+   {
+    "ticker": "CCS",
+    "name": "Century Communities",
+    "aliases": [
+     "century communities"
+    ]
+   },
+   {
+    "ticker": "LGIH",
+    "name": "LGI Homes",
+    "aliases": [
+     "lgi"
+    ]
+   },
+   {
+    "ticker": "STC",
+    "name": "Stewart Title",
+    "aliases": [
+     "stewart",
+     "stewart title"
+    ]
    }
   ]
  },
@@ -10733,8 +14423,94 @@
     "ticker": "MAC",
     "name": "Macerich",
     "aliases": []
+   },
+   {
+    "ticker": "ESRT",
+    "name": "Empire State Realty",
+    "aliases": [
+     "empire state building",
+     "empire state"
+    ]
+   },
+   {
+    "ticker": "BX",
+    "name": "Blackstone",
+    "aliases": [
+     "blackstone"
+    ]
+   },
+   {
+    "ticker": "SBAC",
+    "name": "SBA Communications",
+    "aliases": [
+     "sba"
+    ]
+   },
+   {
+    "ticker": "KIM",
+    "name": "Kimco",
+    "aliases": [
+     "kimco"
+    ]
+   },
+   {
+    "ticker": "HST",
+    "name": "Host Hotels",
+    "aliases": [
+     "host hotels"
+    ]
+   },
+   {
+    "ticker": "WY",
+    "name": "Weyerhaeuser",
+    "aliases": [
+     "weyerhaeuser"
+    ]
+   },
+   {
+    "ticker": "SUI",
+    "name": "Sun Communities",
+    "aliases": [
+     "sun communities"
+    ]
+   },
+   {
+    "ticker": "DOC",
+    "name": "Healthpeak",
+    "aliases": [
+     "healthpeak"
+    ]
+   },
+   {
+    "ticker": "COLD",
+    "name": "Americold",
+    "aliases": [
+     "americold"
+    ]
+   },
+   {
+    "ticker": "WPC",
+    "name": "W. P. Carey",
+    "aliases": [
+     "wp carey"
+    ]
+   },
+   {
+    "ticker": "CPT",
+    "name": "Camden",
+    "aliases": [
+     "camden"
+    ]
+   },
+   {
+    "ticker": "ESS",
+    "name": "Essex",
+    "aliases": [
+     "essex"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "kitchen",
@@ -10756,7 +14532,21 @@
    "Breville",
    "Dyson",
    "Smeg",
-   "Lodge"
+   "Lodge",
+   "Cuisinart",
+   "Conair",
+   "All-Clad",
+   "T-fal",
+   "Nespresso",
+   "De'Longhi",
+   "Frigidaire",
+   "Thermador",
+   "Miele",
+   "Zwilling",
+   "Stanley",
+   "Thermos",
+   "Weber",
+   "NutriBullet"
   ],
   "companies": [
    {
@@ -10775,7 +14565,8 @@
     "aliases": [
      "ninja",
      "ninja creami",
-     "shark"
+     "shark",
+     "ninja foodi"
     ]
    },
    {
@@ -10882,6 +14673,21 @@
     "name": "Arm & Hammer",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "SWK",
+    "name": "Black+Decker (Stanley)",
+    "aliases": [
+     "black and decker",
+     "black decker"
+    ]
+   },
+   {
+    "ticker": "MIDD",
+    "name": "Viking (Middleby)",
+    "aliases": [
+     "viking"
+    ]
    }
   ]
  },
@@ -10903,7 +14709,12 @@
    "Burrow",
    "Casper",
    "Saatva",
-   "Avocado"
+   "Avocado",
+   "Serta",
+   "Simmons",
+   "Nectar",
+   "Pier 1",
+   "At Home"
   ],
   "companies": [
    {
@@ -11024,6 +14835,42 @@
     "ticker": "FND",
     "name": "Floor & Decor",
     "aliases": []
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "Shaw (Berkshire)",
+    "aliases": [
+     "shaw",
+     "shaw floors",
+     "nebraska furniture mart",
+     "rc willey"
+    ]
+   },
+   {
+    "ticker": "MLKN",
+    "name": "Herman Miller (MillerKnoll)",
+    "aliases": [
+     "herman miller",
+     "knoll",
+     "design within reach",
+     "dwr"
+    ]
+   },
+   {
+    "ticker": "HNI",
+    "name": "HNI",
+    "aliases": [
+     "hni",
+     "hon"
+    ]
+   },
+   {
+    "ticker": "DIBS",
+    "name": "1stDibs",
+    "aliases": [
+     "1stdibs",
+     "first dibs"
+    ]
    }
   ]
  },
@@ -11043,14 +14890,22 @@
    "Kohler",
    "Husqvarna",
    "Harbor Freight",
-   "Gorilla Glue"
+   "Gorilla Glue",
+   "Ace",
+   "Do it Best",
+   "Stihl",
+   "Ego",
+   "Greenworks"
   ],
   "companies": [
    {
     "ticker": "HD",
     "name": "Home Depot",
     "aliases": [
-     "husky"
+     "husky",
+     "hdx",
+     "glacier bay",
+     "hampton bay"
     ]
    },
    {
@@ -11075,7 +14930,8 @@
     "name": "PPG (Glidden)",
     "aliases": [
      "glidden",
-     "olympic paint"
+     "olympic paint",
+     "liquid nails"
     ]
    },
    {
@@ -11085,7 +14941,9 @@
      "behr",
      "delta faucet",
      "delta",
-     "masco"
+     "masco",
+     "hansgrohe",
+     "brizo"
     ]
    },
    {
@@ -11105,7 +14963,11 @@
      "dewalt",
      "craftsman",
      "black and decker",
-     "stanley"
+     "stanley",
+     "cub cadet",
+     "troy bilt",
+     "irwin",
+     "mac tools"
     ]
    },
    {
@@ -11232,7 +15094,76 @@
     "aliases": [
      "benjamin moore",
      "berkshire hathaway",
-     "berkshire"
+     "berkshire",
+     "johns manville"
+    ]
+   },
+   {
+    "ticker": "OC",
+    "name": "Owens Corning",
+    "aliases": [
+     "owens corning",
+     "pink panther insulation"
+    ]
+   },
+   {
+    "ticker": "ALLE",
+    "name": "Schlage (Allegion)",
+    "aliases": [
+     "schlage",
+     "allegion"
+    ]
+   },
+   {
+    "ticker": "NWL",
+    "name": "Rubbermaid (Newell)",
+    "aliases": [
+     "rubbermaid"
+    ]
+   },
+   {
+    "ticker": "SPB",
+    "name": "Spectracide (Spectrum)",
+    "aliases": [
+     "spectracide",
+     "hot shot",
+     "cutter"
+    ]
+   },
+   {
+    "ticker": "JCI",
+    "name": "Johnson Controls",
+    "aliases": [
+     "york"
+    ]
+   },
+   {
+    "ticker": "LPX",
+    "name": "LP",
+    "aliases": [
+     "lp",
+     "louisiana pacific"
+    ]
+   },
+   {
+    "ticker": "WY",
+    "name": "Weyerhaeuser",
+    "aliases": [
+     "weyerhaeuser"
+    ]
+   },
+   {
+    "ticker": "BLDR",
+    "name": "Builders FirstSource",
+    "aliases": [
+     "builders firstsource"
+    ]
+   },
+   {
+    "ticker": "WHR",
+    "name": "Whirlpool",
+    "aliases": [
+     "insinkerator"
     ]
    }
   ]
@@ -11249,7 +15180,9 @@
    "Kubota",
    "Land O'Lakes",
    "Mahindra",
-   "Claas"
+   "Claas",
+   "Monsanto",
+   "Perdue"
   ],
   "companies": [
    {
@@ -11381,6 +15314,99 @@
     "name": "Caterpillar",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "VMI",
+    "name": "Valmont",
+    "aliases": [
+     "valmont"
+    ]
+   },
+   {
+    "ticker": "ELAN",
+    "name": "Elanco",
+    "aliases": [
+     "elanco"
+    ]
+   },
+   {
+    "ticker": "DOLE",
+    "name": "Dole",
+    "aliases": [
+     "dole"
+    ]
+   },
+   {
+    "ticker": "AVO",
+    "name": "Mission Produce",
+    "aliases": [
+     "mission produce"
+    ]
+   },
+   {
+    "ticker": "PPC",
+    "name": "Pilgrim's Pride",
+    "aliases": [
+     "pilgrims",
+     "pilgrims pride"
+    ]
+   },
+   {
+    "ticker": "SFD",
+    "name": "Smithfield",
+    "aliases": [
+     "smithfield"
+    ]
+   },
+   {
+    "ticker": "HRL",
+    "name": "Hormel",
+    "aliases": [
+     "hormel",
+     "jennie o"
+    ]
+   },
+   {
+    "ticker": "INGR",
+    "name": "Ingredion",
+    "aliases": [
+     "ingredion"
+    ]
+   },
+   {
+    "ticker": "DAR",
+    "name": "Darling Ingredients",
+    "aliases": [
+     "darling"
+    ]
+   },
+   {
+    "ticker": "ICL",
+    "name": "ICL",
+    "aliases": [
+     "icl"
+    ]
+   },
+   {
+    "ticker": "IPI",
+    "name": "Intrepid Potash",
+    "aliases": [
+     "intrepid potash"
+    ]
+   },
+   {
+    "ticker": "TRMB",
+    "name": "Trimble",
+    "aliases": [
+     "trimble"
+    ]
+   },
+   {
+    "ticker": "TITN",
+    "name": "Titan Machinery",
+    "aliases": [
+     "titan machinery"
+    ]
    }
   ]
  },
@@ -11404,7 +15430,23 @@
    "Oikos",
    "Danone",
    "Cabot",
-   "Yoplait"
+   "Yoplait",
+   "Activia",
+   "Silk",
+   "So Delicious",
+   "Horizon",
+   "Stonyfield",
+   "Siggi's",
+   "Galbani",
+   "Polly-O",
+   "Johnsonville",
+   "Hood",
+   "Kerrygold",
+   "Babybel",
+   "Laughing Cow",
+   "Fage",
+   "Impossible",
+   "Dietz & Watson"
   ],
   "companies": [
    {
@@ -11416,7 +15458,10 @@
      "ball park",
      "ballpark franks",
      "state fair",
-     "any'tizers"
+     "any'tizers",
+     "hillshire",
+     "wright",
+     "aidells"
     ]
    },
    {
@@ -11518,7 +15563,9 @@
     "name": "Slim Jim (Conagra)",
     "aliases": [
      "slim jim",
-     "conagra"
+     "conagra",
+     "hebrew national",
+     "gardein"
     ]
    },
    {
@@ -11534,8 +15581,26 @@
      "kirkland"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "POST",
+    "name": "Bob Evans (Post)",
+    "aliases": [
+     "bob evans",
+     "egg beaters",
+     "crystal farms"
+    ]
+   },
+   {
+    "ticker": "KMB",
+    "name": "Lactaid (Kimberly-Clark)",
+    "aliases": [
+     "lactaid"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "food"
  },
  {
   "id": "condiments",
@@ -11551,7 +15616,17 @@
    "Maggi",
    "Duke's",
    "Bachan's",
-   "Yellowbird"
+   "Yellowbird",
+   "Tapatío",
+   "Valentina",
+   "Texas Pete",
+   "Louisiana Hot Sauce",
+   "Crystal",
+   "Ken's",
+   "Newman's Own",
+   "Goya",
+   "Morton",
+   "Sriracha"
   ],
   "companies": [
    {
@@ -11566,7 +15641,9 @@
      "heinz 57",
      "lea and perrins",
      "a1",
-     "primal kitchen"
+     "primal kitchen",
+     "miracle whip",
+     "claussen"
     ]
    },
    {
@@ -11620,7 +15697,11 @@
      "hunts",
      "ro-tel",
      "rotel",
-     "conagra"
+     "conagra",
+     "wish bone",
+     "frontera",
+     "vlasic",
+     "pam"
     ]
    },
    {
@@ -11637,7 +15718,8 @@
     "ticker": "GIS",
     "name": "Old El Paso",
     "aliases": [
-     "general mills"
+     "general mills",
+     "annies"
     ]
    },
    {
@@ -11646,7 +15728,10 @@
     "aliases": [
      "ortega",
      "b&g",
-     "maple grove farms"
+     "maple grove farms",
+     "spice islands",
+     "mrs dash",
+     "dash"
     ]
    },
    {
@@ -11664,8 +15749,18 @@
      "pepsico"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "MZTI",
+    "name": "Marzetti",
+    "aliases": [
+     "marzetti",
+     "new york bakery",
+     "sister schuberts"
+    ]
    }
-  ]
+  ],
+  "group": "food"
  },
  {
   "id": "pantry",
@@ -11681,7 +15776,25 @@
    "Nestlé",
    "Ben's Original",
    "Uncle Ben's",
-   "De Cecco"
+   "De Cecco",
+   "Ragú",
+   "Bertolli",
+   "Ronzoni",
+   "Bush's",
+   "StarKist",
+   "Bumble Bee",
+   "Chicken of the Sea",
+   "Maruchan",
+   "Cup Noodles",
+   "Top Ramen",
+   "Welch's",
+   "Domino Sugar",
+   "Del Monte",
+   "Wesson",
+   "Mazola",
+   "Carnation",
+   "Nesquik",
+   "Nutella"
   ],
   "companies": [
    {
@@ -11696,7 +15809,9 @@
      "v8",
      "swanson",
      "pace",
-     "snyders"
+     "snyders",
+     "pacific foods",
+     "spaghettios"
     ]
    },
    {
@@ -11709,7 +15824,9 @@
      "gold medal flour",
      "annies",
      "hamburger helper",
-     "cheerios"
+     "cheerios",
+     "old el paso",
+     "pillsbury"
     ]
    },
    {
@@ -11720,7 +15837,11 @@
      "jell-o",
      "jello",
      "stove top",
-     "kraft heinz"
+     "kraft heinz",
+     "velveeta",
+     "easy mac",
+     "kool aid",
+     "kraft"
     ]
    },
    {
@@ -11731,7 +15852,10 @@
      "duncan hines",
      "orville redenbacher",
      "hunts",
-     "pam"
+     "pam",
+     "swiss miss",
+     "la choy",
+     "log cabin"
     ]
    },
    {
@@ -11756,7 +15880,10 @@
     "aliases": [
      "crisco",
      "cream of wheat",
-     "b&g"
+     "b&g",
+     "green giant",
+     "b and m",
+     "ortega"
     ]
    },
    {
@@ -11765,7 +15892,10 @@
     "aliases": [
      "rice-a-roni",
      "pasta roni",
-     "quaker"
+     "quaker",
+     "near east",
+     "aunt jemima",
+     "pearl milling"
     ],
     "stretch": true
    },
@@ -11791,13 +15921,21 @@
     "name": "Knorr (Unilever)",
     "aliases": [
      "knorr",
-     "unilever"
+     "unilever",
+     "lipton soup",
+     "hellmanns"
     ]
    },
    {
     "ticker": "MKC",
     "name": "McCormick",
-    "aliases": []
+    "aliases": [
+     "zatarains",
+     "franks",
+     "frenchs",
+     "old bay",
+     "cholula"
+    ]
    },
    {
     "ticker": "HRL",
@@ -11806,7 +15944,8 @@
      "spam",
      "skippy",
      "dinty moore",
-     "hormel chili"
+     "hormel chili",
+     "planters"
     ]
    },
    {
@@ -11816,7 +15955,8 @@
      "libbys canned vegetables"
     ]
    }
-  ]
+  ],
+  "group": "food"
  },
  {
   "id": "coffee-tea",
@@ -11834,7 +15974,18 @@
    "Twinings",
    "Lipton",
    "Tetley",
-   "Death Wish"
+   "Death Wish",
+   "Nescafé",
+   "Coffee-mate",
+   "illy",
+   "Chock full o'Nuts",
+   "Eight O'Clock",
+   "Bigelow",
+   "Yogi",
+   "Tazo",
+   "International Delight",
+   "Caribou Coffee",
+   "Tim Hortons Coffee"
   ],
   "companies": [
    {
@@ -11852,7 +16003,8 @@
     "name": "Keurig Dr Pepper",
     "aliases": [
      "keurig",
-     "green mountain"
+     "green mountain",
+     "snapple"
     ]
    },
    {
@@ -11862,7 +16014,8 @@
      "folgers",
      "dunkin coffee",
      "cafe bustelo",
-     "smuckers"
+     "smuckers",
+     "bustelo"
     ]
    },
    {
@@ -11914,7 +16067,8 @@
     "name": "Pure Leaf (PepsiCo)",
     "aliases": [
      "pure leaf",
-     "pepsico"
+     "pepsico",
+     "brisk"
     ],
     "stretch": true
    },
@@ -11923,7 +16077,10 @@
     "name": "Gold Peak (Coca-Cola)",
     "aliases": [
      "gold peak",
-     "coca-cola"
+     "coca-cola",
+     "costa",
+     "costa coffee",
+     "honest tea"
     ],
     "stretch": true
    },
@@ -11943,8 +16100,32 @@
      "ninja"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "BRCB",
+    "name": "Black Rock Coffee",
+    "aliases": [
+     "black rock",
+     "black rock coffee"
+    ]
+   },
+   {
+    "ticker": "HBB",
+    "name": "Hamilton Beach",
+    "aliases": [
+     "hamilton beach"
+    ]
+   },
+   {
+    "ticker": "WHR",
+    "name": "KitchenAid (Whirlpool)",
+    "aliases": [
+     "kitchenaid"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "food"
  },
  {
   "id": "online-shopping",
@@ -11958,7 +16139,17 @@
    "Poshmark",
    "Vinted",
    "Faire",
-   "SSENSE"
+   "SSENSE",
+   "Mercari",
+   "OfferUp",
+   "Craigslist",
+   "Whatnot",
+   "StockX",
+   "GOAT",
+   "ASOS",
+   "Fashion Nova",
+   "Farfetch",
+   "TikTok Shop"
   ],
   "companies": [
    {
@@ -12096,6 +16287,117 @@
     "ticker": "SFIX",
     "name": "Stitch Fix",
     "aliases": []
+   },
+   {
+    "ticker": "META",
+    "name": "Facebook Marketplace (Meta)",
+    "aliases": [
+     "facebook marketplace",
+     "marketplace"
+    ]
+   },
+   {
+    "ticker": "CART",
+    "name": "Instacart",
+    "aliases": [
+     "instacart"
+    ]
+   },
+   {
+    "ticker": "BBY",
+    "name": "Best Buy",
+    "aliases": [
+     "best buy"
+    ]
+   },
+   {
+    "ticker": "HD",
+    "name": "Home Depot",
+    "aliases": [
+     "home depot"
+    ]
+   },
+   {
+    "ticker": "LOW",
+    "name": "Lowe's",
+    "aliases": [
+     "lowes"
+    ]
+   },
+   {
+    "ticker": "NKE",
+    "name": "Nike",
+    "aliases": [
+     "nike"
+    ]
+   },
+   {
+    "ticker": "AAPL",
+    "name": "Apple",
+    "aliases": [
+     "apple"
+    ]
+   },
+   {
+    "ticker": "M",
+    "name": "Macy's",
+    "aliases": [
+     "macys"
+    ]
+   },
+   {
+    "ticker": "KSS",
+    "name": "Kohl's",
+    "aliases": [
+     "kohls"
+    ]
+   },
+   {
+    "ticker": "ULTA",
+    "name": "Ulta",
+    "aliases": [
+     "ulta"
+    ]
+   },
+   {
+    "ticker": "GME",
+    "name": "GameStop",
+    "aliases": [
+     "gamestop"
+    ]
+   },
+   {
+    "ticker": "FLWS",
+    "name": "1-800-Flowers",
+    "aliases": [
+     "1 800 flowers",
+     "harry and david"
+    ]
+   },
+   {
+    "ticker": "LUXE",
+    "name": "Mytheresa (Net-a-Porter)",
+    "aliases": [
+     "net a porter",
+     "mytheresa",
+     "yoox"
+    ]
+   },
+   {
+    "ticker": "RENT",
+    "name": "Rent the Runway",
+    "aliases": [
+     "rent the runway"
+    ]
+   },
+   {
+    "ticker": "HIMS",
+    "name": "Hims & Hers",
+    "aliases": [
+     "hims",
+     "hers"
+    ],
+    "listed": "2021-01-21"
    }
   ]
  },
@@ -12118,7 +16420,13 @@
    "Luckin Coffee",
    "Lenovo",
    "Haier",
-   "DJI"
+   "DJI",
+   "Pop Mart",
+   "Mixue",
+   "Haidilao",
+   "Anta",
+   "Geely",
+   "Zeekr"
   ],
   "companies": [
    {
@@ -12252,8 +16560,111 @@
     "aliases": [
      "new oriental education"
     ]
+   },
+   {
+    "ticker": "IQ",
+    "name": "iQIYI",
+    "aliases": [
+     "iqiyi"
+    ]
+   },
+   {
+    "ticker": "MNSO",
+    "name": "Miniso",
+    "aliases": [
+     "miniso"
+    ]
+   },
+   {
+    "ticker": "FUTU",
+    "name": "Futu (Moomoo)",
+    "aliases": [
+     "futu",
+     "moomoo"
+    ]
+   },
+   {
+    "ticker": "TIGR",
+    "name": "Tiger Brokers",
+    "aliases": [
+     "tiger brokers",
+     "up fintech"
+    ]
+   },
+   {
+    "ticker": "PONY",
+    "name": "Pony.ai",
+    "aliases": [
+     "pony",
+     "pony ai"
+    ]
+   },
+   {
+    "ticker": "WRD",
+    "name": "WeRide",
+    "aliases": [
+     "weride"
+    ]
+   },
+   {
+    "ticker": "HSAI",
+    "name": "Hesai",
+    "aliases": [
+     "hesai"
+    ]
+   },
+   {
+    "ticker": "CHA",
+    "name": "Chagee",
+    "aliases": [
+     "chagee"
+    ]
+   },
+   {
+    "ticker": "ZH",
+    "name": "Zhihu",
+    "aliases": [
+     "zhihu"
+    ]
+   },
+   {
+    "ticker": "YMM",
+    "name": "Full Truck Alliance",
+    "aliases": [
+     "full truck alliance"
+    ]
+   },
+   {
+    "ticker": "BZ",
+    "name": "Kanzhun (Boss Zhipin)",
+    "aliases": [
+     "kanzhun",
+     "boss zhipin"
+    ]
+   },
+   {
+    "ticker": "ATAT",
+    "name": "Atour",
+    "aliases": [
+     "atour"
+    ]
+   },
+   {
+    "ticker": "GDS",
+    "name": "GDS",
+    "aliases": [
+     "gds"
+    ]
+   },
+   {
+    "ticker": "KC",
+    "name": "Kingsoft Cloud",
+    "aliases": [
+     "kingsoft"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "canada",
@@ -12271,7 +16682,14 @@
    "WestJet",
    "Constellation Software",
    "Spin Master",
-   "Dollarama"
+   "Dollarama",
+   "Hudson's Bay",
+   "Shoppers Drug Mart",
+   "Saputo",
+   "Maple Leaf Foods",
+   "McCain",
+   "Desjardins",
+   "Bauer"
   ],
   "companies": [
    {
@@ -12359,7 +16777,8 @@
     "ticker": "CNQ",
     "name": "Canadian Natural Resources",
     "aliases": [
-     "canadian natural"
+     "canadian natural",
+     "cnrl"
     ]
    },
    {
@@ -12392,7 +16811,9 @@
     "aliases": [
      "tim hortons",
      "timmies",
-     "restaurant brands international"
+     "restaurant brands international",
+     "rbi",
+     "restaurant brands"
     ]
    },
    {
@@ -12410,7 +16831,10 @@
    {
     "ticker": "NTR",
     "name": "Nutrien",
-    "aliases": []
+    "aliases": [
+     "potashcorp",
+     "potash corp"
+    ]
    },
    {
     "ticker": "CCJ",
@@ -12510,6 +16934,127 @@
     "aliases": [
      "rogers communications"
     ]
+   },
+   {
+    "ticker": "B",
+    "name": "Barrick",
+    "aliases": [
+     "barrick"
+    ]
+   },
+   {
+    "ticker": "KGC",
+    "name": "Kinross",
+    "aliases": [
+     "kinross"
+    ]
+   },
+   {
+    "ticker": "PAAS",
+    "name": "Pan American Silver",
+    "aliases": [
+     "pan american"
+    ]
+   },
+   {
+    "ticker": "NXE",
+    "name": "NexGen",
+    "aliases": [
+     "nexgen"
+    ]
+   },
+   {
+    "ticker": "DNN",
+    "name": "Denison",
+    "aliases": [
+     "denison"
+    ]
+   },
+   {
+    "ticker": "TAP",
+    "name": "Molson Coors",
+    "aliases": [
+     "molson",
+     "molson coors"
+    ]
+   },
+   {
+    "ticker": "FTS",
+    "name": "Fortis",
+    "aliases": [
+     "fortis"
+    ]
+   },
+   {
+    "ticker": "AQN",
+    "name": "Algonquin",
+    "aliases": [
+     "algonquin"
+    ]
+   },
+   {
+    "ticker": "TAC",
+    "name": "TransAlta",
+    "aliases": [
+     "transalta"
+    ]
+   },
+   {
+    "ticker": "PBA",
+    "name": "Pembina",
+    "aliases": [
+     "pembina"
+    ]
+   },
+   {
+    "ticker": "CAE",
+    "name": "CAE",
+    "aliases": [
+     "cae"
+    ]
+   },
+   {
+    "ticker": "IMO",
+    "name": "Imperial Oil (Esso)",
+    "aliases": [
+     "imperial oil",
+     "esso"
+    ]
+   },
+   {
+    "ticker": "GIB",
+    "name": "CGI",
+    "aliases": [
+     "cgi"
+    ]
+   },
+   {
+    "ticker": "DSGX",
+    "name": "Descartes",
+    "aliases": [
+     "descartes"
+    ]
+   },
+   {
+    "ticker": "LSPD",
+    "name": "Lightspeed",
+    "aliases": [
+     "lightspeed"
+    ]
+   },
+   {
+    "ticker": "BTG",
+    "name": "B2Gold",
+    "aliases": [
+     "b2gold"
+    ]
+   },
+   {
+    "ticker": "HBM",
+    "name": "Hudbay",
+    "aliases": [
+     "hudbay"
+    ]
    }
   ]
  },
@@ -12539,7 +17084,30 @@
    "Roche",
    "Bayer",
    "Lidl",
-   "Aldi"
+   "Aldi",
+   "Kering",
+   "Hermès",
+   "Chanel",
+   "Burberry",
+   "Prada",
+   "Moncler",
+   "Richemont",
+   "Rolex",
+   "Swatch",
+   "Danone",
+   "Reckitt",
+   "Henkel",
+   "Carlsberg",
+   "Pernod Ricard",
+   "Inditex",
+   "Tesco",
+   "Allianz",
+   "AXA",
+   "Rolls-Royce",
+   "BAE Systems",
+   "Vestas",
+   "Ørsted",
+   "Maersk"
   ],
   "companies": [
    {
@@ -12573,7 +17141,10 @@
    {
     "ticker": "GSK",
     "name": "GSK",
-    "aliases": []
+    "aliases": [
+     "glaxosmithkline",
+     "glaxo"
+    ]
    },
    {
     "ticker": "SNY",
@@ -12611,7 +17182,8 @@
      "corona",
      "michelob ultra",
      "bud light",
-     "beck's"
+     "beck's",
+     "anheuser busch"
     ]
    },
    {
@@ -12766,6 +17338,120 @@
     "ticker": "WPP",
     "name": "WPP",
     "aliases": []
+   },
+   {
+    "ticker": "LIN",
+    "name": "Linde",
+    "aliases": [
+     "linde"
+    ]
+   },
+   {
+    "ticker": "CRH",
+    "name": "CRH",
+    "aliases": [
+     "crh"
+    ]
+   },
+   {
+    "ticker": "NXPI",
+    "name": "NXP",
+    "aliases": [
+     "nxp"
+    ]
+   },
+   {
+    "ticker": "STM",
+    "name": "STMicro",
+    "aliases": [
+     "stmicro"
+    ]
+   },
+   {
+    "ticker": "ALC",
+    "name": "Alcon",
+    "aliases": [
+     "alcon"
+    ]
+   },
+   {
+    "ticker": "FLUT",
+    "name": "Flutter",
+    "aliases": [
+     "flutter"
+    ]
+   },
+   {
+    "ticker": "KLAR",
+    "name": "Klarna",
+    "aliases": [
+     "klarna"
+    ]
+   },
+   {
+    "ticker": "RYAAY",
+    "name": "Ryanair",
+    "aliases": [
+     "ryanair"
+    ]
+   },
+   {
+    "ticker": "IHG",
+    "name": "IHG",
+    "aliases": [
+     "ihg",
+     "holiday inn"
+    ]
+   },
+   {
+    "ticker": "NGG",
+    "name": "National Grid",
+    "aliases": [
+     "national grid"
+    ]
+   },
+   {
+    "ticker": "MT",
+    "name": "ArcelorMittal",
+    "aliases": [
+     "arcelormittal"
+    ]
+   },
+   {
+    "ticker": "RIO",
+    "name": "Rio Tinto",
+    "aliases": [
+     "rio tinto"
+    ]
+   },
+   {
+    "ticker": "BBVA",
+    "name": "BBVA",
+    "aliases": [
+     "bbva"
+    ]
+   },
+   {
+    "ticker": "LYG",
+    "name": "Lloyds",
+    "aliases": [
+     "lloyds"
+    ]
+   },
+   {
+    "ticker": "PSNY",
+    "name": "Polestar",
+    "aliases": [
+     "polestar"
+    ],
+    "listed": "2022-06-24"
+   },
+   {
+    "ticker": "ARGX",
+    "name": "argenx",
+    "aliases": [
+     "argenx"
+    ]
    }
   ]
  },
@@ -12779,7 +17465,14 @@
    "Grupo Bimbo",
    "Gruma",
    "Rappi",
-   "Falabella"
+   "Falabella",
+   "Pemex",
+   "Telmex",
+   "Grupo Modelo",
+   "José Cuervo",
+   "Banorte",
+   "Magalu",
+   "Natura"
   ],
   "companies": [
    {
@@ -12825,7 +17518,10 @@
     "aliases": [
      "brahma",
      "skol",
-     "antarctica"
+     "antarctica",
+     "guarana",
+     "guarana antarctica",
+     "quilmes"
     ]
    },
    {
@@ -12993,8 +17689,132 @@
     "name": "JBS",
     "aliases": [],
     "relisted": true
+   },
+   {
+    "ticker": "EMBJ",
+    "name": "Embraer",
+    "aliases": [
+     "embraer"
+    ]
+   },
+   {
+    "ticker": "SCCO",
+    "name": "Southern Copper",
+    "aliases": [
+     "southern copper"
+    ]
+   },
+   {
+    "ticker": "BAP",
+    "name": "Credicorp",
+    "aliases": [
+     "credicorp",
+     "bcp"
+    ]
+   },
+   {
+    "ticker": "BVN",
+    "name": "Buenaventura",
+    "aliases": [
+     "buenaventura"
+    ]
+   },
+   {
+    "ticker": "BCH",
+    "name": "Banco de Chile",
+    "aliases": [
+     "banco de chile"
+    ]
+   },
+   {
+    "ticker": "ENIC",
+    "name": "Enel Chile",
+    "aliases": [
+     "enel chile"
+    ]
+   },
+   {
+    "ticker": "TIMB",
+    "name": "TIM Brasil",
+    "aliases": [
+     "tim brasil",
+     "tim"
+    ]
+   },
+   {
+    "ticker": "VIV",
+    "name": "Vivo (Telefônica Brasil)",
+    "aliases": [
+     "vivo",
+     "telefonica brasil"
+    ]
+   },
+   {
+    "ticker": "INTR",
+    "name": "Inter&Co",
+    "aliases": [
+     "inter",
+     "banco inter"
+    ]
+   },
+   {
+    "ticker": "VTEX",
+    "name": "VTEX",
+    "aliases": [
+     "vtex"
+    ]
+   },
+   {
+    "ticker": "VLRS",
+    "name": "Volaris",
+    "aliases": [
+     "volaris"
+    ]
+   },
+   {
+    "ticker": "TX",
+    "name": "Ternium",
+    "aliases": [
+     "ternium"
+    ]
+   },
+   {
+    "ticker": "TS",
+    "name": "Tenaris",
+    "aliases": [
+     "tenaris"
+    ]
+   },
+   {
+    "ticker": "PAM",
+    "name": "Pampa Energía",
+    "aliases": [
+     "pampa"
+    ]
+   },
+   {
+    "ticker": "BMA",
+    "name": "Banco Macro",
+    "aliases": [
+     "banco macro"
+    ]
+   },
+   {
+    "ticker": "TEO",
+    "name": "Telecom Argentina",
+    "aliases": [
+     "telecom argentina"
+    ]
+   },
+   {
+    "ticker": "AGRO",
+    "name": "Adecoagro",
+    "aliases": [
+     "adecoagro"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "before-1900",
@@ -13007,7 +17827,15 @@
    "Yuengling",
    "Jim Beam",
    "Steinway",
-   "Pabst"
+   "Pabst",
+   "Nestlé",
+   "Heineken",
+   "Bacardi",
+   "Jameson",
+   "Sears",
+   "Hermès",
+   "Cartier",
+   "Louis Vuitton"
   ],
   "companies": [
    {
@@ -13101,13 +17929,16 @@
     "name": "Pepsi",
     "aliases": [
      "quaker",
-     "quaker oats"
+     "quaker oats",
+     "cracker jack"
     ]
    },
    {
     "ticker": "HSY",
     "name": "Hershey",
-    "aliases": []
+    "aliases": [
+     "hersheys"
+    ]
    },
    {
     "ticker": "CPB",
@@ -13118,7 +17949,10 @@
     "ticker": "KHC",
     "name": "Heinz (Kraft Heinz)",
     "aliases": [
-     "heinz"
+     "heinz",
+     "oscar mayer",
+     "jell o",
+     "grey poupon"
     ]
    },
    {
@@ -13126,7 +17960,9 @@
     "name": "General Mills (Gold Medal)",
     "aliases": [
      "general mills",
-     "gold medal flour"
+     "gold medal flour",
+     "pillsbury",
+     "gold medal"
     ]
    },
    {
@@ -13307,7 +18143,8 @@
     "name": "Guinness (Diageo)",
     "aliases": [
      "diageo",
-     "guinness"
+     "guinness",
+     "johnnie walker"
     ]
    },
    {
@@ -13336,6 +18173,129 @@
     "aliases": [
      "coned",
      "con ed"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "GS",
+    "name": "Goldman Sachs (1869)",
+    "aliases": [
+     "goldman sachs",
+     "goldman"
+    ]
+   },
+   {
+    "ticker": "XOM",
+    "name": "ExxonMobil (Standard Oil, 1870)",
+    "aliases": [
+     "exxon",
+     "exxonmobil",
+     "standard oil"
+    ]
+   },
+   {
+    "ticker": "CVX",
+    "name": "Chevron (1879)",
+    "aliases": [
+     "chevron"
+    ]
+   },
+   {
+    "ticker": "NOK",
+    "name": "Nokia (1865)",
+    "aliases": [
+     "nokia"
+    ]
+   },
+   {
+    "ticker": "PHG",
+    "name": "Philips (1891)",
+    "aliases": [
+     "philips"
+    ]
+   },
+   {
+    "ticker": "ERIC",
+    "name": "Ericsson (1876)",
+    "aliases": [
+     "ericsson"
+    ]
+   },
+   {
+    "ticker": "BNY",
+    "name": "BNY (1784)",
+    "aliases": [
+     "bny",
+     "bank of new york",
+     "bny mellon"
+    ]
+   },
+   {
+    "ticker": "STT",
+    "name": "State Street (1792)",
+    "aliases": [
+     "state street"
+    ]
+   },
+   {
+    "ticker": "NTRS",
+    "name": "Northern Trust (1889)",
+    "aliases": [
+     "northern trust"
+    ]
+   },
+   {
+    "ticker": "CVS",
+    "name": "Aetna (1853)",
+    "aliases": [
+     "aetna"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "CB",
+    "name": "Chubb (1882)",
+    "aliases": [
+     "chubb"
+    ]
+   },
+   {
+    "ticker": "MFC",
+    "name": "John Hancock (1862)",
+    "aliases": [
+     "john hancock",
+     "manulife"
+    ]
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "Berkshire Hathaway (1839)",
+    "aliases": [
+     "berkshire",
+     "berkshire hathaway"
+    ]
+   },
+   {
+    "ticker": "UL",
+    "name": "Unilever (1885)",
+    "aliases": [
+     "unilever",
+     "lever brothers"
+    ]
+   },
+   {
+    "ticker": "POST",
+    "name": "Post (1895)",
+    "aliases": [
+     "post"
+    ]
+   },
+   {
+    "ticker": "KMB",
+    "name": "Listerine (1879)",
+    "aliases": [
+     "listerine",
+     "kimberly clark"
     ],
     "stretch": true
    }
@@ -13716,8 +18676,745 @@
     "ticker": "SNDK",
     "name": "SanDisk",
     "aliases": []
+   },
+   {
+    "ticker": "ACI",
+    "name": "Albertsons (2020)",
+    "aliases": [
+     "albertsons"
+    ]
+   },
+   {
+    "ticker": "CARR",
+    "name": "Carrier (2020 spin-off)",
+    "aliases": [
+     "carrier"
+    ]
+   },
+   {
+    "ticker": "OTIS",
+    "name": "Otis (2020 spin-off)",
+    "aliases": [
+     "otis"
+    ]
+   },
+   {
+    "ticker": "WMG",
+    "name": "Warner Music (2020)",
+    "aliases": [
+     "warner music"
+    ]
+   },
+   {
+    "ticker": "LI",
+    "name": "Li Auto (2020)",
+    "aliases": [
+     "li auto"
+    ]
+   },
+   {
+    "ticker": "XPEV",
+    "name": "XPeng (2020)",
+    "aliases": [
+     "xpeng"
+    ]
+   },
+   {
+    "ticker": "BEKE",
+    "name": "KE Holdings (2020)",
+    "aliases": [
+     "ke holdings",
+     "beike"
+    ]
+   },
+   {
+    "ticker": "ASO",
+    "name": "Academy Sports (2020)",
+    "aliases": [
+     "academy"
+    ]
+   },
+   {
+    "ticker": "AI",
+    "name": "C3.ai (2020)",
+    "aliases": [
+     "c3",
+     "c3 ai"
+    ]
+   },
+   {
+    "ticker": "ASAN",
+    "name": "Asana (2020)",
+    "aliases": [
+     "asana"
+    ]
+   },
+   {
+    "ticker": "FROG",
+    "name": "JFrog (2020)",
+    "aliases": [
+     "jfrog"
+    ]
+   },
+   {
+    "ticker": "CRSR",
+    "name": "Corsair (2020)",
+    "aliases": [
+     "corsair"
+    ]
+   },
+   {
+    "ticker": "QS",
+    "name": "QuantumScape (2020)",
+    "aliases": [
+     "quantumscape"
+    ]
+   },
+   {
+    "ticker": "MP",
+    "name": "MP Materials (2020)",
+    "aliases": [
+     "mp materials"
+    ]
+   },
+   {
+    "ticker": "OPEN",
+    "name": "Opendoor (2020)",
+    "aliases": [
+     "opendoor"
+    ]
+   },
+   {
+    "ticker": "FOUR",
+    "name": "Shift4 (2020)",
+    "aliases": [
+     "shift4"
+    ]
+   },
+   {
+    "ticker": "VITL",
+    "name": "Vital Farms (2020)",
+    "aliases": [
+     "vital farms"
+    ]
+   },
+   {
+    "ticker": "ROOT",
+    "name": "Root Insurance (2020)",
+    "aliases": [
+     "root"
+    ]
+   },
+   {
+    "ticker": "OWL",
+    "name": "Blue Owl (2021)",
+    "aliases": [
+     "blue owl"
+    ]
+   },
+   {
+    "ticker": "REYN",
+    "name": "Reynolds (2020)",
+    "aliases": [
+     "reynolds",
+     "hefty"
+    ]
+   },
+   {
+    "ticker": "RSI",
+    "name": "Rush Street (2020)",
+    "aliases": [
+     "rush street",
+     "betrivers"
+    ]
+   },
+   {
+    "ticker": "DNUT",
+    "name": "Krispy Kreme (2021)",
+    "aliases": [
+     "krispy kreme"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "WOOF",
+    "name": "Petco (2021)",
+    "aliases": [
+     "petco"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "SG",
+    "name": "Sweetgreen (2021)",
+    "aliases": [
+     "sweetgreen"
+    ]
+   },
+   {
+    "ticker": "PTLO",
+    "name": "Portillo's (2021)",
+    "aliases": [
+     "portillos"
+    ]
+   },
+   {
+    "ticker": "OTLY",
+    "name": "Oatly (2021)",
+    "aliases": [
+     "oatly"
+    ]
+   },
+   {
+    "ticker": "COCO",
+    "name": "Vita Coco (2021)",
+    "aliases": [
+     "vita coco"
+    ]
+   },
+   {
+    "ticker": "ZVIA",
+    "name": "Zevia (2021)",
+    "aliases": [
+     "zevia"
+    ]
+   },
+   {
+    "ticker": "HNST",
+    "name": "Honest Company (2021)",
+    "aliases": [
+     "honest"
+    ]
+   },
+   {
+    "ticker": "CURV",
+    "name": "Torrid (2021)",
+    "aliases": [
+     "torrid"
+    ]
+   },
+   {
+    "ticker": "COOK",
+    "name": "Traeger (2021)",
+    "aliases": [
+     "traeger"
+    ]
+   },
+   {
+    "ticker": "ARHS",
+    "name": "Arhaus (2021)",
+    "aliases": [
+     "arhaus"
+    ]
+   },
+   {
+    "ticker": "BRLT",
+    "name": "Brilliant Earth (2021)",
+    "aliases": [
+     "brilliant earth"
+    ]
+   },
+   {
+    "ticker": "BRCC",
+    "name": "Black Rifle Coffee (2022)",
+    "aliases": [
+     "black rifle"
+    ],
+    "listed": "2022-02-10"
+   },
+   {
+    "ticker": "WEST",
+    "name": "Westrock Coffee (2022)",
+    "aliases": [
+     "westrock coffee"
+    ],
+    "listed": "2022-08-26"
+   },
+   {
+    "ticker": "NU",
+    "name": "Nubank (2021)",
+    "aliases": [
+     "nubank",
+     "nu"
+    ]
+   },
+   {
+    "ticker": "MQ",
+    "name": "Marqeta (2021)",
+    "aliases": [
+     "marqeta"
+    ]
+   },
+   {
+    "ticker": "PAYO",
+    "name": "Payoneer (2021)",
+    "aliases": [
+     "payoneer"
+    ],
+    "listed": "2021-06-28"
+   },
+   {
+    "ticker": "RELY",
+    "name": "Remitly (2021)",
+    "aliases": [
+     "remitly"
+    ]
+   },
+   {
+    "ticker": "DLO",
+    "name": "dLocal (2021)",
+    "aliases": [
+     "dlocal"
+    ]
+   },
+   {
+    "ticker": "FLYW",
+    "name": "Flywire (2021)",
+    "aliases": [
+     "flywire"
+    ]
+   },
+   {
+    "ticker": "SEZL",
+    "name": "Sezzle (2023)",
+    "aliases": [
+     "sezzle"
+    ]
+   },
+   {
+    "ticker": "ZIP",
+    "name": "ZipRecruiter (2021)",
+    "aliases": [
+     "ziprecruiter"
+    ]
+   },
+   {
+    "ticker": "FA",
+    "name": "First Advantage (2021)",
+    "aliases": [
+     "first advantage"
+    ]
+   },
+   {
+    "ticker": "COUR",
+    "name": "Coursera (2021)",
+    "aliases": [
+     "coursera"
+    ]
+   },
+   {
+    "ticker": "COMP",
+    "name": "Compass (2021)",
+    "aliases": [
+     "compass"
+    ]
+   },
+   {
+    "ticker": "UWMC",
+    "name": "UWM (2021)",
+    "aliases": [
+     "uwm",
+     "united wholesale mortgage"
+    ],
+    "listed": "2021-01-22"
+   },
+   {
+    "ticker": "LDI",
+    "name": "loanDepot (2021)",
+    "aliases": [
+     "loandepot"
+    ]
+   },
+   {
+    "ticker": "HIPO",
+    "name": "Hippo (2021)",
+    "aliases": [
+     "hippo"
+    ]
+   },
+   {
+    "ticker": "CLOV",
+    "name": "Clover Health (2021)",
+    "aliases": [
+     "clover health"
+    ],
+    "listed": "2021-01-08"
+   },
+   {
+    "ticker": "ALHC",
+    "name": "Alignment Health (2021)",
+    "aliases": [
+     "alignment health"
+    ]
+   },
+   {
+    "ticker": "CHPT",
+    "name": "ChargePoint (2021)",
+    "aliases": [
+     "chargepoint"
+    ],
+    "listed": "2021-03-01"
+   },
+   {
+    "ticker": "EVGO",
+    "name": "EVgo (2021)",
+    "aliases": [
+     "evgo"
+    ],
+    "listed": "2021-07-02"
+   },
+   {
+    "ticker": "SHLS",
+    "name": "Shoals (2021)",
+    "aliases": [
+     "shoals"
+    ]
+   },
+   {
+    "ticker": "ARRY",
+    "name": "Array Technologies (2020)",
+    "aliases": [
+     "array"
+    ]
+   },
+   {
+    "ticker": "FLNC",
+    "name": "Fluence (2021)",
+    "aliases": [
+     "fluence"
+    ]
+   },
+   {
+    "ticker": "SMR",
+    "name": "NuScale (2022)",
+    "aliases": [
+     "nuscale"
+    ],
+    "listed": "2022-05-03"
+   },
+   {
+    "ticker": "NNE",
+    "name": "Nano Nuclear (2024)",
+    "aliases": [
+     "nano nuclear"
+    ]
+   },
+   {
+    "ticker": "LAC",
+    "name": "Lithium Americas (2023)",
+    "aliases": [
+     "lithium americas"
+    ]
+   },
+   {
+    "ticker": "PSNY",
+    "name": "Polestar (2022)",
+    "aliases": [
+     "polestar"
+    ],
+    "listed": "2022-06-24"
+   },
+   {
+    "ticker": "VFS",
+    "name": "VinFast (2023)",
+    "aliases": [
+     "vinfast"
+    ],
+    "listed": "2023-08-15"
+   },
+   {
+    "ticker": "ZIM",
+    "name": "ZIM (2021)",
+    "aliases": [
+     "zim"
+    ]
+   },
+   {
+    "ticker": "DRVN",
+    "name": "Driven Brands (2021)",
+    "aliases": [
+     "driven brands",
+     "take 5"
+    ]
+   },
+   {
+    "ticker": "PLTK",
+    "name": "Playtika (2021)",
+    "aliases": [
+     "playtika"
+    ]
+   },
+   {
+    "ticker": "LUXE",
+    "name": "Mytheresa (2021)",
+    "aliases": [
+     "mytheresa"
+    ]
+   },
+   {
+    "ticker": "TBLA",
+    "name": "Taboola (2021)",
+    "aliases": [
+     "taboola"
+    ],
+    "listed": "2021-06-30"
+   },
+   {
+    "ticker": "GENI",
+    "name": "Genius Sports (2021)",
+    "aliases": [
+     "genius sports"
+    ],
+    "listed": "2021-04-21"
+   },
+   {
+    "ticker": "SRAD",
+    "name": "Sportradar (2021)",
+    "aliases": [
+     "sportradar"
+    ]
+   },
+   {
+    "ticker": "FRSH",
+    "name": "Freshworks (2021)",
+    "aliases": [
+     "freshworks"
+    ]
+   },
+   {
+    "ticker": "APP",
+    "name": "AppLovin (2021)",
+    "aliases": [
+     "applovin"
+    ]
+   },
+   {
+    "ticker": "LUCK",
+    "name": "Lucky Strike (Bowlero, 2021)",
+    "aliases": [
+     "lucky strike",
+     "bowlero"
+    ]
+   },
+   {
+    "ticker": "GFS",
+    "name": "GlobalFoundries (2021)",
+    "aliases": [
+     "globalfoundries"
+    ]
+   },
+   {
+    "ticker": "DOCN",
+    "name": "DigitalOcean (2021)",
+    "aliases": [
+     "digitalocean"
+    ]
+   },
+   {
+    "ticker": "BKKT",
+    "name": "Bakkt (2021)",
+    "aliases": [
+     "bakkt"
+    ],
+    "listed": "2021-10-18"
+   },
+   {
+    "ticker": "IREN",
+    "name": "IREN (2021)",
+    "aliases": [
+     "iren",
+     "iris energy"
+    ]
+   },
+   {
+    "ticker": "CIFR",
+    "name": "Cipher Mining (2021)",
+    "aliases": [
+     "cipher"
+    ],
+    "listed": "2021-08-30"
+   },
+   {
+    "ticker": "PL",
+    "name": "Planet Labs (2021)",
+    "aliases": [
+     "planet",
+     "planet labs"
+    ],
+    "listed": "2021-12-08"
+   },
+   {
+    "ticker": "BKSY",
+    "name": "BlackSky (2021)",
+    "aliases": [
+     "blacksky"
+    ],
+    "listed": "2021-09-10"
+   },
+   {
+    "ticker": "RDW",
+    "name": "Redwire (2021)",
+    "aliases": [
+     "redwire"
+    ],
+    "listed": "2021-09-03"
+   },
+   {
+    "ticker": "LUNR",
+    "name": "Intuitive Machines (2023)",
+    "aliases": [
+     "intuitive machines"
+    ],
+    "listed": "2023-02-14"
+   },
+   {
+    "ticker": "SOUN",
+    "name": "SoundHound (2022)",
+    "aliases": [
+     "soundhound"
+    ],
+    "listed": "2022-04-28"
+   },
+   {
+    "ticker": "BBAI",
+    "name": "BigBear.ai (2021)",
+    "aliases": [
+     "bigbear",
+     "bigbear ai"
+    ],
+    "listed": "2021-12-08"
+   },
+   {
+    "ticker": "GXO",
+    "name": "GXO (2021 spin-off)",
+    "aliases": [
+     "gxo"
+    ]
+   },
+   {
+    "ticker": "ZGN",
+    "name": "Zegna (2021)",
+    "aliases": [
+     "zegna"
+    ]
+   },
+   {
+    "ticker": "ULCC",
+    "name": "Frontier Airlines (2021)",
+    "aliases": [
+     "frontier"
+    ]
+   },
+   {
+    "ticker": "HLN",
+    "name": "Haleon (2022 spin-off)",
+    "aliases": [
+     "haleon"
+    ]
+   },
+   {
+    "ticker": "GEHC",
+    "name": "GE HealthCare (2023 spin-off)",
+    "aliases": [
+     "ge healthcare"
+    ]
+   },
+   {
+    "ticker": "BLCO",
+    "name": "Bausch + Lomb (2022)",
+    "aliases": [
+     "bausch and lomb",
+     "bausch"
+    ]
+   },
+   {
+    "ticker": "NXT",
+    "name": "Nextracker (2023)",
+    "aliases": [
+     "nextracker",
+     "nextpower"
+    ]
+   },
+   {
+    "ticker": "MSGE",
+    "name": "MSG Entertainment (2023 spin-off)",
+    "aliases": [
+     "msg entertainment"
+    ]
+   },
+   {
+    "ticker": "SPHR",
+    "name": "Sphere (2023 spin-off)",
+    "aliases": [
+     "sphere"
+    ]
+   },
+   {
+    "ticker": "BAM",
+    "name": "Brookfield Asset Management (2022 spin-off)",
+    "aliases": [
+     "brookfield asset management"
+    ]
+   },
+   {
+    "ticker": "KRMN",
+    "name": "Karman (2025)",
+    "aliases": [
+     "karman"
+    ]
+   },
+   {
+    "ticker": "VOYG",
+    "name": "Voyager (2025)",
+    "aliases": [
+     "voyager"
+    ]
+   },
+   {
+    "ticker": "FLY",
+    "name": "Firefly Aerospace (2025)",
+    "aliases": [
+     "firefly"
+    ]
+   },
+   {
+    "ticker": "BLSH",
+    "name": "Bullish (2025)",
+    "aliases": [
+     "bullish"
+    ]
+   },
+   {
+    "ticker": "GEMI",
+    "name": "Gemini (2025)",
+    "aliases": [
+     "gemini"
+    ]
+   },
+   {
+    "ticker": "NTSK",
+    "name": "Netskope (2025)",
+    "aliases": [
+     "netskope"
+    ]
+   },
+   {
+    "ticker": "Q",
+    "name": "Qnity (2025 spin-off)",
+    "aliases": [
+     "qnity"
+    ]
+   },
+   {
+    "ticker": "MICC",
+    "name": "Magnum Ice Cream (2025 spin-off)",
+    "aliases": [
+     "magnum",
+     "magnum ice cream"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "one-letter",
@@ -13836,7 +19533,8 @@
     "name": "Zillow",
     "aliases": []
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "word-tickers",
@@ -14191,8 +19889,409 @@
     "ticker": "MASS",
     "name": "908 Devices",
     "aliases": []
+   },
+   {
+    "ticker": "COST",
+    "name": "Costco (COST)",
+    "aliases": [
+     "costco"
+    ]
+   },
+   {
+    "ticker": "COIN",
+    "name": "Coinbase (COIN)",
+    "aliases": [
+     "coinbase"
+    ]
+   },
+   {
+    "ticker": "SNAP",
+    "name": "Snap (SNAP)",
+    "aliases": [
+     "snap",
+     "snapchat"
+    ]
+   },
+   {
+    "ticker": "RUN",
+    "name": "Sunrun (RUN)",
+    "aliases": [
+     "sunrun"
+    ]
+   },
+   {
+    "ticker": "PLUG",
+    "name": "Plug Power (PLUG)",
+    "aliases": [
+     "plug power"
+    ]
+   },
+   {
+    "ticker": "POST",
+    "name": "Post (POST)",
+    "aliases": [
+     "post"
+    ]
+   },
+   {
+    "ticker": "GAP",
+    "name": "Gap (GAP)",
+    "aliases": [
+     "gap",
+     "old navy"
+    ]
+   },
+   {
+    "ticker": "PEP",
+    "name": "PepsiCo (PEP)",
+    "aliases": [
+     "pepsico",
+     "pepsi"
+    ]
+   },
+   {
+    "ticker": "OWL",
+    "name": "Blue Owl (OWL)",
+    "aliases": [
+     "blue owl"
+    ]
+   },
+   {
+    "ticker": "TRIP",
+    "name": "Tripadvisor (TRIP)",
+    "aliases": [
+     "tripadvisor"
+    ]
+   },
+   {
+    "ticker": "JACK",
+    "name": "Jack in the Box (JACK)",
+    "aliases": [
+     "jack in the box"
+    ]
+   },
+   {
+    "ticker": "CALM",
+    "name": "Cal-Maine (CALM)",
+    "aliases": [
+     "cal maine"
+    ]
+   },
+   {
+    "ticker": "DECK",
+    "name": "Deckers (DECK)",
+    "aliases": [
+     "deckers",
+     "hoka",
+     "ugg"
+    ]
+   },
+   {
+    "ticker": "FIVE",
+    "name": "Five Below (FIVE)",
+    "aliases": [
+     "five below"
+    ]
+   },
+   {
+    "ticker": "FOUR",
+    "name": "Shift4 (FOUR)",
+    "aliases": [
+     "shift4"
+    ]
+   },
+   {
+    "ticker": "FIG",
+    "name": "Figma (FIG)",
+    "aliases": [
+     "figma"
+    ]
+   },
+   {
+    "ticker": "FLY",
+    "name": "Firefly (FLY)",
+    "aliases": [
+     "firefly"
+    ]
+   },
+   {
+    "ticker": "JAZZ",
+    "name": "Jazz Pharmaceuticals (JAZZ)",
+    "aliases": [
+     "jazz pharmaceuticals"
+    ]
+   },
+   {
+    "ticker": "OUT",
+    "name": "Outfront (OUT)",
+    "aliases": [
+     "outfront"
+    ]
+   },
+   {
+    "ticker": "RIOT",
+    "name": "Riot Platforms (RIOT)",
+    "aliases": [
+     "riot platforms"
+    ]
+   },
+   {
+    "ticker": "SAIL",
+    "name": "SailPoint (SAIL)",
+    "aliases": [
+     "sailpoint"
+    ]
+   },
+   {
+    "ticker": "LINE",
+    "name": "Lineage (LINE)",
+    "aliases": [
+     "lineage"
+    ]
+   },
+   {
+    "ticker": "LION",
+    "name": "Lionsgate (LION)",
+    "aliases": [
+     "lionsgate"
+    ],
+    "listed": "2024-05-14"
+   },
+   {
+    "ticker": "MAN",
+    "name": "Manpower (MAN)",
+    "aliases": [
+     "manpower",
+     "manpowergroup"
+    ]
+   },
+   {
+    "ticker": "MET",
+    "name": "MetLife (MET)",
+    "aliases": [
+     "metlife"
+    ]
+   },
+   {
+    "ticker": "PEG",
+    "name": "PSEG (PEG)",
+    "aliases": [
+     "pseg"
+    ]
+   },
+   {
+    "ticker": "SUN",
+    "name": "Sunoco (SUN)",
+    "aliases": [
+     "sunoco"
+    ]
+   },
+   {
+    "ticker": "WEST",
+    "name": "Westrock Coffee (WEST)",
+    "aliases": [
+     "westrock coffee"
+    ],
+    "listed": "2022-08-26"
+   },
+   {
+    "ticker": "COCO",
+    "name": "Vita Coco (COCO)",
+    "aliases": [
+     "vita coco"
+    ]
+   },
+   {
+    "ticker": "AIR",
+    "name": "AAR (AIR)",
+    "aliases": [
+     "aar"
+    ]
+   },
+   {
+    "ticker": "ARE",
+    "name": "Alexandria Real Estate (ARE)",
+    "aliases": [
+     "alexandria"
+    ]
+   },
+   {
+    "ticker": "EYE",
+    "name": "America's Best (EYE)",
+    "aliases": [
+     "national vision",
+     "americas best"
+    ]
+   },
+   {
+    "ticker": "HUT",
+    "name": "Hut 8 (HUT)",
+    "aliases": [
+     "hut 8"
+    ]
+   },
+   {
+    "ticker": "GILD",
+    "name": "Gilead (GILD)",
+    "aliases": [
+     "gilead"
+    ]
+   },
+   {
+    "ticker": "RELY",
+    "name": "Remitly (RELY)",
+    "aliases": [
+     "remitly"
+    ]
+   },
+   {
+    "ticker": "SKIN",
+    "name": "Beauty Health (SKIN)",
+    "aliases": [
+     "hydrafacial"
+    ],
+    "listed": "2021-05-05"
+   },
+   {
+    "ticker": "MAC",
+    "name": "Macerich (MAC)",
+    "aliases": [
+     "macerich"
+    ]
+   },
+   {
+    "ticker": "MAR",
+    "name": "Marriott (MAR)",
+    "aliases": [
+     "marriott"
+    ]
+   },
+   {
+    "ticker": "CENT",
+    "name": "Central Garden (CENT)",
+    "aliases": [
+     "central garden"
+    ]
+   },
+   {
+    "ticker": "DIN",
+    "name": "Dine Brands (DIN)",
+    "aliases": [
+     "dine brands",
+     "ihop",
+     "applebees"
+    ]
+   },
+   {
+    "ticker": "ELF",
+    "name": "e.l.f. Beauty (ELF)",
+    "aliases": [
+     "elf beauty"
+    ]
+   },
+   {
+    "ticker": "LAD",
+    "name": "Lithia (LAD)",
+    "aliases": [
+     "lithia"
+    ]
+   },
+   {
+    "ticker": "LOT",
+    "name": "Lotus (LOT)",
+    "aliases": [
+     "lotus"
+    ],
+    "listed": "2024-02-23"
+   },
+   {
+    "ticker": "LUXE",
+    "name": "Mytheresa (LUXE)",
+    "aliases": [
+     "mytheresa"
+    ]
+   },
+   {
+    "ticker": "ZIP",
+    "name": "ZipRecruiter (ZIP)",
+    "aliases": [
+     "ziprecruiter"
+    ]
+   },
+   {
+    "ticker": "STUB",
+    "name": "StubHub (STUB)",
+    "aliases": [
+     "stubhub"
+    ]
+   },
+   {
+    "ticker": "AXON",
+    "name": "Axon (AXON)",
+    "aliases": [
+     "taser"
+    ]
+   },
+   {
+    "ticker": "FANG",
+    "name": "Diamondback (FANG)",
+    "aliases": [
+     "diamondback"
+    ]
+   },
+   {
+    "ticker": "LOCO",
+    "name": "El Pollo Loco (LOCO)",
+    "aliases": [
+     "el pollo loco"
+    ]
+   },
+   {
+    "ticker": "VALE",
+    "name": "Vale (VALE)",
+    "aliases": []
+   },
+   {
+    "ticker": "CAVA",
+    "name": "Cava (CAVA)",
+    "aliases": []
+   },
+   {
+    "ticker": "DELL",
+    "name": "Dell (DELL)",
+    "aliases": []
+   },
+   {
+    "ticker": "META",
+    "name": "Meta (META)",
+    "aliases": [
+     "facebook"
+    ]
+   },
+   {
+    "ticker": "CUBE",
+    "name": "CubeSmart (CUBE)",
+    "aliases": [
+     "cubesmart"
+    ]
+   },
+   {
+    "ticker": "REAL",
+    "name": "The RealReal (REAL)",
+    "aliases": [
+     "therealreal",
+     "realreal"
+    ]
+   },
+   {
+    "ticker": "BURL",
+    "name": "Burlington (BURL)",
+    "aliases": [
+     "burlington"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "named-after-place",
@@ -14202,7 +20301,12 @@
   "no_stock": [
    "Patagonia",
    "Fiji Water",
-   "Arizona Iced Tea"
+   "Arizona Iced Tea",
+   "Fiji",
+   "New York Life",
+   "Boston Market",
+   "California Pizza Kitchen",
+   "Jersey Mike's"
   ],
   "companies": [
    {
@@ -14247,7 +20351,9 @@
     "ticker": "ALK",
     "name": "Alaska Airlines",
     "aliases": [
-     "alaska air"
+     "alaska air",
+     "hawaiian airlines",
+     "hawaiian"
     ]
    },
    {
@@ -14387,6 +20493,221 @@
     "ticker": "TPL",
     "name": "Texas Pacific Land",
     "aliases": []
+   },
+   {
+    "ticker": "BUD",
+    "name": "Budweiser (AB InBev)",
+    "aliases": [
+     "budweiser"
+    ]
+   },
+   {
+    "ticker": "MO",
+    "name": "Marlboro (Altria)",
+    "aliases": [
+     "marlboro",
+     "virginia slims"
+    ]
+   },
+   {
+    "ticker": "BTI",
+    "name": "Winston-Salem brands (BAT)",
+    "aliases": [
+     "winston",
+     "salem",
+     "newport"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "MDLZ",
+    "name": "Fig Newtons (Mondelez)",
+    "aliases": [
+     "fig newtons",
+     "newtons"
+    ]
+   },
+   {
+    "ticker": "MKC",
+    "name": "Old Bay (McCormick)",
+    "aliases": [
+     "old bay"
+    ]
+   },
+   {
+    "ticker": "PRMB",
+    "name": "Poland Spring (Primo Brands)",
+    "aliases": [
+     "poland spring",
+     "zephyrhills",
+     "deer park"
+    ]
+   },
+   {
+    "ticker": "STZ",
+    "name": "Pacifico (Constellation)",
+    "aliases": [
+     "pacifico"
+    ]
+   },
+   {
+    "ticker": "RCL",
+    "name": "Royal Caribbean",
+    "aliases": [
+     "royal caribbean"
+    ]
+   },
+   {
+    "ticker": "NCLH",
+    "name": "Norwegian Cruise Line",
+    "aliases": [
+     "norwegian"
+    ]
+   },
+   {
+    "ticker": "CCL",
+    "name": "Holland America (Carnival)",
+    "aliases": [
+     "holland america"
+    ]
+   },
+   {
+    "ticker": "HSBC",
+    "name": "HSBC (Hong Kong & Shanghai)",
+    "aliases": [
+     "hsbc"
+    ]
+   },
+   {
+    "ticker": "TSM",
+    "name": "TSMC (Taiwan)",
+    "aliases": [
+     "tsmc",
+     "taiwan semiconductor"
+    ]
+   },
+   {
+    "ticker": "PCG",
+    "name": "PG&E (Pacific Gas & Electric)",
+    "aliases": [
+     "pg and e",
+     "pacific gas and electric"
+    ]
+   },
+   {
+    "ticker": "EIX",
+    "name": "Southern California Edison",
+    "aliases": [
+     "southern california edison",
+     "sce"
+    ]
+   },
+   {
+    "ticker": "SO",
+    "name": "Georgia Power (Southern)",
+    "aliases": [
+     "georgia power",
+     "alabama power"
+    ]
+   },
+   {
+    "ticker": "NEE",
+    "name": "Florida Power & Light (NextEra)",
+    "aliases": [
+     "florida power and light",
+     "fpl"
+    ]
+   },
+   {
+    "ticker": "HE",
+    "name": "Hawaiian Electric",
+    "aliases": [
+     "hawaiian electric"
+    ]
+   },
+   {
+    "ticker": "MBUU",
+    "name": "Malibu Boats",
+    "aliases": [
+     "malibu"
+    ]
+   },
+   {
+    "ticker": "LOPE",
+    "name": "Grand Canyon Education",
+    "aliases": [
+     "grand canyon",
+     "grand canyon university"
+    ]
+   },
+   {
+    "ticker": "PENN",
+    "name": "Hollywood Casino (Penn)",
+    "aliases": [
+     "hollywood casino"
+    ]
+   },
+   {
+    "ticker": "BMO",
+    "name": "Bank of Montreal",
+    "aliases": [
+     "bank of montreal",
+     "bmo"
+    ]
+   },
+   {
+    "ticker": "BNS",
+    "name": "Bank of Nova Scotia",
+    "aliases": [
+     "scotiabank",
+     "bank of nova scotia"
+    ]
+   },
+   {
+    "ticker": "CNI",
+    "name": "Canadian National",
+    "aliases": [
+     "canadian national",
+     "cn"
+    ]
+   },
+   {
+    "ticker": "CP",
+    "name": "Canadian Pacific",
+    "aliases": [
+     "canadian pacific",
+     "cpkc"
+    ]
+   },
+   {
+    "ticker": "CSIQ",
+    "name": "Canadian Solar",
+    "aliases": [
+     "canadian solar"
+    ]
+   },
+   {
+    "ticker": "PNC",
+    "name": "PNC (Pittsburgh)",
+    "aliases": [
+     "pnc"
+    ]
+   },
+   {
+    "ticker": "ICE",
+    "name": "NYSE (ICE)",
+    "aliases": [
+     "nyse",
+     "new york stock exchange"
+    ]
+   },
+   {
+    "ticker": "CME",
+    "name": "CME (Chicago)",
+    "aliases": [
+     "cme",
+     "chicago mercantile exchange"
+    ]
    }
   ]
  },
@@ -14407,7 +20728,20 @@
    "Bacardi",
    "Mack Trucks",
    "Vineyard Vines",
-   "Kellogg's"
+   "Kellogg's",
+   "Twitter",
+   "X",
+   "Nestlé",
+   "Panda Express",
+   "Hooters",
+   "Red Lobster",
+   "Greyhound",
+   "Jägermeister",
+   "Wild Turkey",
+   "Grey Goose",
+   "Jose Cuervo",
+   "Caribou Coffee",
+   "WWF"
   ],
   "companies": [
    {
@@ -14422,7 +20756,8 @@
     "name": "Ford Mustang (pony)",
     "aliases": [
      "ford",
-     "mustang"
+     "mustang",
+     "bronco"
     ]
    },
    {
@@ -14433,7 +20768,10 @@
      "ram trucks",
      "dodge ram",
      "peugeot",
-     "stellantis"
+     "stellantis",
+     "alfa romeo",
+     "abarth",
+     "dodge"
     ]
    },
    {
@@ -14550,6 +20888,156 @@
      "leo the lion"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "TRIP",
+    "name": "Tripadvisor (owl)",
+    "aliases": [
+     "tripadvisor"
+    ]
+   },
+   {
+    "ticker": "INTU",
+    "name": "Mailchimp (Intuit)",
+    "aliases": [
+     "mailchimp"
+    ]
+   },
+   {
+    "ticker": "CMCSA",
+    "name": "NBC peacock (Comcast)",
+    "aliases": [
+     "nbc",
+     "peacock"
+    ]
+   },
+   {
+    "ticker": "LOCO",
+    "name": "El Pollo Loco (chicken)",
+    "aliases": [
+     "el pollo loco"
+    ]
+   },
+   {
+    "ticker": "BUD",
+    "name": "Budweiser (eagle)",
+    "aliases": [
+     "budweiser"
+    ]
+   },
+   {
+    "ticker": "OWL",
+    "name": "Blue Owl",
+    "aliases": [
+     "blue owl"
+    ]
+   },
+   {
+    "ticker": "TROW",
+    "name": "T. Rowe Price (bighorn sheep)",
+    "aliases": [
+     "t rowe price",
+     "t rowe"
+    ]
+   },
+   {
+    "ticker": "BCS",
+    "name": "Barclays (eagle)",
+    "aliases": [
+     "barclays"
+    ]
+   },
+   {
+    "ticker": "ING",
+    "name": "ING (lion)",
+    "aliases": [
+     "ing"
+    ]
+   },
+   {
+    "ticker": "LYG",
+    "name": "Lloyds (horse)",
+    "aliases": [
+     "lloyds"
+    ]
+   },
+   {
+    "ticker": "RY",
+    "name": "RBC (lion)",
+    "aliases": [
+     "rbc"
+    ]
+   },
+   {
+    "ticker": "DINO",
+    "name": "Sinclair (dinosaur)",
+    "aliases": [
+     "sinclair",
+     "hf sinclair"
+    ]
+   },
+   {
+    "ticker": "CPB",
+    "name": "Goldfish (Campbell's)",
+    "aliases": [
+     "goldfish"
+    ]
+   },
+   {
+    "ticker": "MICC",
+    "name": "Klondike (Magnum, polar bear)",
+    "aliases": [
+     "klondike"
+    ]
+   },
+   {
+    "ticker": "TXT",
+    "name": "Arctic Cat (Textron)",
+    "aliases": [
+     "arctic cat"
+    ]
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "Geico gecko (Berkshire)",
+    "aliases": [
+     "geico"
+    ]
+   },
+   {
+    "ticker": "AFL",
+    "name": "Aflac duck",
+    "aliases": [
+     "aflac"
+    ]
+   },
+   {
+    "ticker": "ENR",
+    "name": "Energizer bunny",
+    "aliases": [
+     "energizer"
+    ]
+   },
+   {
+    "ticker": "PEP",
+    "name": "Cheetos (Chester Cheetah)",
+    "aliases": [
+     "cheetos"
+    ]
+   },
+   {
+    "ticker": "GIS",
+    "name": "Trix rabbit (General Mills)",
+    "aliases": [
+     "trix"
+    ]
+   },
+   {
+    "ticker": "PLBY",
+    "name": "Playboy (rabbit)",
+    "aliases": [
+     "playboy"
+    ]
    }
   ]
  },
@@ -14568,7 +21056,14 @@
    "Blue Origin",
    "Golden Corral",
    "Orangetheory",
-   "Red Roof"
+   "Red Roof",
+   "Red Roof Inn",
+   "Red Wing",
+   "Red Baron",
+   "Blue Diamond",
+   "Blue Bunny",
+   "Yellow Tail",
+   "Green Bay Packers"
   ],
   "companies": [
    {
@@ -14599,7 +21094,9 @@
     "ticker": "GIS",
     "name": "Blue Buffalo (General Mills)",
     "aliases": [
-     "blue buffalo"
+     "blue buffalo",
+     "golden grahams",
+     "gold medal"
     ]
    },
    {
@@ -14732,6 +21229,116 @@
     "name": "BlackSky",
     "aliases": [],
     "listed": "2021-09-10"
+   },
+   {
+    "ticker": "GAP",
+    "name": "Old Navy (Gap)",
+    "aliases": [
+     "old navy"
+    ]
+   },
+   {
+    "ticker": "SIG",
+    "name": "Blue Nile (Signet)",
+    "aliases": [
+     "blue nile"
+    ]
+   },
+   {
+    "ticker": "RCI",
+    "name": "Blue Jays (Rogers)",
+    "aliases": [
+     "blue jays"
+    ]
+   },
+   {
+    "ticker": "GM",
+    "name": "Silverado (GM)",
+    "aliases": [
+     "silverado"
+    ]
+   },
+   {
+    "ticker": "RCL",
+    "name": "Silversea (Royal Caribbean)",
+    "aliases": [
+     "silversea"
+    ]
+   },
+   {
+    "ticker": "BLKB",
+    "name": "Blackbaud",
+    "aliases": [
+     "blackbaud"
+    ]
+   },
+   {
+    "ticker": "BRCB",
+    "name": "Black Rock Coffee",
+    "aliases": [
+     "black rock coffee"
+    ]
+   },
+   {
+    "ticker": "GFI",
+    "name": "Gold Fields",
+    "aliases": [
+     "gold fields"
+    ]
+   },
+   {
+    "ticker": "KO",
+    "name": "Gold Peak (Coca-Cola)",
+    "aliases": [
+     "gold peak"
+    ]
+   },
+   {
+    "ticker": "PG",
+    "name": "Ivory (P&G)",
+    "aliases": [
+     "ivory"
+    ]
+   },
+   {
+    "ticker": "BGS",
+    "name": "Green Giant (B&G)",
+    "aliases": [
+     "green giant"
+    ]
+   },
+   {
+    "ticker": "RDDT",
+    "name": "Reddit",
+    "aliases": [
+     "reddit"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "CAH",
+    "name": "Cardinal Health",
+    "aliases": [
+     "cardinal",
+     "cardinal health"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "KHC",
+    "name": "Grey Poupon (Kraft Heinz)",
+    "aliases": [
+     "grey poupon"
+    ]
+   },
+   {
+    "ticker": "GS",
+    "name": "Goldman Sachs",
+    "aliases": [
+     "goldman sachs",
+     "goldman"
+    ],
+    "stretch": true
    }
   ]
  },
@@ -14749,7 +21356,11 @@
    "3 Musketeers",
    "5-hour Energy",
    "1-800-Contacts",
-   "99 Ranch"
+   "99 Ranch",
+   "99 Cents Only",
+   "23andMe",
+   "Baskin-Robbins 31",
+   "Dos Equis"
   ],
   "companies": [
    {
@@ -14892,6 +21503,147 @@
     "name": "First Solar",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "LHX",
+    "name": "L3Harris",
+    "aliases": [
+     "l3harris",
+     "l3"
+    ]
+   },
+   {
+    "ticker": "AI",
+    "name": "C3.ai",
+    "aliases": [
+     "c3",
+     "c3 ai"
+    ]
+   },
+   {
+    "ticker": "ACCO",
+    "name": "Five Star (ACCO)",
+    "aliases": [
+     "five star"
+    ]
+   },
+   {
+    "ticker": "TTWO",
+    "name": "2K (Take-Two)",
+    "aliases": [
+     "2k",
+     "2k games",
+     "nba 2k"
+    ]
+   },
+   {
+    "ticker": "KO",
+    "name": "Coke Zero (Coca-Cola)",
+    "aliases": [
+     "coke zero"
+    ]
+   },
+   {
+    "ticker": "OMF",
+    "name": "OneMain",
+    "aliases": [
+     "onemain"
+    ]
+   },
+   {
+    "ticker": "NCLH",
+    "name": "Regent Seven Seas (Norwegian)",
+    "aliases": [
+     "regent seven seas",
+     "seven seas"
+    ]
+   },
+   {
+    "ticker": "COMP",
+    "name": "Century 21 (Compass)",
+    "aliases": [
+     "century 21"
+    ]
+   },
+   {
+    "ticker": "FCNCA",
+    "name": "First Citizens",
+    "aliases": [
+     "first citizens"
+    ]
+   },
+   {
+    "ticker": "FE",
+    "name": "FirstEnergy",
+    "aliases": [
+     "firstenergy",
+     "first energy"
+    ]
+   },
+   {
+    "ticker": "FHN",
+    "name": "First Horizon",
+    "aliases": [
+     "first horizon"
+    ]
+   },
+   {
+    "ticker": "FAF",
+    "name": "First American",
+    "aliases": [
+     "first american"
+    ]
+   },
+   {
+    "ticker": "FWRG",
+    "name": "First Watch",
+    "aliases": [
+     "first watch"
+    ]
+   },
+   {
+    "ticker": "OKE",
+    "name": "ONEOK",
+    "aliases": [
+     "oneok"
+    ]
+   },
+   {
+    "ticker": "OGS",
+    "name": "ONE Gas",
+    "aliases": [
+     "one gas"
+    ]
+   },
+   {
+    "ticker": "LUMN",
+    "name": "CenturyLink (Lumen)",
+    "aliases": [
+     "centurylink",
+     "century link"
+    ]
+   },
+   {
+    "ticker": "CENX",
+    "name": "Century Aluminum",
+    "aliases": [
+     "century aluminum"
+    ]
+   },
+   {
+    "ticker": "TXG",
+    "name": "10x Genomics",
+    "aliases": [
+     "10x",
+     "10x genomics"
+    ]
+   },
+   {
+    "ticker": "MAT",
+    "name": "Uno (Mattel)",
+    "aliases": [
+     "uno"
+    ]
    }
   ]
  },
@@ -14908,7 +21660,15 @@
    "Lisa Frank",
    "Ticonderoga",
    "Khan Academy",
-   "Quizlet"
+   "Quizlet",
+   "Pilot",
+   "Pentel",
+   "Zebra Pens",
+   "Fjällräven",
+   "Office Depot",
+   "OfficeMax",
+   "Cengage",
+   "PowerSchool"
   ],
   "companies": [
    {
@@ -14918,7 +21678,8 @@
      "five star",
      "mead",
      "swingline",
-     "acco"
+     "acco",
+     "5 star"
     ]
    },
    {
@@ -14931,7 +21692,9 @@
      "papermate",
      "expo",
      "newell",
-     "x-acto"
+     "x-acto",
+     "prismacolor",
+     "contigo"
     ]
    },
    {
@@ -14956,7 +21719,9 @@
     "name": "JanSport (VF)",
     "aliases": [
      "jansport",
-     "vf"
+     "vf",
+     "vans",
+     "the north face"
     ]
    },
    {
@@ -15096,6 +21861,125 @@
     "name": "Carter's",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "NKE",
+    "name": "Nike",
+    "aliases": [
+     "nike",
+     "converse",
+     "jordan"
+    ]
+   },
+   {
+    "ticker": "UAA",
+    "name": "Under Armour",
+    "aliases": [
+     "under armour"
+    ]
+   },
+   {
+    "ticker": "MDLZ",
+    "name": "Oreo (Mondelez)",
+    "aliases": [
+     "oreo",
+     "chips ahoy"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "PEP",
+    "name": "Lay's (PepsiCo)",
+    "aliases": [
+     "lays",
+     "doritos"
+    ]
+   },
+   {
+    "ticker": "GIS",
+    "name": "Gushers (General Mills)",
+    "aliases": [
+     "gushers",
+     "fruit roll ups",
+     "go gurt"
+    ]
+   },
+   {
+    "ticker": "KDP",
+    "name": "Mott's (Keurig Dr Pepper)",
+    "aliases": [
+     "motts"
+    ]
+   },
+   {
+    "ticker": "HELE",
+    "name": "Hydro Flask (Helen of Troy)",
+    "aliases": [
+     "hydro flask"
+    ]
+   },
+   {
+    "ticker": "CLX",
+    "name": "Glad (Clorox)",
+    "aliases": [
+     "glad"
+    ]
+   },
+   {
+    "ticker": "KSS",
+    "name": "Kohl's",
+    "aliases": [
+     "kohls"
+    ]
+   },
+   {
+    "ticker": "DLTR",
+    "name": "Dollar Tree",
+    "aliases": [
+     "dollar tree"
+    ]
+   },
+   {
+    "ticker": "DG",
+    "name": "Dollar General",
+    "aliases": [
+     "dollar general"
+    ]
+   },
+   {
+    "ticker": "LE",
+    "name": "Lands' End",
+    "aliases": [
+     "lands end"
+    ]
+   },
+   {
+    "ticker": "MH",
+    "name": "McGraw Hill",
+    "aliases": [
+     "mcgraw hill"
+    ]
+   },
+   {
+    "ticker": "GHC",
+    "name": "Kaplan (Graham)",
+    "aliases": [
+     "kaplan"
+    ]
+   },
+   {
+    "ticker": "NRDY",
+    "name": "Varsity Tutors (Nerdy)",
+    "aliases": [
+     "varsity tutors"
+    ]
+   },
+   {
+    "ticker": "AMZN",
+    "name": "Amazon",
+    "aliases": [
+     "amazon"
+    ]
    }
   ]
  },
@@ -15113,7 +21997,15 @@
    "Red Bull",
    "Mars",
    "M&M's",
-   "Avocados from Mexico"
+   "Avocados from Mexico",
+   "State Farm",
+   "Liberty Mutual",
+   "Pringles",
+   "Cheez-It",
+   "Hooters",
+   "Squarespace",
+   "Skittles",
+   "Snickers"
   ],
   "companies": [
    {
@@ -15169,7 +22061,9 @@
     "name": "Pizza Hut (Yum)",
     "aliases": [
      "pizza hut",
-     "yum"
+     "yum",
+     "taco bell",
+     "kfc"
     ]
    },
    {
@@ -15197,7 +22091,8 @@
     "name": "Velveeta (Kraft Heinz)",
     "aliases": [
      "velveeta",
-     "kraft heinz"
+     "kraft heinz",
+     "heinz"
     ]
    },
    {
@@ -15223,13 +22118,16 @@
     "aliases": [
      "coors",
      "coors light",
-     "miller lite"
+     "miller lite",
+     "miller"
     ]
    },
    {
     "ticker": "FOXA",
     "name": "Fox",
-    "aliases": []
+    "aliases": [
+     "tubi"
+    ]
    },
    {
     "ticker": "CMCSA",
@@ -15300,8 +22198,151 @@
     "name": "Monster Energy",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "SKYD",
+    "name": "CBS (Skydance)",
+    "aliases": [
+     "cbs",
+     "paramount plus"
+    ]
+   },
+   {
+    "ticker": "SAM",
+    "name": "Truly (Boston Beer)",
+    "aliases": [
+     "truly",
+     "twisted tea",
+     "sam adams"
+    ]
+   },
+   {
+    "ticker": "HSY",
+    "name": "Reese's (Hershey)",
+    "aliases": [
+     "reeses",
+     "hersheys"
+    ]
+   },
+   {
+    "ticker": "MDLZ",
+    "name": "Oreo (Mondelez)",
+    "aliases": [
+     "oreo"
+    ]
+   },
+   {
+    "ticker": "PG",
+    "name": "Tide (P&G)",
+    "aliases": [
+     "tide"
+    ]
+   },
+   {
+    "ticker": "TM",
+    "name": "Toyota",
+    "aliases": [
+     "toyota"
+    ]
+   },
+   {
+    "ticker": "F",
+    "name": "Ford",
+    "aliases": [
+     "ford"
+    ]
+   },
+   {
+    "ticker": "GM",
+    "name": "GM",
+    "aliases": [
+     "chevy",
+     "chevrolet",
+     "gm"
+    ]
+   },
+   {
+    "ticker": "VZ",
+    "name": "Verizon",
+    "aliases": [
+     "verizon"
+    ]
+   },
+   {
+    "ticker": "TMUS",
+    "name": "T-Mobile",
+    "aliases": [
+     "t mobile"
+    ]
+   },
+   {
+    "ticker": "T",
+    "name": "AT&T",
+    "aliases": [
+     "att"
+    ]
+   },
+   {
+    "ticker": "DASH",
+    "name": "DoorDash",
+    "aliases": [
+     "doordash"
+    ]
+   },
+   {
+    "ticker": "UBER",
+    "name": "Uber Eats (Uber)",
+    "aliases": [
+     "uber eats",
+     "uber"
+    ]
+   },
+   {
+    "ticker": "GDDY",
+    "name": "GoDaddy",
+    "aliases": [
+     "godaddy"
+    ]
+   },
+   {
+    "ticker": "INTU",
+    "name": "TurboTax (Intuit)",
+    "aliases": [
+     "turbotax"
+    ]
+   },
+   {
+    "ticker": "HRB",
+    "name": "H&R Block",
+    "aliases": [
+     "h and r block",
+     "hr block"
+    ]
+   },
+   {
+    "ticker": "RKT",
+    "name": "Rocket Mortgage",
+    "aliases": [
+     "rocket mortgage",
+     "rocket"
+    ]
+   },
+   {
+    "ticker": "MGM",
+    "name": "BetMGM (MGM)",
+    "aliases": [
+     "betmgm"
+    ]
+   },
+   {
+    "ticker": "CZR",
+    "name": "Caesars Sportsbook",
+    "aliases": [
+     "caesars"
+    ]
    }
-  ]
+  ],
+  "group": "sports"
  },
  {
   "id": "thanksgiving",
@@ -15314,7 +22355,14 @@
    "King's Hawaiian",
    "Libby's",
    "HoneyBaked Ham",
-   "Nestlé Toll House"
+   "Nestlé Toll House",
+   "Dallas Cowboys",
+   "Detroit Lions",
+   "Honeysuckle White",
+   "Perdue",
+   "Edwards",
+   "Mrs. Smith's",
+   "Idahoan"
   ],
   "companies": [
    {
@@ -15331,7 +22379,8 @@
     "aliases": [
      "campbells",
      "pepperidge farm stuffing",
-     "pepperidge farm"
+     "pepperidge farm",
+     "swanson"
     ]
    },
    {
@@ -15340,7 +22389,9 @@
     "aliases": [
      "reddi-wip",
      "marie callenders",
-     "conagra"
+     "conagra",
+     "birds eye",
+     "pam"
     ]
    },
    {
@@ -15350,7 +22401,9 @@
      "pillsbury",
      "crescent rolls",
      "betty crocker",
-     "general mills"
+     "general mills",
+     "progresso",
+     "bisquick"
     ]
    },
    {
@@ -15361,7 +22414,8 @@
      "cool whip",
      "jell-o",
      "jello",
-     "kraft heinz"
+     "kraft heinz",
+     "philadelphia"
     ]
    },
    {
@@ -15451,8 +22505,73 @@
     "name": "Best Buy (Black Friday)",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "CMCSA",
+    "name": "NBC (Comcast)",
+    "aliases": [
+     "nbc",
+     "national dog show",
+     "peacock"
+    ]
+   },
+   {
+    "ticker": "SKYD",
+    "name": "CBS (Skydance)",
+    "aliases": [
+     "cbs"
+    ]
+   },
+   {
+    "ticker": "BGS",
+    "name": "Green Giant (B&G)",
+    "aliases": [
+     "green giant",
+     "crisco",
+     "bruces yams"
+    ]
+   },
+   {
+    "ticker": "UL",
+    "name": "Hellmann's (Unilever)",
+    "aliases": [
+     "hellmanns",
+     "knorr"
+    ]
+   },
+   {
+    "ticker": "CBRL",
+    "name": "Cracker Barrel",
+    "aliases": [
+     "cracker barrel"
+    ]
+   },
+   {
+    "ticker": "AMZN",
+    "name": "Amazon",
+    "aliases": [
+     "amazon"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "WHR",
+    "name": "KitchenAid (Whirlpool)",
+    "aliases": [
+     "kitchenaid"
+    ]
+   },
+   {
+    "ticker": "PG",
+    "name": "Pepto-Bismol (P&G)",
+    "aliases": [
+     "pepto bismol",
+     "pepto"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "food"
  },
  {
   "id": "gas-station",
@@ -15475,7 +22594,15 @@
    "Little Debbie",
    "BIC",
    "Swisher Sweets",
-   "Juul"
+   "Juul",
+   "M&M's",
+   "Snickers",
+   "Twix",
+   "Skittles",
+   "Starburst",
+   "Combos",
+   "Slurpee",
+   "Big Bite"
   ],
   "companies": [
    {
@@ -15508,7 +22635,8 @@
      "vuse",
      "grizzly",
      "natural american spirit",
-     "lucky strike"
+     "lucky strike",
+     "velo"
     ]
    },
    {
@@ -15526,19 +22654,29 @@
     "aliases": [
      "monster",
      "reign",
-     "bang"
+     "bang",
+     "nos"
     ]
    },
    {
     "ticker": "CELH",
     "name": "Celsius",
-    "aliases": []
+    "aliases": [
+     "alani nu"
+    ]
    },
    {
     "ticker": "KO",
     "name": "Coca-Cola",
     "aliases": [
-     "coke"
+     "coke",
+     "dasani",
+     "smartwater",
+     "bodyarmor",
+     "powerade",
+     "vitaminwater",
+     "fairlife",
+     "core power"
     ]
    },
    {
@@ -15551,7 +22689,9 @@
      "lays",
      "mountain dew",
      "gatorade",
-     "pepsi"
+     "pepsi",
+     "aquafina",
+     "rockstar"
     ]
    },
    {
@@ -15562,7 +22702,8 @@
      "snapple",
      "7up",
      "a&w",
-     "sunkist"
+     "sunkist",
+     "ghost"
     ]
    },
    {
@@ -15686,6 +22827,101 @@
     "name": "Krispy Kreme",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "BUD",
+    "name": "Budweiser (AB InBev)",
+    "aliases": [
+     "bud light",
+     "budweiser",
+     "michelob",
+     "michelob ultra",
+     "natural light",
+     "busch",
+     "busch light",
+     "stella artois"
+    ]
+   },
+   {
+    "ticker": "TAP",
+    "name": "Coors (Molson Coors)",
+    "aliases": [
+     "coors",
+     "coors light",
+     "miller",
+     "miller lite",
+     "keystone",
+     "steel reserve",
+     "high life",
+     "blue moon"
+    ]
+   },
+   {
+    "ticker": "STZ",
+    "name": "Modelo (Constellation)",
+    "aliases": [
+     "modelo",
+     "corona",
+     "pacifico"
+    ]
+   },
+   {
+    "ticker": "SAM",
+    "name": "Twisted Tea (Boston Beer)",
+    "aliases": [
+     "twisted tea",
+     "truly",
+     "sam adams"
+    ]
+   },
+   {
+    "ticker": "PRMB",
+    "name": "Poland Spring (Primo Brands)",
+    "aliases": [
+     "poland spring",
+     "pure life",
+     "zephyrhills",
+     "deer park",
+     "ozarka",
+     "arrowhead",
+     "ice mountain"
+    ]
+   },
+   {
+    "ticker": "HLN",
+    "name": "Advil (Haleon)",
+    "aliases": [
+     "advil",
+     "tums"
+    ]
+   },
+   {
+    "ticker": "KMB",
+    "name": "Tylenol (Kimberly-Clark)",
+    "aliases": [
+     "tylenol"
+    ]
+   },
+   {
+    "ticker": "CHD",
+    "name": "Trojan (Church & Dwight)",
+    "aliases": [
+     "trojan"
+    ]
+   },
+   {
+    "ticker": "JJSF",
+    "name": "ICEE (J&J Snack Foods)",
+    "aliases": [
+     "icee"
+    ]
+   },
+   {
+    "ticker": "HRL",
+    "name": "Planters (Hormel)",
+    "aliases": [
+     "planters"
+    ]
    }
   ]
  },
@@ -15712,7 +22948,8 @@
     "name": "Altria (Marlboro)",
     "aliases": [
      "marlboro",
-     "altria"
+     "altria",
+     "njoy"
     ]
    },
    {
@@ -15824,7 +23061,8 @@
     "ticker": "FLUT",
     "name": "FanDuel (Flutter)",
     "aliases": [
-     "fanduel"
+     "fanduel",
+     "flutter"
     ]
    },
    {
@@ -15863,6 +23101,72 @@
     "aliases": [
      "aurora"
     ]
+   },
+   {
+    "ticker": "BYD",
+    "name": "Boyd Gaming",
+    "aliases": [
+     "boyd"
+    ]
+   },
+   {
+    "ticker": "RRR",
+    "name": "Red Rock Resorts",
+    "aliases": [
+     "red rock",
+     "station casinos"
+    ]
+   },
+   {
+    "ticker": "MCRI",
+    "name": "Monarch Casino",
+    "aliases": [
+     "monarch"
+    ]
+   },
+   {
+    "ticker": "RSI",
+    "name": "Rush Street (BetRivers)",
+    "aliases": [
+     "betrivers",
+     "rush street"
+    ]
+   },
+   {
+    "ticker": "ACEL",
+    "name": "Accel Entertainment",
+    "aliases": [
+     "accel"
+    ]
+   },
+   {
+    "ticker": "OGI",
+    "name": "Organigram",
+    "aliases": [
+     "organigram"
+    ]
+   },
+   {
+    "ticker": "VFF",
+    "name": "Village Farms",
+    "aliases": [
+     "village farms"
+    ]
+   },
+   {
+    "ticker": "HITI",
+    "name": "High Tide",
+    "aliases": [
+     "high tide"
+    ]
+   },
+   {
+    "ticker": "RICK",
+    "name": "RCI Hospitality",
+    "aliases": [
+     "rci",
+     "rick s cabaret"
+    ]
    }
   ]
  },
@@ -15881,7 +23185,15 @@
    "Monster.com",
    "CareerBuilder",
    "Randstad",
-   "Adecco"
+   "Adecco",
+   "Greenhouse",
+   "Lever",
+   "Toptal",
+   "TaskRabbit",
+   "Thumbtack",
+   "Snagajob",
+   "Monster",
+   "Wellfound"
   ],
   "companies": [
    {
@@ -15949,7 +23261,9 @@
    {
     "ticker": "FA",
     "name": "First Advantage",
-    "aliases": []
+    "aliases": [
+     "sterling"
+    ]
    },
    {
     "ticker": "ADP",
@@ -15983,8 +23297,59 @@
      "quickbooks"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "KFRC",
+    "name": "Kforce",
+    "aliases": [
+     "kforce"
+    ]
+   },
+   {
+    "ticker": "NSP",
+    "name": "Insperity",
+    "aliases": [
+     "insperity"
+    ]
+   },
+   {
+    "ticker": "TNET",
+    "name": "TriNet",
+    "aliases": [
+     "trinet"
+    ]
+   },
+   {
+    "ticker": "AMN",
+    "name": "AMN Healthcare",
+    "aliases": [
+     "amn"
+    ]
+   },
+   {
+    "ticker": "BBSI",
+    "name": "Barrett",
+    "aliases": [
+     "barrett"
+    ]
+   },
+   {
+    "ticker": "SAP",
+    "name": "SAP SuccessFactors",
+    "aliases": [
+     "successfactors",
+     "sap"
+    ]
+   },
+   {
+    "ticker": "ORCL",
+    "name": "Oracle Taleo",
+    "aliases": [
+     "taleo"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "side-hustle",
@@ -15999,7 +23364,16 @@
    "Grubhub",
    "Wag",
    "Poshmark",
-   "Vinted"
+   "Vinted",
+   "TikTok",
+   "Mercari",
+   "OfferUp",
+   "Whatnot",
+   "StockX",
+   "Craigslist",
+   "Patreon",
+   "OnlyFans",
+   "Substack"
   ],
   "companies": [
    {
@@ -16064,7 +23438,12 @@
     "ticker": "AMZN",
     "name": "Amazon Flex",
     "aliases": [
-     "amazon"
+     "amazon",
+     "twitch",
+     "kdp",
+     "amazon seller",
+     "mechanical turk",
+     "mturk"
     ]
    },
    {
@@ -16107,6 +23486,58 @@
     "name": "The RealReal",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "GOOGL",
+    "name": "YouTube (Google)",
+    "aliases": [
+     "youtube"
+    ]
+   },
+   {
+    "ticker": "META",
+    "name": "Instagram (Meta)",
+    "aliases": [
+     "instagram",
+     "facebook marketplace",
+     "facebook"
+    ]
+   },
+   {
+    "ticker": "IBTA",
+    "name": "Ibotta",
+    "aliases": [
+     "ibotta"
+    ]
+   },
+   {
+    "ticker": "PYPL",
+    "name": "Honey (PayPal)",
+    "aliases": [
+     "honey"
+    ]
+   },
+   {
+    "ticker": "UPS",
+    "name": "Roadie (UPS)",
+    "aliases": [
+     "roadie"
+    ]
+   },
+   {
+    "ticker": "NRDY",
+    "name": "Varsity Tutors (Nerdy)",
+    "aliases": [
+     "varsity tutors",
+     "nerdy"
+    ]
+   },
+   {
+    "ticker": "BKNG",
+    "name": "Booking.com",
+    "aliases": [
+     "booking"
+    ]
    }
   ]
  },
@@ -16121,7 +23552,14 @@
    "Oakley",
    "Sunglass Hut",
    "EssilorLuxottica",
-   "Pearle Vision"
+   "Pearle Vision",
+   "Luxottica",
+   "Zenni",
+   "1-800 Contacts",
+   "VSP",
+   "EyeMed",
+   "Aspen Dental",
+   "SmileDirectClub"
   ],
   "companies": [
    {
@@ -16145,7 +23583,8 @@
      "bausch and lomb",
      "bausch",
      "lumify",
-     "biotrue"
+     "biotrue",
+     "renu"
     ]
    },
    {
@@ -16154,7 +23593,9 @@
     "aliases": [
      "dailies",
      "systane",
-     "opti-free"
+     "opti-free",
+     "air optix",
+     "total30"
     ]
    },
    {
@@ -16162,7 +23603,9 @@
     "name": "CooperVision (Cooper)",
     "aliases": [
      "cooper",
-     "coopervision"
+     "coopervision",
+     "biofinity",
+     "myday"
     ]
    },
    {
@@ -16188,7 +23631,8 @@
     "name": "Dentsply Sirona",
     "aliases": [
      "dentsply",
-     "sirona"
+     "sirona",
+     "byte"
     ]
    },
    {
@@ -16202,7 +23646,9 @@
     "ticker": "CL",
     "name": "Colgate",
     "aliases": [
-     "colgate-palmolive"
+     "colgate-palmolive",
+     "toms of maine",
+     "hello"
     ]
    },
    {
@@ -16212,7 +23658,9 @@
      "crest",
      "oral-b",
      "scope",
-     "fixodent"
+     "fixodent",
+     "glide",
+     "crest whitestrips"
     ]
    },
    {
@@ -16223,7 +23671,8 @@
      "parodontax",
      "polident",
      "aquafresh",
-     "haleon"
+     "haleon",
+     "biotene"
     ]
    },
    {
@@ -16262,8 +23711,33 @@
     "name": "Kimberly-Clark (Kenvue)",
     "aliases": [
      "listerine",
-     "kenvue"
+     "kenvue",
+     "visine"
     ]
+   },
+   {
+    "ticker": "NVST",
+    "name": "Envista (Spark)",
+    "aliases": [
+     "envista",
+     "spark"
+    ]
+   },
+   {
+    "ticker": "SOLV",
+    "name": "Solventum (3M Oral Care)",
+    "aliases": [
+     "solventum",
+     "3m oral care"
+    ]
+   },
+   {
+    "ticker": "TGT",
+    "name": "Target Optical (Target)",
+    "aliases": [
+     "target optical"
+    ],
+    "stretch": true
    }
   ]
  },
@@ -16275,7 +23749,6 @@
   "no_stock": [
    "Siemens Healthineers",
    "Olympus",
-   "Fresenius",
    "Karl Storz",
    "Cochlear"
   ],
@@ -16285,23 +23758,31 @@
     "name": "Intuitive Surgical (da Vinci)",
     "aliases": [
      "da vinci",
-     "intuitive"
+     "intuitive",
+     "ion"
     ]
    },
    {
     "ticker": "MDT",
     "name": "Medtronic",
-    "aliases": []
+    "aliases": [
+     "minimed",
+     "hugo"
+    ]
    },
    {
     "ticker": "SYK",
     "name": "Stryker",
-    "aliases": []
+    "aliases": [
+     "mako"
+    ]
    },
    {
     "ticker": "BSX",
     "name": "Boston Scientific",
-    "aliases": []
+    "aliases": [
+     "watchman"
+    ]
    },
    {
     "ticker": "ABT",
@@ -16309,13 +23790,19 @@
     "aliases": [
      "freestyle libre",
      "libre",
-     "abbott"
+     "abbott",
+     "mitraclip",
+     "lingo",
+     "heartmate"
     ]
    },
    {
     "ticker": "DXCM",
     "name": "Dexcom",
-    "aliases": []
+    "aliases": [
+     "stelo",
+     "g7"
+    ]
    },
    {
     "ticker": "PODD",
@@ -16329,7 +23816,9 @@
     "ticker": "TNDM",
     "name": "Tandem Diabetes",
     "aliases": [
-     "tandem"
+     "tandem",
+     "t slim",
+     "tslim"
     ]
    },
    {
@@ -16420,10 +23909,64 @@
    {
     "ticker": "JNJ",
     "name": "J&J MedTech",
-    "aliases": [],
+    "aliases": [
+     "impella",
+     "shockwave"
+    ],
     "stretch": true
+   },
+   {
+    "ticker": "SNN",
+    "name": "Smith & Nephew",
+    "aliases": [
+     "smith and nephew"
+    ]
+   },
+   {
+    "ticker": "COO",
+    "name": "Cooper",
+    "aliases": [
+     "cooper"
+    ]
+   },
+   {
+    "ticker": "EMBC",
+    "name": "Embecta",
+    "aliases": [
+     "embecta"
+    ]
+   },
+   {
+    "ticker": "BBNX",
+    "name": "Beta Bionics",
+    "aliases": [
+     "beta bionics",
+     "ilet"
+    ]
+   },
+   {
+    "ticker": "BFLY",
+    "name": "Butterfly Network",
+    "aliases": [
+     "butterfly"
+    ]
+   },
+   {
+    "ticker": "OWLT",
+    "name": "Owlet",
+    "aliases": [
+     "owlet"
+    ]
+   },
+   {
+    "ticker": "GKOS",
+    "name": "Glaukos",
+    "aliases": [
+     "glaukos"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "home-services",
@@ -16437,7 +23980,22 @@
    "Mister Sparky",
    "Culligan",
    "TruGreen",
-   "Sears Home Services"
+   "Sears Home Services",
+   "ServiceMaster",
+   "Merry Maids",
+   "Stanley Steemer",
+   "Chem-Dry",
+   "Two Men and a Truck",
+   "College Hunks",
+   "1-800-GOT-JUNK",
+   "Mr. Handyman",
+   "Mr. Electric",
+   "Mr. Appliance",
+   "Benjamin Franklin Plumbing",
+   "One Hour Heating & Air",
+   "Aptive",
+   "Davey Tree",
+   "SimpliSafe"
   ],
   "companies": [
    {
@@ -16453,7 +24011,10 @@
     "name": "Rentokil (Terminix)",
     "aliases": [
      "terminix",
-     "rentokil"
+     "rentokil",
+     "western exterminator",
+     "ehrlich",
+     "mosquito joe"
     ]
    },
    {
@@ -16534,9 +24095,90 @@
     "ticker": "AMZN",
     "name": "Ring (Amazon)",
     "aliases": [
-     "ring"
+     "ring",
+     "blink"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "NRG",
+    "name": "Vivint (NRG)",
+    "aliases": [
+     "vivint"
+    ]
+   },
+   {
+    "ticker": "GOOGL",
+    "name": "Nest (Google)",
+    "aliases": [
+     "nest"
+    ]
+   },
+   {
+    "ticker": "ECL",
+    "name": "Ecolab",
+    "aliases": [
+     "ecolab"
+    ]
+   },
+   {
+    "ticker": "FAF",
+    "name": "First American Home Warranty",
+    "aliases": [
+     "first american"
+    ]
+   },
+   {
+    "ticker": "ARLO",
+    "name": "Arlo",
+    "aliases": [
+     "arlo"
+    ]
+   },
+   {
+    "ticker": "REZI",
+    "name": "Resideo",
+    "aliases": [
+     "resideo",
+     "first alert"
+    ]
+   },
+   {
+    "ticker": "LII",
+    "name": "Lennox",
+    "aliases": [
+     "lennox"
+    ]
+   },
+   {
+    "ticker": "CARR",
+    "name": "Carrier",
+    "aliases": [
+     "carrier",
+     "bryant"
+    ]
+   },
+   {
+    "ticker": "TT",
+    "name": "Trane",
+    "aliases": [
+     "trane",
+     "american standard"
+    ]
+   },
+   {
+    "ticker": "GNRC",
+    "name": "Generac",
+    "aliases": [
+     "ecobee"
+    ]
+   },
+   {
+    "ticker": "AIZ",
+    "name": "Assurant",
+    "aliases": [
+     "assurant"
+    ]
    }
   ]
  },
@@ -16554,7 +24196,14 @@
    "Liebherr",
    "Kubota",
    "Daimler Truck",
-   "Bobcat"
+   "Bobcat",
+   "Freightliner",
+   "Western Star",
+   "International",
+   "Navistar",
+   "Volvo",
+   "Mack",
+   "Hitachi"
   ],
   "companies": [
    {
@@ -16574,13 +24223,21 @@
     "name": "CNH (Case, New Holland)",
     "aliases": [
      "case",
-     "new holland"
+     "new holland",
+     "steiger",
+     "magnum",
+     "farmall",
+     "case ih"
     ]
    },
    {
     "ticker": "AGCO",
     "name": "AGCO",
-    "aliases": []
+    "aliases": [
+     "fendt",
+     "massey ferguson",
+     "precision planting"
+    ]
    },
    {
     "ticker": "TEX",
@@ -16594,7 +24251,8 @@
     "name": "Oshkosh (JLG)",
     "aliases": [
      "jlg",
-     "oshkosh"
+     "oshkosh",
+     "pierce"
     ]
    },
    {
@@ -16636,7 +24294,8 @@
     "name": "Manitowoc (Grove cranes)",
     "aliases": [
      "manitowoc",
-     "grove"
+     "grove",
+     "potain"
     ]
    },
    {
@@ -16655,7 +24314,9 @@
    {
     "ticker": "WAB",
     "name": "Wabtec",
-    "aliases": []
+    "aliases": [
+     "ge transportation"
+    ]
    },
    {
     "ticker": "GBX",
@@ -16670,9 +24331,35 @@
    {
     "ticker": "FSS",
     "name": "Federal Signal",
-    "aliases": []
+    "aliases": [
+     "elgin",
+     "vactor"
+    ]
+   },
+   {
+    "ticker": "TRN",
+    "name": "Trinity",
+    "aliases": [
+     "trinity"
+    ]
+   },
+   {
+    "ticker": "TTC",
+    "name": "Toro",
+    "aliases": [
+     "toro",
+     "ditch witch"
+    ]
+   },
+   {
+    "ticker": "ALG",
+    "name": "Alamo Group",
+    "aliases": [
+     "alamo"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "metals",
@@ -16683,7 +24370,11 @@
    "Glencore",
    "Anglo American",
    "Codelco",
-   "Zijin"
+   "Zijin",
+   "U.S. Steel",
+   "United States Steel",
+   "Nippon Steel",
+   "Tata Steel"
   ],
   "companies": [
    {
@@ -16840,8 +24531,115 @@
     "ticker": "GFI",
     "name": "Gold Fields",
     "aliases": []
+   },
+   {
+    "ticker": "AU",
+    "name": "AngloGold Ashanti",
+    "aliases": [
+     "anglogold"
+    ]
+   },
+   {
+    "ticker": "RGLD",
+    "name": "Royal Gold",
+    "aliases": [
+     "royal gold"
+    ]
+   },
+   {
+    "ticker": "SBSW",
+    "name": "Sibanye-Stillwater",
+    "aliases": [
+     "sibanye",
+     "stillwater"
+    ]
+   },
+   {
+    "ticker": "HMY",
+    "name": "Harmony Gold",
+    "aliases": [
+     "harmony"
+    ]
+   },
+   {
+    "ticker": "AGI",
+    "name": "Alamos Gold",
+    "aliases": [
+     "alamos"
+    ]
+   },
+   {
+    "ticker": "BTG",
+    "name": "B2Gold",
+    "aliases": [
+     "b2gold"
+    ]
+   },
+   {
+    "ticker": "EQX",
+    "name": "Equinox Gold",
+    "aliases": [
+     "equinox gold"
+    ]
+   },
+   {
+    "ticker": "IAG",
+    "name": "IAMGOLD",
+    "aliases": [
+     "iamgold"
+    ]
+   },
+   {
+    "ticker": "EGO",
+    "name": "Eldorado Gold",
+    "aliases": [
+     "eldorado"
+    ]
+   },
+   {
+    "ticker": "HBM",
+    "name": "Hudbay",
+    "aliases": [
+     "hudbay"
+    ]
+   },
+   {
+    "ticker": "TX",
+    "name": "Ternium",
+    "aliases": [
+     "ternium"
+    ]
+   },
+   {
+    "ticker": "PKX",
+    "name": "POSCO",
+    "aliases": [
+     "posco"
+    ]
+   },
+   {
+    "ticker": "KALU",
+    "name": "Kaiser Aluminum",
+    "aliases": [
+     "kaiser aluminum"
+    ]
+   },
+   {
+    "ticker": "CRS",
+    "name": "Carpenter",
+    "aliases": [
+     "carpenter"
+    ]
+   },
+   {
+    "ticker": "RS",
+    "name": "Reliance",
+    "aliases": [
+     "reliance"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "lab-inventions",
@@ -16860,7 +24658,8 @@
    "Drano",
    "Silly Putty",
    "Roundup",
-   "Lysol"
+   "Lysol",
+   "Tupperware"
   ],
   "companies": [
    {
@@ -16869,7 +24668,10 @@
     "aliases": [
      "tyvek",
      "corian",
-     "dupont"
+     "dupont",
+     "kevlar",
+     "nylon",
+     "mylar"
     ]
    },
    {
@@ -16906,7 +24708,8 @@
     "aliases": [
      "gorilla glass",
      "corning",
-     "pyrex"
+     "pyrex",
+     "corningware"
     ]
    },
    {
@@ -16964,7 +24767,8 @@
      "tide",
      "febreze",
      "crest",
-     "pampers"
+     "pampers",
+     "swiffer"
     ]
    },
    {
@@ -17022,8 +24826,56 @@
     "name": "LyondellBasell",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "PEP",
+    "name": "Gatorade (PepsiCo)",
+    "aliases": [
+     "gatorade"
+    ]
+   },
+   {
+    "ticker": "AVY",
+    "name": "Avery Dennison",
+    "aliases": [
+     "avery"
+    ]
+   },
+   {
+    "ticker": "TMO",
+    "name": "Thermo Fisher (Nalgene)",
+    "aliases": [
+     "nalgene"
+    ]
+   },
+   {
+    "ticker": "KMB",
+    "name": "Kimberly-Clark",
+    "aliases": [
+     "listerine",
+     "band aid",
+     "kleenex",
+     "huggies"
+    ]
+   },
+   {
+    "ticker": "PFE",
+    "name": "Viagra (Pfizer)",
+    "aliases": [
+     "viagra"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "ABBV",
+    "name": "Botox (AbbVie)",
+    "aliases": [
+     "botox"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "pizza-night",
@@ -17046,7 +24898,25 @@
    "Buffalo Wild Wings",
    "Hooters",
    "Chuck E. Cheese",
-   "Sbarro"
+   "Sbarro",
+   "CPK",
+   "Cici's",
+   "Godfather's",
+   "Donatos",
+   "Pizza Ranch",
+   "Uno",
+   "Giordano's",
+   "Lou Malnati's",
+   "Shakey's",
+   "Jack's",
+   "Stouffer's",
+   "Hot Pockets",
+   "Amy's",
+   "Grubhub",
+   "Slice",
+   "BWW",
+   "B-Dubs",
+   "Jet's Pizza"
   ],
   "companies": [
    {
@@ -17064,7 +24934,9 @@
     "name": "Pizza Hut (Yum)",
     "aliases": [
      "pizza hut",
-     "yum"
+     "yum",
+     "wingstreet",
+     "wing street"
     ]
    },
    {
@@ -17077,7 +24949,8 @@
     "name": "BJ's Restaurant & Brewhouse",
     "aliases": [
      "bjs restaurant",
-     "bjs brewhouse"
+     "bjs brewhouse",
+     "bjs"
     ]
    },
    {
@@ -17147,6 +25020,13 @@
      "tyson"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "CAG",
+    "name": "Celeste (Conagra)",
+    "aliases": [
+     "celeste"
+    ]
    }
   ]
  },
@@ -17169,7 +25049,21 @@
    "Tillamook",
    "Nestlé Toll House",
    "Magnolia Bakery",
-   "Rita's"
+   "Rita's",
+   "Dunkin'",
+   "Edy's",
+   "Halo Top",
+   "Carvel",
+   "TCBY",
+   "Pinkberry",
+   "Culver's",
+   "Sonic",
+   "Godiva",
+   "Lindt",
+   "Ghirardelli",
+   "Keebler",
+   "Mrs. Fields",
+   "M&M's"
   ],
   "companies": [
    {
@@ -17178,7 +25072,9 @@
     "aliases": [
      "reese's",
      "hershey's syrup",
-     "kit kat"
+     "kit kat",
+     "rolo",
+     "cadbury eggs"
     ]
    },
    {
@@ -17188,7 +25084,12 @@
      "oreo",
      "chips ahoy",
      "nutter butter",
-     "mondelez"
+     "mondelez",
+     "nilla",
+     "honey maid",
+     "toblerone",
+     "milka",
+     "cadbury"
     ]
    },
    {
@@ -17198,7 +25099,9 @@
      "dairy queen",
      "dq",
      "blizzard",
-     "berkshire"
+     "berkshire",
+     "sees",
+     "sees candies"
     ]
    },
    {
@@ -17237,7 +25140,8 @@
     "aliases": [
      "betty crocker",
      "pillsbury",
-     "general mills"
+     "general mills",
+     "haagen dazs"
     ]
    },
    {
@@ -17246,7 +25150,8 @@
     "aliases": [
      "duncan hines",
      "reddi-wip",
-     "conagra"
+     "conagra",
+     "marie callenders"
     ]
    },
    {
@@ -17310,8 +25215,24 @@
      "popsicle",
      "good humor"
     ]
+   },
+   {
+    "ticker": "SHAK",
+    "name": "Shake Shack",
+    "aliases": [
+     "shake shack"
+    ]
+   },
+   {
+    "ticker": "RMCF",
+    "name": "Rocky Mountain Chocolate",
+    "aliases": [
+     "rocky mountain chocolate"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "food"
  },
  {
   "id": "diet-wellness",
@@ -17327,7 +25248,16 @@
    "Nature Made",
    "Thorne",
    "AG1",
-   "Optimum Nutrition"
+   "Optimum Nutrition",
+   "Jenny Craig",
+   "Nutrisystem",
+   "SlimFast",
+   "Calm",
+   "Headspace",
+   "Special K",
+   "Lean Cuisine",
+   "RXBAR",
+   "KIND"
   ],
   "companies": [
    {
@@ -17418,7 +25348,8 @@
     "aliases": [
      "vitafusion",
      "lil critters",
-     "church and dwight"
+     "church and dwight",
+     "zicam"
     ]
    },
    {
@@ -17459,6 +25390,76 @@
     "name": "Fitbit",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "TDOC",
+    "name": "BetterHelp (Teladoc)",
+    "aliases": [
+     "betterhelp",
+     "teladoc"
+    ]
+   },
+   {
+    "ticker": "BODI",
+    "name": "Beachbody",
+    "aliases": [
+     "beachbody",
+     "p90x"
+    ]
+   },
+   {
+    "ticker": "MDLZ",
+    "name": "Clif (Mondelez)",
+    "aliases": [
+     "clif"
+    ]
+   },
+   {
+    "ticker": "GIS",
+    "name": "Larabar (General Mills)",
+    "aliases": [
+     "larabar",
+     "fiber one",
+     "nature valley"
+    ]
+   },
+   {
+    "ticker": "PEP",
+    "name": "Muscle Milk (PepsiCo)",
+    "aliases": [
+     "muscle milk",
+     "quaker"
+    ]
+   },
+   {
+    "ticker": "KO",
+    "name": "Fairlife (Coca-Cola)",
+    "aliases": [
+     "fairlife",
+     "core power"
+    ]
+   },
+   {
+    "ticker": "UL",
+    "name": "Olly (Unilever)",
+    "aliases": [
+     "olly"
+    ]
+   },
+   {
+    "ticker": "PG",
+    "name": "Metamucil (P&G)",
+    "aliases": [
+     "metamucil",
+     "align"
+    ]
+   },
+   {
+    "ticker": "CAG",
+    "name": "Healthy Choice (Conagra)",
+    "aliases": [
+     "healthy choice"
+    ]
    }
   ]
  },
@@ -17486,7 +25487,22 @@
    "Fortnite",
    "Kirby",
    "Zelda",
-   "The Sims"
+   "The Sims",
+   "Elmo",
+   "Big Bird",
+   "Cookie Monster",
+   "Sesame Street",
+   "Charlie Brown",
+   "Super Mario",
+   "Luigi",
+   "Donkey Kong",
+   "Link",
+   "Sanrio",
+   "Kuromi",
+   "Naruto",
+   "Goku",
+   "Pac-Man",
+   "Cocomelon"
   ],
   "companies": [
    {
@@ -17514,7 +25530,17 @@
      "winnie the pooh",
      "stitch",
      "moana",
-     "nemo"
+     "nemo",
+     "pixar",
+     "woody",
+     "kermit",
+     "muppets",
+     "miss piggy",
+     "family guy",
+     "bart simpson",
+     "homer simpson",
+     "indiana jones",
+     "sully"
     ]
    },
    {
@@ -17530,7 +25556,8 @@
      "kung fu panda",
      "how to train your dragon",
      "trolls",
-     "comcast"
+     "comcast",
+     "curious george"
     ]
    },
    {
@@ -17544,7 +25571,10 @@
      "g.i. joe",
      "mr monopoly",
      "mr potato head",
-     "nerf"
+     "nerf",
+     "power rangers",
+     "furby",
+     "monopoly man"
     ]
    },
    {
@@ -17558,7 +25588,9 @@
      "he-man",
      "masters of the universe",
      "polly pocket",
-     "american girl"
+     "american girl",
+     "barney",
+     "monster high"
     ]
    },
    {
@@ -17602,7 +25634,9 @@
     "aliases": [
      "stranger things",
      "squid game",
-     "kpop demon hunters"
+     "kpop demon hunters",
+     "wednesday",
+     "eleven"
     ]
    },
    {
@@ -17611,7 +25645,9 @@
     "aliases": [
      "james bond",
      "007",
-     "amazon"
+     "amazon",
+     "pink panther",
+     "rocky"
     ]
    },
    {
@@ -17636,8 +25672,54 @@
      "duo"
     ],
     "stretch": true
+   },
+   {
+    "ticker": "SKYD",
+    "name": "Batman & SpongeBob (Skydance)",
+    "aliases": [
+     "batman",
+     "superman",
+     "wonder woman",
+     "joker",
+     "harley quinn",
+     "harry potter",
+     "bugs bunny",
+     "looney tunes",
+     "daffy duck",
+     "tweety",
+     "scooby doo",
+     "tom and jerry",
+     "flintstones",
+     "yogi bear",
+     "rick and morty",
+     "spongebob",
+     "dora",
+     "garfield",
+     "ninja turtles",
+     "tmnt",
+     "star trek",
+     "south park",
+     "cartman",
+     "rugrats"
+    ]
+   },
+   {
+    "ticker": "SCHL",
+    "name": "Clifford (Scholastic)",
+    "aliases": [
+     "clifford"
+    ]
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "Squishmallows (Berkshire)",
+    "aliases": [
+     "squishmallows"
+    ],
+    "stretch": true
    }
-  ]
+  ],
+  "group": "screen"
  },
  {
   "id": "internet-plumbing",
@@ -17651,7 +25733,12 @@
    "Netlify",
    "Supabase",
    "Namecheap",
-   "Squarespace"
+   "Squarespace",
+   "Starlink",
+   "Mozilla",
+   "Linux",
+   "ICANN",
+   "Wikipedia"
   ],
   "companies": [
    {
@@ -17668,7 +25755,8 @@
     "name": "Microsoft Azure",
     "aliases": [
      "azure",
-     "microsoft"
+     "microsoft",
+     "github"
     ]
    },
    {
@@ -17694,7 +25782,9 @@
    {
     "ticker": "AKAM",
     "name": "Akamai",
-    "aliases": []
+    "aliases": [
+     "linode"
+    ]
    },
    {
     "ticker": "FSLY",
@@ -17803,8 +25893,102 @@
     "name": "Coherent",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "FFIV",
+    "name": "F5",
+    "aliases": [
+     "f5"
+    ]
+   },
+   {
+    "ticker": "HPE",
+    "name": "HPE (Juniper)",
+    "aliases": [
+     "juniper",
+     "hpe"
+    ]
+   },
+   {
+    "ticker": "GLW",
+    "name": "Corning",
+    "aliases": [
+     "corning"
+    ]
+   },
+   {
+    "ticker": "NOK",
+    "name": "Nokia",
+    "aliases": [
+     "nokia"
+    ]
+   },
+   {
+    "ticker": "ERIC",
+    "name": "Ericsson",
+    "aliases": [
+     "ericsson"
+    ]
+   },
+   {
+    "ticker": "CCOI",
+    "name": "Cogent",
+    "aliases": [
+     "cogent"
+    ]
+   },
+   {
+    "ticker": "CRM",
+    "name": "Salesforce (Heroku)",
+    "aliases": [
+     "heroku"
+    ]
+   },
+   {
+    "ticker": "AVGO",
+    "name": "Broadcom (VMware)",
+    "aliases": [
+     "vmware"
+    ]
+   },
+   {
+    "ticker": "NTAP",
+    "name": "NetApp",
+    "aliases": [
+     "netapp"
+    ]
+   },
+   {
+    "ticker": "VRT",
+    "name": "Vertiv",
+    "aliases": [
+     "vertiv"
+    ]
+   },
+   {
+    "ticker": "DT",
+    "name": "Dynatrace",
+    "aliases": [
+     "dynatrace"
+    ]
+   },
+   {
+    "ticker": "DELL",
+    "name": "Dell",
+    "aliases": [
+     "dell"
+    ]
+   },
+   {
+    "ticker": "SMCI",
+    "name": "Super Micro",
+    "aliases": [
+     "supermicro",
+     "super micro"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "advertising",
@@ -17815,7 +25999,11 @@
    "Publicis",
    "Dentsu",
    "Havas",
-   "Mediaocean"
+   "Mediaocean",
+   "Nielsen",
+   "Kantar",
+   "TikTok",
+   "X"
   ],
   "companies": [
    {
@@ -17826,7 +26014,10 @@
      "ipg",
      "interpublic",
      "bbdo",
-     "mccann"
+     "mccann",
+     "ddb",
+     "tbwa",
+     "fcb"
     ]
    },
    {
@@ -17967,8 +26158,61 @@
     "name": "Reddit",
     "aliases": [],
     "stretch": true
+   },
+   {
+    "ticker": "MSFT",
+    "name": "Microsoft Advertising",
+    "aliases": [
+     "bing",
+     "bing ads",
+     "microsoft advertising",
+     "linkedin"
+    ]
+   },
+   {
+    "ticker": "WMT",
+    "name": "Walmart Connect (Walmart)",
+    "aliases": [
+     "walmart connect"
+    ]
+   },
+   {
+    "ticker": "CART",
+    "name": "Instacart Ads",
+    "aliases": [
+     "instacart"
+    ]
+   },
+   {
+    "ticker": "ZETA",
+    "name": "Zeta Global",
+    "aliases": [
+     "zeta"
+    ]
+   },
+   {
+    "ticker": "DSP",
+    "name": "Viant",
+    "aliases": [
+     "viant"
+    ]
+   },
+   {
+    "ticker": "APPS",
+    "name": "Digital Turbine",
+    "aliases": [
+     "digital turbine"
+    ]
+   },
+   {
+    "ticker": "CDLX",
+    "name": "Cardlytics",
+    "aliases": [
+     "cardlytics"
+    ]
    }
-  ]
+  ],
+  "group": "hard"
  },
  {
   "id": "letter-c",

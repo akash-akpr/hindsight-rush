@@ -27,15 +27,17 @@ const strip=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
  const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
- const EPOCH='2026-12-01',GAP=7,cap=8*GAP;
+ // From RULES2 on: GAP2-day gap and at most one category per `group` a day.
+ const EPOCH='2026-12-01',GAP=7,RULES2='2026-12-18',GAP2=14;
  const num=s=>{const [y,m,dd]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,dd)/864e5)};
  const str=n=>new Date(n*864e5).toISOString().slice(0,10);
  const ids=RAW.map((p,k)=>[p.id||String(k),k]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(x=>x[1]);
- const n=Math.min(5,ids.length),t=num(day),last=new Map();let set=[];
- for(let x=Math.min(num(EPOCH),t);x<=t;x++){const g=rng(hash('hindsight-rush|'+str(x))),idle=k=>last.has(k)?x-last.get(k):cap;
-  let pool=ids.filter(k=>idle(k)>GAP);set=[];
+ const n=Math.min(5,ids.length),t=num(day),r2=num(RULES2),last=new Map();let set=[];
+ for(let x=Math.min(num(EPOCH),t);x<=t;x++){const gap=x<r2?GAP:GAP2,cap=8*gap,grp=k=>x<r2?'':RAW[k].group||'';
+  const g=rng(hash('hindsight-rush|'+str(x))),idle=k=>last.has(k)?x-last.get(k):cap;
+  let pool=ids.filter(k=>idle(k)>gap);set=[];
   while(set.length<n&&pool.length){const w=pool.map(k=>Math.min(idle(k),cap)),tot=w.reduce((a,v)=>a+v,0);
-   let r=g()*tot,j=0;while(j<pool.length-1&&(r-=w[j])>=0)j++;set.push(pool[j]);pool.splice(j,1)}
+   let r=g()*tot,j=0;while(j<pool.length-1&&(r-=w[j])>=0)j++;const k=pool[j],gk=grp(k);set.push(k);pool=pool.filter(y=>y!==k&&!(gk&&grp(y)===gk))}
   if(set.length<n)set.push(...ids.filter(k=>!set.includes(k)).sort((a,b)=>idle(b)-idle(a)).slice(0,n-set.length));
   set.forEach(k=>last.set(k,x))}
  return {day,set}};
@@ -60,6 +62,9 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
  const [days,poolN]=rot;
  ok('rotation: page dailySet matches test mirror for 120 days',days.every(([,a,b])=>a.join()===b.join()),days.find(([,a,b])=>a.join()!==b.join())?.[0]||'');
  ok('rotation: 5 distinct categories every day',days.every(([,a])=>new Set(a).size===Math.min(5,poolN)));
+ const grp=await page.evaluate(()=>RAW.map(p=>p.group||''));
+ const gbad=days.filter(([d,a])=>d>='2026-12-18'&&a.some((k,i)=>grp[k]&&a.findIndex(x=>grp[x]===grp[k])!==i)).map(([d])=>d);
+ ok('rotation: at most one category per group a day (from 2026-12-18)',!gbad.length,gbad.slice(0,5).join(', '));
  if(poolN>=40){const bad=[];days.forEach(([d,a],i)=>{for(let j=Math.max(0,i-7);j<i;j++)a.forEach(k=>{if(days[j][1].includes(k))bad.push(d+' '+RAW[k].id)})});
   ok('rotation: no category repeats within 7 days',!bad.length,bad.slice(0,5).join(', '));
   const seen=new Set(days.flatMap(x=>x[1]));ok(`rotation: every category plays within 120 days (${seen.size}/${poolN})`,seen.size===poolN)}

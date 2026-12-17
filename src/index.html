@@ -248,6 +248,10 @@ function sfx(kind){if(!SND)return;const C=window.AudioContext||window.webkitAudi
     broke:()=>{n(392,0,.2,.18,'triangle');n(330,.12,.2,.18,'triangle');n(247,.24,.5,.2,'triangle')}})[kind]()}catch(e){}}
 
 function keys(it){const k=new Set([norm(it[1]),...it[2].map(norm)]);if(it[0].length>1)k.add(it[0].toLowerCase());return k}
+// Words that begin the names of 3+ different companies in the pool ("american", "first", "united"): a guess
+// that only starts with one of these ("american express") must not count for a company named or aliased by it alone.
+let GEN=null;const gen=()=>GEN||(GEN=(()=>{const m=new Map();RAW.forEach(p=>p.items.forEach(it=>[it[1],...it[2]].forEach(n=>{const w=norm(n).split(' ');
+  if(w.length>1&&w[0].length>=4){if(!m.has(w[0]))m.set(w[0],new Set());m.get(w[0]).add(it[0])}})));return new Set([...m].filter(([,v])=>v.size>=3).map(([w])=>w))})());
 // Daily set: everyone gets the same ROUNDS categories on the same local calendar date.
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
@@ -255,17 +259,20 @@ function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i)
 // can't come back; the rest are drawn without replacement, weighted by how long they've been idle,
 // so nothing waits forever. Stateless, so every player computes the same schedule.
 // If the pool is too small to honour GAP, the least recently played fill the gap.
-const EPOCH='2026-12-01',GAP=7;
+// From RULES2 on, the gap is GAP2 days and a day takes at most one category per `group`
+// ("hard" niche categories, "food" categories that share answers). Days before RULES2 keep the
+// original schedule (GAP days, no groups), so dates already played don't change.
+const EPOCH='2026-12-01',GAP=7,RULES2='2026-12-18',GAP2=14;
 const dayNum=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 const dayStr=n=>new Date(n*864e5).toISOString().slice(0,10);
 function dailySet(day){const ids=RAW.map((p,k)=>[p.id||String(k),k]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(x=>x[1]);
-  const n=Math.min(ROUNDS,ids.length),t=dayNum(day),last=new Map(),cap=8*GAP;let set=[];
-  for(let d=Math.min(dayNum(EPOCH),t);d<=t;d++){
+  const n=Math.min(ROUNDS,ids.length),t=dayNum(day),r2=dayNum(RULES2),last=new Map();let set=[];
+  for(let d=Math.min(dayNum(EPOCH),t);d<=t;d++){const gap=d<r2?GAP:GAP2,cap=8*gap,grp=k=>d<r2?'':RAW[k].group||'';
     // Seed keeps the game's old name on purpose: changing it would reshuffle every day's categories.
     const g=rng(hash('hindsight-rush|'+dayStr(d))),idle=k=>last.has(k)?d-last.get(k):cap;
-    let pool=ids.filter(k=>idle(k)>GAP);set=[];
+    let pool=ids.filter(k=>idle(k)>gap);set=[];
     while(set.length<n&&pool.length){const w=pool.map(k=>Math.min(idle(k),cap)),tot=w.reduce((a,v)=>a+v,0);
-      let r=g()*tot,j=0;while(j<pool.length-1&&(r-=w[j])>=0)j++;set.push(pool[j]);pool.splice(j,1)}
+      let r=g()*tot,j=0;while(j<pool.length-1&&(r-=w[j])>=0)j++;const k=pool[j],gk=grp(k);set.push(k);pool=pool.filter(x=>x!==k&&!(gk&&grp(x)===gk))}
     if(set.length<n)set.push(...ids.filter(k=>!set.includes(k)).sort((a,b)=>idle(b)-idle(a)).slice(0,n-set.length));
     set.forEach(k=>last.set(k,d))}
   return set}
@@ -285,7 +292,14 @@ function match(raw){
   const q=norm(raw);if(!q)return null;const K=KEYS[S.i],N=NOSTOCK[S.i];
   let i=K.findIndex(ks=>ks.includes(q));if(i>=0)return {i};
   let n=N.indexOf(q);if(n>=0)return {ns:n};
-  if(q.length>=4){const hits=K.map((ks,j)=>ks.some(k=>k.startsWith(q))?j:-1).filter(j=>j>=0);if(hits.length===1)return {i:hits[0]}}
+  const hits=q.length>=4?K.map((ks,j)=>ks.some(k=>k.startsWith(q))?j:-1).filter(j=>j>=0):[];if(hits.length===1)return {i:hits[0]};
+  // A guess that adds words to a name ("diet coke", "coors light", "geico gecko"): the longest 4+ character
+  // company or no-stock name it starts with, followed by a space.
+  let bl=0,bx=null;const ok=k=>k.length>=4&&k.length>bl&&q.startsWith(k+' ')&&(k.includes(' ')||!gen().has(k));
+  K.forEach((ks,j)=>ks.forEach(k=>{if(ok(k)){bl=k.length;bx={i:j}}}));
+  N.forEach((k,j)=>{if(ok(k)){bl=k.length;bx={ns:j}}});if(bx)return bx;
+  // Short forms of no-stock brands: a unique 4+ letter start ("kaiser") or 5+ letter last word(s) ("yankees").
+  if(q.length>=4&&!hits.length){const nh=N.map((k,j)=>k.startsWith(q)||(q.length>=5&&k.endsWith(' '+q))?j:-1).filter(j=>j>=0);if(nh.length===1)return {ns:nh[0]}}
   if(q.length>=5){const tol=q.length>=9?2:1;let best=-1,bd=9;K.forEach((ks,j)=>ks.forEach(k=>{if(k.length<4)return;const d=lev(q,k);if(d<bd){bd=d;best=j}}));if(bd<=tol)return {i:best};
     let nb=-1,nd=9;N.forEach((k,j)=>{if(k.length<4)return;const d=lev(q,k);if(d<nd){nd=d;nb=j}});if(nd<=tol)return {ns:nb}}
   return null}

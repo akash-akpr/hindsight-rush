@@ -155,7 +155,8 @@ def main():
         items = [[c["ticker"], c["name"], c.get("aliases", []), out_stats[c["ticker"]], 1 if c.get("stretch") else 0, first_day.get(c["ticker"], ""), 1 if c["ticker"] in relisted else 0]
                  for c in cat["companies"] if out_stats[c["ticker"]]]
         out.append({"id": cat["id"], "q": cat["title"], "icon": cat["icon"], "rule": cat.get("rule", ""),
-                    "no_stock": no_stock(cat), "items": items, **({"letter": cat["letter"].upper()} if cat.get("letter") else {})})
+                    "no_stock": no_stock(cat), "items": items, **({"letter": cat["letter"].upper()} if cat.get("letter") else {}),
+                    **({"group": cat["group"]} if cat.get("group") else {})})
     (ROOT / "data/prompts.json").write_text(json.dumps({"periods": periods, "prompts": out, "paths": {t: paths[t] for t in sorted(paths) if out_stats[t]}}, ensure_ascii=False, separators=(",", ":")))
     n = sum(len(p["items"]) for p in out)
     print("wrote data/prompts.json:", len(out), "categories,", n, "companies,", len(tickers), "tickers,", len(periods), "periods")
