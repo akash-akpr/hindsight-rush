@@ -29,3 +29,32 @@ Status: **Later** = agreed but not started.
 - **Measure:** tester checks every answer against the validation rules with
   zero failures; game-balance reports score spread per category and flags
   thin rounds.
+
+### Trace the stock's chart on each guess
+
+- **Why:** a correct guess now shows a number. Drawing that company's price
+  line over the period makes each hit a small reveal: you see the crash, the
+  run-up or the slow grind behind the return. That makes the game feel more
+  rewarding and easier to remember, and it fits the design rule of one
+  well-timed moment.
+- **Evidence:** user request, 2026-12-16. The page already draws the
+  bankroll curve in SVG, so the drawing approach exists.
+- **Scope:**
+  - On each accepted guess, draw a small line chart of that stock over the
+    round's period, then settle on the return and dollar result.
+  - The page carries only each company's return today (`data/prompts.json`).
+    It needs a downsampled price path per answer (for example 20 to 40
+    points) built by `scripts/build_data.py` from the raw prices. The page
+    stays one self-contained file, so check the size it adds.
+  - Quick typing must not queue up animations. A new guess finishes or skips
+    the one still playing.
+  - Under reduced motion, show the finished line with no trace.
+  - `docs/design.md` caps motion at about 250 ms, ease-out. A line trace
+    probably needs a bit longer (around 400 to 600 ms), so the designer
+    should agree on a timing and update the doc.
+- **Effort:** medium (data step plus page animation).
+- **Who:** market-data and builder (price paths in the build), builder
+  (animation), designer (timing, look, review).
+- **Measure:** tester plays a full game with fast typing and no stuck or
+  overlapping animations, and checks reduced motion. The designer passes
+  screenshots. The page size increase is reported in the PR.
