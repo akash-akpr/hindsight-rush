@@ -28,7 +28,7 @@ Ask the user before republishing the live game or changing scoring rules.
 
 - `make` rebuilds data/prompts.json and dist/index.html. Never hand-edit those two.
 - The page stays one self-contained HTML file: no external scripts or network calls.
-- Git remote: private GitHub repo `origin` (akash-akpr/hindsight-rush). Work on a
+- Git remote: GitHub repo `origin` (akash-akpr/hindsight-rush). Work on a
   branch and open a PR; never push to main directly. On the shared mount, git may
   need `-c safe.directory='*'`.
 - `.github/workflows/pr-agents.yml` runs the tester, designer and reviewer
@@ -36,6 +36,10 @@ Ask the user before republishing the live game or changing scoring rules.
   already checked locally before the PR). Each posts a verdict comment, and
   its check fails on FAIL / CHANGES. It needs the repo secret
   CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY.
+- `.github/workflows/pages.yml` publishes dist/index.html to GitHub Pages on merge;
+  `.github/workflows/monthly-refresh.yml` opens a price-refresh PR on the 1st of each
+  month (see README "Hosting and monthly refresh"). Merging either kind of PR that
+  changes dist/index.html republishes the live game.
 - Tests: `tests/play.cjs` plays the whole game headless (about 30 seconds).
   Run it; don't write a new test script each time.
 - Don't read data/raw/ (big price files), dist/index.html (generated; read

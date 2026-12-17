@@ -1,0 +1,146 @@
+# Refreshes prices on the 1st of every month (and on demand from the Actions tab):
+#   1. scripts/roll_periods.py moves config/periods.json forward to yesterday
+#      (the YTD period's end date; new years roll in each January)
+#   2. downloads every ticker's prices from Yahoo, then validates and rebuilds the page
+#   3. plays the new page headless with tests/play.cjs
+#   4. opens a PR with the new periods.json, prompts.json and dist/ pages
+# Merging that PR updates the live site through pages.yml. The job still opens the PR
+# when the validator or the play test fails, so you can see what broke, but the job is
+# marked failed and the PR body says FAIL: fix it on the PR branch or close it.
+#
+# One-time setup: Settings > Actions > General > Workflow permissions >
+# tick "Allow GitHub Actions to create and approve pull requests".
+
+name: Monthly price refresh
+
+on:
+  schedule:
+    - cron: "0 14 1 * *" # 14:00 UTC on the 1st, after US markets close for the previous day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: monthly-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Move the periods forward
+        run: python3 scripts/roll_periods.py
+
+      - name: Download prices
+        # Stops here if Yahoo refuses many tickers (rate limit or a changed endpoint)
+        # rather than building a page with most answers missing.
+        run: python3 scripts/fetch_prices.py --max-fail 25
+
+      - name: Validate categories
+        id: validate
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 scripts/validate_categories.py 2>&1 | tee /tmp/validate.txt
+
+      - name: Build
+        run: make
+
+      - name: Install Playwright outside the repo
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw
+          npm init -y >/dev/null
+          npm install playwright@1 >/dev/null
+          npx playwright install --with-deps chromium
+
+      - name: Play the page headless
+        id: play
+        continue-on-error: true
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          SHOTS: /tmp/shots
+        run: |
+          set -o pipefail
+          python3 -m http.server 8791 -d dist >/dev/null 2>&1 &
+          sleep 1
+          node tests/play.cjs 2>&1 | tee /tmp/play.txt
+
+      - name: Compare balance with the previous build
+        continue-on-error: true
+        run: |
+          git show HEAD:data/prompts.json > /tmp/old.json
+          python3 scripts/analysis/balance.py /tmp/old.json > /tmp/balance.txt 2>&1
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refresh-reports
+          path: |
+            /tmp/validate.txt
+            /tmp/play.txt
+            /tmp/balance.txt
+            /tmp/shots
+          if-no-files-found: ignore
+
+      - name: Open a PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VALIDATE: ${{ steps.validate.outcome }}
+          PLAY: ${{ steps.play.outcome }}
+        run: |
+          if git diff --quiet -- config/periods.json data/prompts.json dist/; then
+            echo "Nothing changed; no PR."
+            exit 0
+          fi
+          through=$(python3 -c "import json;print(max(p['end'] for p in json.load(open('config/periods.json'))))")
+          branch="prices-${through}-run${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add config/periods.json data/prompts.json dist/index.html dist/dev.html
+          git commit -m "Monthly price refresh: prices through ${through}"
+          git push origin "$branch"
+          verdict() { [ "$1" = success ] && echo PASS || echo FAIL; }
+          {
+            echo "Prices refreshed through **${through}** by the monthly workflow."
+            echo
+            echo "| Check | Result |"
+            echo "| --- | --- |"
+            echo "| Category validator | $(verdict "$VALIDATE") |"
+            echo "| Headless play test | $(verdict "$PLAY") |"
+            echo
+            echo "Periods now:"
+            echo '```'
+            cat config/periods.json
+            echo '```'
+            echo "<details><summary>Validator output (last 60 lines)</summary>"
+            echo; echo '```'; tail -n 60 /tmp/validate.txt 2>/dev/null; echo '```'; echo "</details>"
+            echo
+            echo "<details><summary>Play test output (last 40 lines)</summary>"
+            echo; echo '```'; tail -n 40 /tmp/play.txt 2>/dev/null; echo '```'; echo "</details>"
+            echo
+            echo "Full reports, balance comparison and screenshots: the \"refresh-reports\" artifact of [this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+            echo
+            echo "Merging this PR publishes the refreshed game to GitHub Pages."
+          } > /tmp/body.md
+          gh pr create --base main --head "$branch" \
+            --title "Monthly price refresh: prices through ${through}" --body-file /tmp/body.md
+
+      - name: Fail the run if a check failed
+        if: steps.validate.outcome == 'failure' || steps.play.outcome == 'failure'
+        run: |
+          echo "validator: ${{ steps.validate.outcome }}, play test: ${{ steps.play.outcome }}"
+          exit 1
