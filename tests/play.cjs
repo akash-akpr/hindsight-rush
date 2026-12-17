@@ -1,5 +1,6 @@
 // Plays Hindsight Rush end to end in headless Chrome and checks scoring, name
-// matching, the end screen and layout. Prints one PASS/FAIL/WARN line per check
+// matching, the end screen and layout (no sideways scroll on phones; the play
+// screen fits phones upright, on their side and with the keyboard up, tablets and laptops). Prints one PASS/FAIL/WARN line per check
 // and a final "FAILS n of m" line; exits 1 if anything failed.
 //
 // Usage, from the repo root after `make`:
@@ -149,6 +150,16 @@ const daySet=()=>{const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()
   await p.$$eval('details',d=>d.forEach(x=>x.open=true));
   await chk('end');await p.screenshot({path:`${SHOTS}/end_${w}.png`,fullPage:true});
   await c.close();
+ }
+ // Fit: on the play screen the timer and the input are both on screen without scrolling,
+ // on a phone (upright, on its side, and with the keyboard up), a tablet and a laptop.
+ for(const [w,h,tag] of [[390,844,'phone'],[390,480,'phone with keyboard'],[844,390,'phone on its side'],[768,1024,'tablet'],[1366,768,'laptop']]){
+  const c=await b.newContext({viewport:{width:w,height:h}});const p=await c.newPage();
+  await p.clock.install();await p.goto(URL);await p.click('#go');await p.waitForSelector('#q');
+  const f=await p.evaluate(()=>{const t=document.getElementById('secs').getBoundingClientRect(),q=document.getElementById('q').getBoundingClientRect();
+   return {timerTop:Math.round(t.top),inputBottom:Math.round(q.bottom),h:innerHeight,sw:document.documentElement.scrollWidth,w:innerWidth}});
+  ok(`${w}x${h} ${tag}: timer and input both in view`,f.timerTop>=0&&f.inputBottom<=f.h&&f.sw<=f.w,JSON.stringify(f));
+  await p.screenshot({path:`${SHOTS}/fit_${w}x${h}.png`});await c.close();
  }
  // Reduced motion: lines and amounts show finished at once, with no trace.
  {const c=await b.newContext({viewport:{width:375,height:800},reducedMotion:'reduce'});const p=await c.newPage();
