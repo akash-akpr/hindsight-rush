@@ -19,6 +19,8 @@ Loop for a code change:
 builder makes it on a branch -> tester plays it -> reviewer reads the diff ->
 merge to main only if tester PASS and reviewer APPROVE. If players will see
 the change, the designer reviews screenshots too and must PASS it.
+After a PR merges, run `make clean-worktrees` and report what it
+removed. Never delete worktrees or branches by hand.
 
 Small changes (a copy or label tweak, a one-line CSS fix, a typo, an alias
 fix, a doc edit) take the short loop: the specialist makes it -> tester runs
