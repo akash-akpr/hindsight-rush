@@ -1,6 +1,6 @@
 # Hindsight Rush
 
-A fast stock trivia game built on real returns. Each 30-second round names a category ("Restaurant chains", "Apps on your phone") with a one-line rule for what counts. Everyone gets the same 5 categories each day, picked from the full pool. Every company you type puts $2,500 of a pretend $10,000 into that stock for the chosen period. Lesser-known stocks carry 2x or 3x leverage, and a loss is capped at $2,500 per name. After 5 rounds you get your total, every answer ranked, a shareable emoji grid and how you compare with other players.
+A fast stock trivia game built on real returns. Each 30-second round names a category ("Restaurant chains", "Apps on your phone") with a one-line rule for what counts. Everyone gets the same 5 categories each day, picked from the full pool. Every company you type puts $2,500 of a pretend $10,000 into that stock for the chosen period. Lesser-known stocks carry 2x or 3x leverage, and a loss is capped at $2,500 per name. Each correct guess draws that stock's price line over the period before its result lands. After 5 rounds you get your total, every answer ranked, a shareable emoji grid and how you compare with other players.
 
 ## Layout
 
@@ -10,7 +10,7 @@ A fast stock trivia game built on real returns. Each 30-second round names a cat
 | `config/categories.json` | The category pool. Each has a `rule` shown under the round title, a `no_stock` list of brands with no US-listed stock (private or listed abroad), written as players should see them ("M&M's", "OpenAI"), and companies with display names (brands people know), typing aliases, an optional `stretch` flag and an optional `relisted` flag (the ticker's price history starts later than the company was actually public, so its first trading day isn't an IPO date). The same ticker can appear in several categories with its own name and aliases there. |
 | `config/periods.json` | Selectable time periods. The first one is the default. |
 | `scripts/fetch_prices.py` | Downloads daily prices from Yahoo Finance into `data/raw/` (git-ignored). |
-| `scripts/build_data.py` | Computes each ticker's return and leverage per period into `data/prompts.json`. |
+| `scripts/build_data.py` | Computes each ticker's return and leverage per period into `data/prompts.json`, plus a 32-point price path per ticker and period for the chart drawn on each guess. |
 | `src/dev.js` | Dev tools, pasted into `dist/dev.html` only (see [Dev build](#dev-build)). |
 | `scripts/build_page.py` | Inlines the data into the page and writes `dist/index.html` and `dist/dev.html`. |
 | `scripts/analysis/balance.py` | Flags thin or lopsided rounds per category and period in `data/prompts.json` and compares returns and leverage with an older build. Run from the repo root after `make` (see below). |

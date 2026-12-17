@@ -74,6 +74,19 @@ input.bad{animation:shake .25s var(--out)}
 .row em{font:800 30px/1 var(--cond);font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .row em.l,.rh em.l,.sum b.l{background:var(--fg);color:var(--bg);padding:2px 6px}
 .row em.say{font:800 14px var(--sans);text-transform:uppercase}
+/* price line on a guess: traces once, then the amount settles */
+.row.sp{grid-template-columns:3.6em minmax(0,1fr) clamp(56px,17vw,104px) auto}
+@media (min-width:421px){.row.sp em{min-width:4.3em}}
+.spark{align-self:center;display:block;width:100%;height:34px;overflow:visible}
+.spark *{fill:none;stroke:var(--fg);vector-effect:non-scaling-stroke}
+.spark polyline{stroke-width:2.5;stroke-linejoin:round}
+.spark line{stroke-width:1;stroke-dasharray:3 3}
+.spark .end{stroke-width:7;stroke-linecap:square;stroke-dasharray:none}
+/* a left-to-right wipe: the x axis is time, so it reads as the line being drawn */
+.tr .spark{animation:trace .5s var(--out) both}
+.tr .spark .end,.tr em{animation:settle .16s var(--out) .44s both}
+@keyframes trace{from{clip-path:inset(-8px 100% -8px -8px)}to{clip-path:inset(-8px -8px -8px -8px)}}
+@keyframes settle{from{opacity:0}}
 .row.mine{box-shadow:inset 6px 0 0 var(--fg);margin-left:-14px;padding-left:14px;background:color-mix(in srgb,var(--fg) 9%,transparent)}
 .lev{display:inline-block;white-space:nowrap;font:800 11px/1 var(--sans);padding:3px 4px;margin-left:7px;vertical-align:3px;box-shadow:inset 0 0 0 2px var(--fg)}
 .lev.l3{background:var(--fg);color:var(--bg)}
@@ -114,7 +127,7 @@ summary{cursor:pointer;font-weight:800;font-size:15px;text-transform:uppercase;m
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);background:var(--fg);color:var(--bg);font:800 15px var(--sans);text-transform:uppercase;padding:12px 18px;opacity:0;transition:opacity .18s var(--out),transform .18s var(--out);pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:420px){.cx .lv{display:none}.cx .sv{display:inline}.curve,.cx{margin-left:22px;margin-right:22px}.cx span:first-child,.cx span:last-child{transform:translateX(-50%);text-align:center}.row{grid-template-columns:3em minmax(0,1fr) auto;gap:0 8px}.row em{font-size:26px}.btns{grid-template-columns:1fr}}
+@media (max-width:420px){.cx .lv{display:none}.cx .sv{display:inline}.curve,.cx{margin-left:22px;margin-right:22px}.cx span:first-child,.cx span:last-child{transform:translateX(-50%);text-align:center}.row{grid-template-columns:3em minmax(0,1fr) auto;gap:0 8px}.row.sp{grid-template-columns:3em minmax(0,1fr) auto}.row.sp .spark{grid-column:2/4;grid-row:2;height:30px;margin-top:8px}.row em{font-size:26px}.btns{grid-template-columns:1fr}}
 /* Short screens: a phone on its side, or a phone with the keyboard up.
    The timer sits beside the category so the input stays in view. */
 @media (max-height:560px){
@@ -184,7 +197,7 @@ const roundTot=k=>(S.amt[k]||[]).reduce((a,v)=>a+v,0);
 const skipped=k=>S.broke>=0&&k>S.broke;
 const brokeTxt=()=>S.broke>=0?`Out of money in round ${S.broke+1} of ${PROMPTS.length}`:'';
 const fresh=()=>({i:0,bank:START,picks:[],amt:[],broke:-1,phase:'intro'});
-let S=fresh(),timer=null,left=SECS,shown=START,raf=null;
+let S=fresh(),timer=null,left=SECS,shown=START,raf=null,tickT=null;
 // Sound: short synthesized tones, no audio files. Off switch is remembered.
 let AC=null,SND=true;try{SND=localStorage.getItem('hr_sound')!=='off'}catch(e){}
 function snd(){const b=$('snd');b.textContent='Sound '+(SND?'on':'off');b.setAttribute('aria-pressed',SND)}
@@ -210,7 +223,7 @@ function dailySet(day){const ids=RAW.map((p,k)=>[p.id||String(k),k]).sort((a,b)=
 // items: playable this period; gone: in the category but no prices for this period (kept so the name is recognised)
 function setPeriod(k){PER=k;const lab=PERIODS.find(x=>x[0]===k)[1],pd=DATA.periods.find(x=>x.id===k);
   PROMPTS=SET.map(n=>{const p=RAW[n];return {q:p.q,icon:p.icon,rule:p.rule||'',y:lab,
-    items:p.items.filter(it=>it[3][k]).map(it=>[it[0],it[1],it[2],it[3][k][0],it[3][k][1],it[4]]),
+    items:p.items.filter(it=>it[3][k]).map(it=>[it[0],it[1],it[2],it[3][k][0],it[3][k][1],it[4],(DATA.paths&&DATA.paths[it[0]]||{})[k]]),
     gone:p.items.filter(it=>!it[3][k]).map(it=>[it[0],it[1],it[2],it[5]||'',it[6]||0]),
     no_stock:p.no_stock||[]}});
   PROMPTS.forEach(p=>{p.start=pd.start;p.end=pd.end});
@@ -248,7 +261,13 @@ const arr=v=>{const r=Math.round(v*100);return r>0?'▲ ':r<0?'▼ ':''};
 const chg=v=>`<span class="nw">${arr(v)}${pct(v)}</span>`;
 const levTag=x=>x>1?`<span class="lev l${x}">${x}×</span>`:'';
 const nm=it=>{const w=esc(it[1]).split(' '),z=w.pop();return `<strong>${w.length?w.join(' ')+' ':''}<span class="nw">${z}${levTag(it[4])}</span></strong>`};
-const row=(it,v,mine,y)=>`<div class="row${mine?' mine':''}">${mine?'<span class="vh">Your pick: </span>':''}<span class="tk">${esc(it[0])}</span><span>${nm(it)}<small>${chg(it[3])}${y?' in '+esc(y):''}${it[5]?' · stretch':''}</small></span><em class="${Math.round(v)>=0?'w':'l'}">${sfmt(v)}</em></div>`;
+// Price line over the period from it[6] = [lo, hi, shape] (see build_data.py). The ends are pinned to
+// exactly 1 and 1 + return; the y range is at least ±10% so a small move looks small.
+const ABC='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+function spark(it){const p=it[6];if(!p)return '';const [lo,hi,s]=p,v=[...s].map(c=>lo+(hi-lo)*ABC.indexOf(c)/63);
+  v[0]=1;v[v.length-1]=1+it[3];const a=Math.min(.9,...v),b=Math.max(1.1,...v),X=i=>+(i/(v.length-1)*100).toFixed(1),Y=x=>+(3+(b-x)/(b-a)*30).toFixed(1),n=v.length-1;
+  return `<svg class="spark" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="${Y(1)}" y2="${Y(1)}"/><polyline points="${v.map((x,i)=>X(i)+','+Y(x)).join(' ')}"/><line class="end" x1="${X(n)}" x2="${X(n)}" y1="${Y(v[n])}" y2="${Y(v[n])}"/></svg>`}
+const row=(it,v,mine,y,sp)=>(sp=sp&&it[6],`<div class="row${mine?' mine':''}${sp?' sp tr':''}">${mine?'<span class="vh">Your pick: </span>':''}<span class="tk">${esc(it[0])}</span><span>${nm(it)}<small>${chg(it[3])}${y?' in '+esc(y):''}${it[5]?' · stretch':''}</small></span>${sp?spark(it):''}<em class="${Math.round(v)>=0?'w':'l'}">${sfmt(v)}</em></div>`);
 function intro(){
   scene(HOME);DAY=today();SET=dailySet(DAY);
   $('stage').innerHTML=`<div class="intro"><div class="split"><div><h2>5 rounds.<br>30 seconds.</h2>
@@ -290,8 +309,10 @@ function submit(){
   const it=P.items[i];
   if(S.picks[S.i].includes(i))return bad(`You already have ${it[1]}`);
   if(S.bank<=0)return;
-  const g=Math.max(pnl(it),-S.bank);S.picks[S.i].push(i);S.amt[S.i].push(g);S.bank+=g;m.textContent='';tick();if(S.bank>0)sfx(g>=STAKE?'big':g>=0?'gain':'loss');
-  $('chips').insertAdjacentHTML('afterbegin',row(it,g,false,PROMPTS[S.i].y));
+  const g=Math.max(pnl(it),-S.bank);S.picks[S.i].push(i);S.amt[S.i].push(g);S.bank+=g;m.textContent='';
+  // One trace at a time: a new guess jumps the one still playing to its end.
+  document.querySelectorAll('#chips .tr').forEach(e=>e.classList.remove('tr'));clearTimeout(tickT);tickT=setTimeout(tick,CALM.matches?0:440);if(S.bank>0)sfx(g>=STAKE?'big':g>=0?'gain':'loss');
+  $('chips').insertAdjacentHTML('afterbegin',row(it,g,false,PROMPTS[S.i].y,true));
   if(S.bank<=0)broke();
 }
 // Out of money: stop the clock, say so, then go straight to the results.
@@ -375,7 +396,7 @@ function end(){
      ${mine.length?mine.map(i=>row(p.items[i],paid(k,i),false)).join(''):`<p class="note">${sk?'Not played: you were out of money.':'No answers this round.'}</p>`}
      <details><summary>All ${p.items.length} answers</summary><div class="board" tabindex="0" role="region" aria-label="All ${p.items.length} answers for ${esc(p.q)}">${all.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div></details></section>`}).join('')}</div></div></div>`;
   $('share').onclick=async()=>{try{await navigator.clipboard.writeText(`Hindsight Rush 💸 ${DAY} · ${PROMPTS[0].y}\n${CMP.lead} · ${fmt(S.bank)}${S.broke>=0?`\n${brokeTxt()}`:''}\n${gridTxt()}`);toast('Copied. Paste it anywhere.')}catch{toast('Copy blocked here')}};
-  $('again').onclick=()=>{S=fresh();shown=START;$('bank').textContent=fmt(START);intro()};
+  $('again').onclick=()=>{clearTimeout(tickT);cancelAnimationFrame(raf);S=fresh();shown=START;$('bank').textContent=fmt(START);intro()};
   const to=new Promise(r=>setTimeout(()=>r(null),10000));
   $('total').focus();
   const run=S;Promise.race([realScores(S.bank),to]).then(v=>{if(run!==S)return;if(v&&v.length>=REAL_MIN&&$('cmp')){const r=cmp(v,true);CMP=r;$('cmp').innerHTML=r.html;$('lead').textContent=r.lead}else if(v&&$('cmp')){const n=$('cmp').querySelector('.note');if(n)n.textContent+=` ${v.length} so far.`}}).catch(()=>{});
