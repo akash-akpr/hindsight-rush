@@ -1,0 +1,835 @@
+[
+ {
+  "id": "food",
+  "title": "Restaurant chains",
+  "icon": "🍔",
+  "companies": [
+   {
+    "ticker": "EAT",
+    "name": "Chili's (Brinker)",
+    "aliases": [
+     "chilis",
+     "maggianos",
+     "brinker"
+    ]
+   },
+   {
+    "ticker": "SG",
+    "name": "Sweetgreen",
+    "aliases": []
+   },
+   {
+    "ticker": "CAVA",
+    "name": "Cava",
+    "aliases": []
+   },
+   {
+    "ticker": "SHAK",
+    "name": "Shake Shack",
+    "aliases": []
+   },
+   {
+    "ticker": "BROS",
+    "name": "Dutch Bros",
+    "aliases": []
+   },
+   {
+    "ticker": "TXRH",
+    "name": "Texas Roadhouse",
+    "aliases": []
+   },
+   {
+    "ticker": "CAKE",
+    "name": "Cheesecake Factory",
+    "aliases": []
+   },
+   {
+    "ticker": "CMG",
+    "name": "Chipotle",
+    "aliases": []
+   },
+   {
+    "ticker": "LOCO",
+    "name": "El Pollo Loco",
+    "aliases": []
+   },
+   {
+    "ticker": "KRUS",
+    "name": "Kura Sushi",
+    "aliases": []
+   },
+   {
+    "ticker": "DRI",
+    "name": "Olive Garden (Darden)",
+    "aliases": [
+     "olive garden",
+     "longhorn steakhouse",
+     "longhorn",
+     "darden",
+     "darden"
+    ]
+   },
+   {
+    "ticker": "WING",
+    "name": "Wingstop",
+    "aliases": []
+   },
+   {
+    "ticker": "YUM",
+    "name": "KFC & Taco Bell (Yum)",
+    "aliases": [
+     "yum",
+     "kfc",
+     "taco bell",
+     "pizza hut",
+     "yum! brands"
+    ]
+   },
+   {
+    "ticker": "DPZ",
+    "name": "Domino's",
+    "aliases": [
+     "dominos"
+    ]
+   },
+   {
+    "ticker": "MCD",
+    "name": "McDonald's",
+    "aliases": [
+     "mcdonalds",
+     "mickey ds"
+    ]
+   },
+   {
+    "ticker": "SBUX",
+    "name": "Starbucks",
+    "aliases": []
+   },
+   {
+    "ticker": "WEN",
+    "name": "Wendy's",
+    "aliases": [
+     "wendys"
+    ]
+   },
+   {
+    "ticker": "QSR",
+    "name": "Burger King (RBI)",
+    "aliases": [
+     "burger king",
+     "tim hortons",
+     "popeyes",
+     "firehouse subs",
+     "restaurant brands"
+    ]
+   },
+   {
+    "ticker": "CBRL",
+    "name": "Cracker Barrel",
+    "aliases": []
+   },
+   {
+    "ticker": "DIN",
+    "name": "Applebee's & IHOP",
+    "aliases": [
+     "applebees",
+     "ihop",
+     "dine brands"
+    ]
+   },
+   {
+    "ticker": "PTLO",
+    "name": "Portillo's",
+    "aliases": [
+     "portillos"
+    ]
+   },
+   {
+    "ticker": "PZZA",
+    "name": "Papa John's",
+    "aliases": [
+     "papa johns"
+    ]
+   },
+   {
+    "ticker": "PLAY",
+    "name": "Dave & Buster's",
+    "aliases": [
+     "dave and busters",
+     "dave busters"
+    ]
+   },
+   {
+    "ticker": "JACK",
+    "name": "Jack in the Box",
+    "aliases": [
+     "del taco"
+    ]
+   },
+   {
+    "ticker": "BLMN",
+    "name": "Outback (Bloomin')",
+    "aliases": [
+     "outback",
+     "outback steakhouse",
+     "carrabbas",
+     "bonefish grill",
+     "bloomin' brands"
+    ]
+   },
+   {
+    "ticker": "RRGB",
+    "name": "Red Robin",
+    "aliases": []
+   },
+   {
+    "ticker": "NDLS",
+    "name": "Noodles & Company",
+    "aliases": [
+     "noodles and company",
+     "noodles"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "travel",
+  "title": "Airlines, cruises & hotels",
+  "icon": "✈️",
+  "companies": [
+   {
+    "ticker": "SKYW",
+    "name": "SkyWest",
+    "aliases": [
+     "sky west"
+    ]
+   },
+   {
+    "ticker": "RCL",
+    "name": "Royal Caribbean",
+    "aliases": []
+   },
+   {
+    "ticker": "CCL",
+    "name": "Carnival",
+    "aliases": [
+     "carnival cruise",
+     "carnival cruise line"
+    ]
+   },
+   {
+    "ticker": "BKNG",
+    "name": "Booking.com",
+    "aliases": [
+     "booking",
+     "booking com",
+     "priceline",
+     "kayak",
+     "opentable",
+     "booking holdings"
+    ]
+   },
+   {
+    "ticker": "EXPE",
+    "name": "Expedia",
+    "aliases": [
+     "vrbo",
+     "hotels com",
+     "hotelscom"
+    ]
+   },
+   {
+    "ticker": "NCLH",
+    "name": "Norwegian Cruise Line",
+    "aliases": [
+     "norwegian",
+     "ncl"
+    ]
+   },
+   {
+    "ticker": "ABNB",
+    "name": "Airbnb",
+    "aliases": [
+     "air bnb"
+    ]
+   },
+   {
+    "ticker": "MAR",
+    "name": "Marriott",
+    "aliases": []
+   },
+   {
+    "ticker": "H",
+    "name": "Hyatt",
+    "aliases": []
+   },
+   {
+    "ticker": "HLT",
+    "name": "Hilton",
+    "aliases": []
+   },
+   {
+    "ticker": "ALGT",
+    "name": "Allegiant",
+    "aliases": [
+     "allegiant air"
+    ]
+   },
+   {
+    "ticker": "DAL",
+    "name": "Delta",
+    "aliases": [
+     "delta airlines",
+     "delta air lines"
+    ]
+   },
+   {
+    "ticker": "TRIP",
+    "name": "Tripadvisor",
+    "aliases": [
+     "trip advisor"
+    ]
+   },
+   {
+    "ticker": "WH",
+    "name": "Wyndham",
+    "aliases": [
+     "days inn",
+     "la quinta",
+     "super 8"
+    ]
+   },
+   {
+    "ticker": "UAL",
+    "name": "United Airlines",
+    "aliases": [
+     "united"
+    ]
+   },
+   {
+    "ticker": "AAL",
+    "name": "American Airlines",
+    "aliases": [
+     "american"
+    ]
+   },
+   {
+    "ticker": "ALK",
+    "name": "Alaska Airlines",
+    "aliases": [
+     "alaska",
+     "alaska air"
+    ]
+   },
+   {
+    "ticker": "LUV",
+    "name": "Southwest",
+    "aliases": [
+     "southwest airlines"
+    ]
+   },
+   {
+    "ticker": "JBLU",
+    "name": "JetBlue",
+    "aliases": [
+     "jet blue"
+    ]
+   },
+   {
+    "ticker": "ULCC",
+    "name": "Frontier",
+    "aliases": [
+     "frontier airlines"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "style",
+  "title": "Clothing & shoe brands",
+  "icon": "👟",
+  "companies": [
+   {
+    "ticker": "ONON",
+    "name": "On Running",
+    "aliases": [
+     "on",
+     "on cloud",
+     "on holding"
+    ]
+   },
+   {
+    "ticker": "TPR",
+    "name": "Coach (Tapestry)",
+    "aliases": [
+     "coach",
+     "kate spade",
+     "tapestry"
+    ]
+   },
+   {
+    "ticker": "DECK",
+    "name": "Hoka & UGG (Deckers)",
+    "aliases": [
+     "hoka",
+     "ugg",
+     "uggs",
+     "deckers"
+    ]
+   },
+   {
+    "ticker": "ANF",
+    "name": "Abercrombie & Fitch",
+    "aliases": [
+     "abercrombie",
+     "abercrombie and fitch",
+     "hollister"
+    ]
+   },
+   {
+    "ticker": "RL",
+    "name": "Ralph Lauren",
+    "aliases": [
+     "polo",
+     "polo ralph lauren"
+    ]
+   },
+   {
+    "ticker": "URBN",
+    "name": "Urban Outfitters",
+    "aliases": [
+     "anthropologie",
+     "free people"
+    ]
+   },
+   {
+    "ticker": "CROX",
+    "name": "Crocs",
+    "aliases": [
+     "heydude",
+     "hey dude"
+    ]
+   },
+   {
+    "ticker": "VFC",
+    "name": "North Face & Vans (VF)",
+    "aliases": [
+     "north face",
+     "the north face",
+     "vans",
+     "timberland",
+     "jansport",
+     "supreme",
+     "vf corp"
+    ]
+   },
+   {
+    "ticker": "BIRK",
+    "name": "Birkenstock",
+    "aliases": []
+   },
+   {
+    "ticker": "GAP",
+    "name": "Gap",
+    "aliases": [
+     "old navy",
+     "banana republic",
+     "athleta"
+    ]
+   },
+   {
+    "ticker": "LEVI",
+    "name": "Levi's",
+    "aliases": [
+     "levis",
+     "levi strauss",
+     "levi"
+    ]
+   },
+   {
+    "ticker": "COLM",
+    "name": "Columbia",
+    "aliases": [
+     "columbia sportswear"
+    ]
+   },
+   {
+    "ticker": "UAA",
+    "name": "Under Armour",
+    "aliases": [
+     "underarmour"
+    ]
+   },
+   {
+    "ticker": "PVH",
+    "name": "Calvin Klein (PVH)",
+    "aliases": [
+     "calvin klein",
+     "tommy hilfiger",
+     "pvh"
+    ]
+   },
+   {
+    "ticker": "GOOS",
+    "name": "Canada Goose",
+    "aliases": []
+   },
+   {
+    "ticker": "AEO",
+    "name": "American Eagle",
+    "aliases": [
+     "aerie"
+    ]
+   },
+   {
+    "ticker": "LULU",
+    "name": "Lululemon",
+    "aliases": []
+   },
+   {
+    "ticker": "NKE",
+    "name": "Nike",
+    "aliases": [
+     "jordan",
+     "converse"
+    ]
+   },
+   {
+    "ticker": "CPRI",
+    "name": "Michael Kors (Capri)",
+    "aliases": [
+     "michael kors",
+     "versace",
+     "jimmy choo",
+     "capri"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "apps",
+  "title": "Apps on your phone",
+  "icon": "📱",
+  "companies": [
+   {
+    "ticker": "HOOD",
+    "name": "Robinhood",
+    "aliases": []
+   },
+   {
+    "ticker": "SPOT",
+    "name": "Spotify",
+    "aliases": []
+   },
+   {
+    "ticker": "NFLX",
+    "name": "Netflix",
+    "aliases": []
+   },
+   {
+    "ticker": "DASH",
+    "name": "DoorDash",
+    "aliases": [
+     "door dash"
+    ]
+   },
+   {
+    "ticker": "META",
+    "name": "Meta (Instagram)",
+    "aliases": [
+     "facebook",
+     "instagram",
+     "whatsapp",
+     "threads",
+     "meta"
+    ]
+   },
+   {
+    "ticker": "EBAY",
+    "name": "eBay",
+    "aliases": []
+   },
+   {
+    "ticker": "AMZN",
+    "name": "Amazon",
+    "aliases": [
+     "prime video"
+    ]
+   },
+   {
+    "ticker": "DUOL",
+    "name": "Duolingo",
+    "aliases": []
+   },
+   {
+    "ticker": "PTON",
+    "name": "Peloton",
+    "aliases": []
+   },
+   {
+    "ticker": "COIN",
+    "name": "Coinbase",
+    "aliases": []
+   },
+   {
+    "ticker": "CHWY",
+    "name": "Chewy",
+    "aliases": []
+   },
+   {
+    "ticker": "PYPL",
+    "name": "PayPal",
+    "aliases": [
+     "venmo"
+    ]
+   },
+   {
+    "ticker": "SHOP",
+    "name": "Shopify",
+    "aliases": [
+     "shop"
+    ]
+   },
+   {
+    "ticker": "GOOGL",
+    "name": "Google",
+    "aliases": [
+     "alphabet",
+     "youtube",
+     "gmail"
+    ]
+   },
+   {
+    "ticker": "RBLX",
+    "name": "Roblox",
+    "aliases": []
+   },
+   {
+    "ticker": "ZM",
+    "name": "Zoom",
+    "aliases": []
+   },
+   {
+    "ticker": "XYZ",
+    "name": "Cash App (Block)",
+    "aliases": [
+     "cash app",
+     "cashapp",
+     "square",
+     "afterpay",
+     "block"
+    ]
+   },
+   {
+    "ticker": "UBER",
+    "name": "Uber",
+    "aliases": [
+     "uber eats"
+    ]
+   },
+   {
+    "ticker": "MTCH",
+    "name": "Tinder (Match)",
+    "aliases": [
+     "tinder",
+     "hinge",
+     "match",
+     "okcupid",
+     "match group"
+    ]
+   },
+   {
+    "ticker": "LYFT",
+    "name": "Lyft",
+    "aliases": []
+   },
+   {
+    "ticker": "PINS",
+    "name": "Pinterest",
+    "aliases": []
+   },
+   {
+    "ticker": "ETSY",
+    "name": "Etsy",
+    "aliases": [
+     "depop"
+    ]
+   },
+   {
+    "ticker": "SNAP",
+    "name": "Snapchat",
+    "aliases": [
+     "snap"
+    ]
+   },
+   {
+    "ticker": "BMBL",
+    "name": "Bumble",
+    "aliases": []
+   },
+   {
+    "ticker": "RDDT",
+    "name": "Reddit",
+    "aliases": []
+   }
+  ]
+ },
+ {
+  "id": "stores",
+  "title": "Stores you shop at",
+  "icon": "🛒",
+  "companies": [
+   {
+    "ticker": "GME",
+    "name": "GameStop",
+    "aliases": [
+     "game stop"
+    ]
+   },
+   {
+    "ticker": "WMT",
+    "name": "Walmart",
+    "aliases": [
+     "sams club"
+    ]
+   },
+   {
+    "ticker": "BURL",
+    "name": "Burlington",
+    "aliases": [
+     "burlington coat factory"
+    ]
+   },
+   {
+    "ticker": "OLLI",
+    "name": "Ollie's",
+    "aliases": [
+     "ollies"
+    ]
+   },
+   {
+    "ticker": "COST",
+    "name": "Costco",
+    "aliases": []
+   },
+   {
+    "ticker": "KR",
+    "name": "Kroger",
+    "aliases": [
+     "ralphs",
+     "fred meyer",
+     "harris teeter"
+    ]
+   },
+   {
+    "ticker": "BJ",
+    "name": "BJ's Wholesale",
+    "aliases": [
+     "bjs",
+     "bjs wholesale"
+    ]
+   },
+   {
+    "ticker": "TJX",
+    "name": "TJ Maxx (TJX)",
+    "aliases": [
+     "tj maxx",
+     "tjmaxx",
+     "marshalls",
+     "homegoods",
+     "home goods",
+     "tjx"
+    ]
+   },
+   {
+    "ticker": "HD",
+    "name": "Home Depot",
+    "aliases": []
+   },
+   {
+    "ticker": "BBY",
+    "name": "Best Buy",
+    "aliases": []
+   },
+   {
+    "ticker": "DDS",
+    "name": "Dillard's",
+    "aliases": [
+     "dillards"
+    ]
+   },
+   {
+    "ticker": "LOW",
+    "name": "Lowe's",
+    "aliases": [
+     "lowes"
+    ]
+   },
+   {
+    "ticker": "ROST",
+    "name": "Ross",
+    "aliases": [
+     "ross dress for less"
+    ]
+   },
+   {
+    "ticker": "TGT",
+    "name": "Target",
+    "aliases": []
+   },
+   {
+    "ticker": "BBWI",
+    "name": "Bath & Body Works",
+    "aliases": [
+     "bath and body works"
+    ]
+   },
+   {
+    "ticker": "ULTA",
+    "name": "Ulta",
+    "aliases": [
+     "ulta beauty"
+    ]
+   },
+   {
+    "ticker": "M",
+    "name": "Macy's",
+    "aliases": [
+     "macys",
+     "bloomingdales"
+    ]
+   },
+   {
+    "ticker": "CVS",
+    "name": "CVS",
+    "aliases": [
+     "cvs pharmacy"
+    ]
+   },
+   {
+    "ticker": "DG",
+    "name": "Dollar General",
+    "aliases": []
+   },
+   {
+    "ticker": "KSS",
+    "name": "Kohl's",
+    "aliases": [
+     "kohls"
+    ]
+   },
+   {
+    "ticker": "DLTR",
+    "name": "Dollar Tree",
+    "aliases": [
+     "family dollar"
+    ]
+   },
+   {
+    "ticker": "FIVE",
+    "name": "Five Below",
+    "aliases": []
+   }
+  ]
+ }
+]
