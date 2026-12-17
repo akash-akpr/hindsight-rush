@@ -71,10 +71,10 @@ input.bad{animation:shake .25s var(--out)}
 .note .lev{margin-left:0;vertical-align:1px}
 .sum{display:flex;gap:10px 36px;flex-wrap:wrap;align-items:end;margin:18px 0 4px}
 .sum b{display:inline-block;font:800 clamp(52px,15vw,80px)/.9 var(--cond);font-variant-numeric:tabular-nums}
-.board{max-height:48vh;overflow:auto;margin:0 0 22px}
+.board{max-height:48vh;overflow:auto;margin:0 0 22px -14px;padding-left:14px}
 .note{font-size:14px;font-weight:500;margin:0 0 12px}
 /* end */
-.big{font:800 clamp(84px,27vw,180px)/.82 var(--cond);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:8px 0 22px -.03em}
+.big{font:800 min(clamp(84px,27vw,180px),calc((min(100vw,760px) - 40px)/(var(--n,7)*.6)))/.82 var(--cond);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:8px 0 22px -.03em}
 .grid{display:grid;margin:0 0 8px;padding:0;list-style:none}
 .grid li{display:grid;grid-template-columns:minmax(7em,1fr) minmax(0,max-content);gap:12px;align-items:center;font-weight:700;padding:4px 0}
 .grid li>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -189,7 +189,7 @@ function roundEnd(){
   const board=p.items.map((it,i)=>[it,i,pnl(it)]).sort((a,b)=>b[2]-a[2]);
   $('stage').innerHTML=`<p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)} · time's up</p>
    <h2 style="margin-top:10px">${esc(p.q)}</h2>
-   <div class="sum"><div><p class="k">Names</p><b>${mine.length}</b></div><div><p class="k">This round</p><b class="${g>=0?'w':'l'}">${sfmt(g)}</b></div></div>
+   <div class="sum"><div><p class="k">Names</p><b>${mine.length}</b></div><div><p class="k">This round</p><b class="${Math.round(g)>=0?'w':'l'}">${sfmt(g)}</b></div></div>
    <h3>Every answer, best to worst</h3>
    <p class="note">A bar on the left marks your picks. <span class="lev l3">3×</span> marks the deep cuts.</p>
    <div class="board" tabindex="0" role="region" aria-label="Every answer">${board.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div>
@@ -224,7 +224,7 @@ function end(){
   scene(HOME);
   const c=cmp(CROWD,false);BEAT=c.beat;
   $('stage').innerHTML=`<p class="k">Your $10,000 became</p>
-   <p class="big">${fmt(S.bank)}</p>
+   <p class="big" style="--n:${fmt(S.bank).length}">${fmt(S.bank)}</p>
    <ul class="grid" aria-label="Your picks by round">${gridHtml()}</ul>
    <p class="note">■ gain · ◆ 3× deep cut that paid · × loss</p>
    <div id="cmp">${c.html}</div>
@@ -232,7 +232,7 @@ function end(){
    <div>${PROMPTS.map((p,k)=>{const b=p.items.map((it,i)=>[it,i,pnl(it)]).sort((x,y)=>y[2]-x[2])[0],got=(S.picks[k]||[]).includes(b[1]);return `<div class="row${got?' mine':''}"><span class="tk">${esc(b[0][0])}</span><span>${nm(b[0])}<small>${esc(p.q)} · ${chg(b[0][3])}</small></span><em class="say">${got?'You got it':'Missed'}</em></div>`}).join('')}</div>
    <h3>Your answers</h3>
    <div class="recap">${PROMPTS.map((p,k)=>{const mine=S.picks[k]||[],tot=mine.reduce((x,i)=>x+pnl(p.items[i]),0),all=p.items.map((it,i)=>[it,i,pnl(it)]).sort((x,y)=>y[2]-x[2]);
-     return `<section><div class="rh"><span>${esc(p.q)}</span><em class="${tot>=0?'w':'l'}">${sfmt(tot)}</em></div>
+     return `<section><div class="rh"><span>${esc(p.q)}</span><em class="${Math.round(tot)>=0?'w':'l'}">${sfmt(tot)}</em></div>
      ${mine.length?mine.map(i=>row(p.items[i],pnl(p.items[i]),false)).join(''):'<p class="note">No answers this round.</p>'}
      <details><summary>All ${p.items.length} answers</summary><div class="board" tabindex="0" role="region" aria-label="All ${p.items.length} answers for ${esc(p.q)}">${all.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div></details></section>`}).join('')}</div>
    <div class="btns"><button class="p" id="share">Copy result</button><button id="again">Play again</button></div>`;
