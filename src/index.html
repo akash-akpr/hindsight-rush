@@ -270,7 +270,7 @@ function dailySet(day){const ids=RAW.map((p,k)=>[p.id||String(k),k]).sort((a,b)=
   return set}
 // items: playable this period; gone: in the category but no prices for this period (kept so the name is recognised)
 function setPeriod(k){PER=k;const lab=PERIODS.find(x=>x[0]===k)[1],pd=DATA.periods.find(x=>x.id===k);
-  PROMPTS=SET.map(n=>{const p=RAW[n];return {q:p.q,icon:p.icon,rule:p.rule||'',y:lab,
+  PROMPTS=SET.map(n=>{const p=RAW[n];return {q:p.q,icon:p.icon,rule:p.rule||'',letter:p.letter||'',y:lab,
     items:p.items.filter(it=>it[3][k]).map(it=>[it[0],it[1],it[2],it[3][k][0],it[3][k][1],it[4],(DATA.paths&&DATA.paths[it[0]]||{})[k]]),
     gone:p.items.filter(it=>!it[3][k]).map(it=>[it[0],it[1],it[2],it[5]||'',it[6]||0]),
     no_stock:p.no_stock||[]}});
@@ -338,7 +338,7 @@ function play(){
    <h2 class="q">${esc(p.q)}</h2></div>
    ${p.rule?`<p class="rule">${esc(p.rule)}</p>`:''}</div>
    <div><div class="clock"><i id="bar"></i></div>
-   <form id="f" autocomplete="off"><input id="q" placeholder="Brand, company or ticker" enterkeyhint="send" autocapitalize="off" spellcheck="false" aria-label="Company name"></form>
+   <form id="f" autocomplete="off"><input id="q" placeholder="${p.letter?`${esc(p.letter)}… brand or company`:'Brand, company or ticker'}" enterkeyhint="send" autocapitalize="off" spellcheck="false" aria-label="Company name"></form>
    <div class="msg" id="msg" aria-live="polite"></div>
    <div class="chips" id="chips"></div></div></div>`;
   $('q').focus();
@@ -351,6 +351,8 @@ function submit(){
   const r=match(raw),m=$('msg'),P=PROMPTS[S.i];inp.value='';m.className='msg';
   const bad=t=>{sfx('miss');m.textContent=t;inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad')};
   const info=t=>{sfx('info');m.textContent=t;m.className='msg info'};
+  // Letter rounds: what you type has to start with the letter, so a ticker like PEP can't score in "Starts with C".
+  if(P.letter&&!norm(raw).startsWith(P.letter.toLowerCase()))return bad(`This round it has to start with ${P.letter}`);
   if(!r)return bad(`“${raw.trim().slice(0,30)}” isn't on our list for this round`);
   if(r.ns!==undefined)return info(`${P.no_stock[r.ns]} isn't a US-listed stock, so it can't count`);
   const i=r.i;if(i>=P.items.length)return info(goneMsg(P.gone[i-P.items.length],P));
