@@ -72,7 +72,7 @@ input.bad{animation:shake .25s var(--out)}
 .row small{display:block;font-size:14px;font-weight:500}
 .nw{white-space:nowrap}
 .row em{font:800 30px/1 var(--cond);font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.row em.l,.rh em.l,.sum b.l{background:var(--fg);color:var(--bg);padding:2px 6px}
+.row em.l,.sum b.l{background:var(--fg);color:var(--bg);padding:2px 6px}
 .row em.say{font:800 14px var(--sans);text-transform:uppercase}
 /* price line on a guess: traces once, then the amount settles */
 .row.sp{grid-template-columns:3.6em minmax(0,1fr) clamp(56px,17vw,104px) auto}
@@ -98,11 +98,8 @@ input.bad{animation:shake .25s var(--out)}
 .big:focus{outline:none}
 /* end */
 .big{font:800 min(clamp(64px,min(27vw,calc(var(--vh)*30)),180px),calc((min(100vw,760px) - 40px)/(var(--n,7)*.6)))/.82 var(--cond);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:8px 0 22px -.03em}
-.grid{display:grid;margin:0 0 8px;padding:0;list-style:none}
-.grid li{display:grid;grid-template-columns:minmax(7em,1fr) minmax(0,max-content);gap:12px;align-items:center;font-weight:700;padding:4px 0}
-.grid li>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sq{font-size:22px;letter-spacing:.1em;line-height:1.1;text-align:right;overflow-wrap:anywhere;word-break:break-all}
-.dist{display:flex;align-items:end;gap:2px;height:100px;margin:12px 0 0}
+.dist{position:relative;display:flex;align-items:end;gap:2px;height:100px;margin:12px 0 0;box-shadow:inset 0 -2px 0 var(--fg)}
+.dist .you{position:absolute;transform:translateX(-50%);margin-bottom:6px;background:var(--fg);color:var(--bg);font:800 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;padding:4px 6px;white-space:nowrap}
 .dist i{flex:1;background:color-mix(in srgb,var(--fg) 26%,transparent)}
 .dist i.me{background:var(--fg)}
 .curve{position:relative;height:150px;margin:14px 6px 0}
@@ -111,18 +108,47 @@ input.bad{animation:shake .25s var(--out)}
 .curve polygon{fill:color-mix(in srgb,var(--fg) 14%,transparent)}
 .curve line{stroke:var(--fg);stroke-width:2;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
 .curve i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--bg);box-shadow:inset 0 0 0 3px var(--fg)}
-.curve i.me{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--fg)}
+.curve .dv{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed color-mix(in srgb,var(--fg) 35%,transparent)}
+/* one dot per guess, at the second it was made; a 28px tap target around an 11px square */
+.curve .gd{position:absolute;width:28px;height:28px;min-height:0;margin:-14px 0 0 -14px;padding:0;box-shadow:none;display:grid;place-items:center}
+.curve .gd i{position:static;margin:0;width:11px;height:11px;background:var(--fg);box-shadow:none}
+.curve .gd.l i{background:var(--bg);box-shadow:inset 0 0 0 3px var(--fg)}
+.curve .gd.me i{width:17px;height:17px}
 .cx{position:relative;height:40px;margin:10px 6px 12px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
 .cx span{position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap}
 .cx b{font-weight:700}.cx .sv{display:none}
-.cx span:first-child{transform:none;text-align:left}.cx span:last-child{transform:translateX(-100%);text-align:right}
 .axis{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin:6px 0 12px}
-.recap section{margin-top:22px}
-.rh{display:flex;justify-content:space-between;align-items:end;gap:10px;font:800 26px/1 var(--cond);text-transform:uppercase;margin-bottom:6px}
-.rh em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
-.rh span{min-width:0}
-details{margin:4px 0 8px}
-summary{cursor:pointer;font-weight:800;font-size:15px;text-transform:uppercase;min-height:40px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.axis span:nth-child(2){text-align:center}
+/* round by round: each pick is a button that opens that round's every answer */
+.lg{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:0 12px;align-items:start;padding:12px 0;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--fg) 22%,transparent)}
+.lg .rn{font:800 26px/1 var(--cond)}
+.lg .rq{font:800 20px/1.05 var(--cond);text-transform:uppercase}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pk{min-height:40px;padding:0 10px;font-size:13px;box-shadow:inset 0 0 0 2px var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pk.l{background:var(--fg);color:var(--bg)}
+.all{min-height:40px;padding:0;margin-top:2px;box-shadow:none;font-size:12px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.lgv{text-align:right}
+.lgv em{display:block;font:800 22px/1 var(--cond);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lgv em.l{background:var(--fg);color:var(--bg);padding:2px 5px}
+.lgv small{display:block;margin-top:6px;font:700 13px var(--sans);font-variant-numeric:tabular-nums}
+.lg.lg0,.lg.lgf{grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline}
+.lg0 b{font:800 20px var(--cond);font-variant-numeric:tabular-nums}
+.lgf{box-shadow:inset 0 -3px 0 var(--fg)}.lgf b{font:800 28px var(--cond);font-variant-numeric:tabular-nums}
+.lgh{display:none}
+/* every answer for one round: full screen on a phone, a panel from the right on desktop */
+.sheet{position:fixed;inset:0;z-index:20;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--fg);padding:max(12px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(40px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));animation:slin .26s var(--out)}
+.sheet:focus{outline:none}
+.shh{box-shadow:inset 0 -3px 0 var(--fg);padding-bottom:12px;margin-bottom:10px}
+.shh h3{margin:6px 0 8px;font-size:clamp(34px,10vw,48px);line-height:.95;overflow-wrap:anywhere}
+.shh .note{margin:0}
+.back{min-height:44px;padding:0;box-shadow:none;font-size:14px}
+.sheet .board{max-height:none;overflow:visible;margin:0;padding-left:14px}
+.row.foc{background:var(--fg);color:var(--bg)}.row.foc .lev{box-shadow:inset 0 0 0 2px var(--bg)}.row.foc em.l{background:var(--bg);color:var(--fg)}
+.scrim{display:none}
+.lock{overflow:hidden}
+@keyframes slin{from{transform:translateX(100%)}}
+/* phones: the buttons move below the ledger */
+@media (max-width:999px){.end{display:flex;flex-direction:column}.end>.side{display:contents}.end>.main{order:1}.end .btns{order:2}}
 .nxd{margin-top:24px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);background:var(--fg);color:var(--bg);font:800 15px var(--sans);text-transform:uppercase;padding:12px 18px;opacity:0;transition:opacity .18s var(--out),transform .18s var(--out);pointer-events:none}
@@ -163,6 +189,12 @@ h2,h2.q{font-size:clamp(72px,7.4vw,200px)}
 .end .side h3:first-of-type{margin-top:24px}
 .end .btns{margin-top:28px}
 .end .main>h3:first-child{margin-top:0}
+.lg{grid-template-columns:2.2em minmax(0,1fr) 5.6em 6em;gap:0 10px}
+.lgv{display:contents}.lgv em{justify-self:end}
+.lgv small{margin:0;font:800 22px/1 var(--cond);text-align:right}
+.lgh{display:grid;padding:14px 0 6px;box-shadow:inset 0 -3px 0 var(--fg)}.lgh span:nth-child(n+3){text-align:right}
+.sheet{left:auto;width:min(560px,100%);padding:28px 32px 48px;box-shadow:-4px 0 0 var(--fg)}
+.scrim{display:block;position:fixed;inset:0;z-index:19;background:color-mix(in srgb,var(--ink) 40%,transparent)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -196,7 +228,8 @@ const paid=(k,i)=>{const j=(S.picks[k]||[]).indexOf(i);return j>=0?S.amt[k][j]:p
 const roundTot=k=>(S.amt[k]||[]).reduce((a,v)=>a+v,0);
 const skipped=k=>S.broke>=0&&k>S.broke;
 const brokeTxt=()=>S.broke>=0?`Out of money in round ${S.broke+1} of ${PROMPTS.length}`:'';
-const fresh=()=>({i:0,bank:START,picks:[],amt:[],broke:-1,phase:'intro'});
+// at[k][j]: seconds into round k when pick j was made (for the money graph).
+const fresh=()=>({i:0,bank:START,picks:[],amt:[],at:[],broke:-1,phase:'intro'});
 let S=fresh(),timer=null,left=SECS,shown=START,raf=null,tickT=null;
 // Sound: short synthesized tones, no audio files. Off switch is remembered.
 let AC=null,SND=true;try{SND=localStorage.getItem('hr_sound')!=='off'}catch(e){}
@@ -298,7 +331,7 @@ function intro(){
   $('go').onclick=()=>{setPeriod(PER);S.phase='play';play()};}
 
 function play(){
-  const p=PROMPTS[S.i];S.picks[S.i]=S.picks[S.i]||[];S.amt[S.i]=S.amt[S.i]||[];left=SECS;scene(COL[S.i%COL.length]);
+  const p=PROMPTS[S.i];S.picks[S.i]=S.picks[S.i]||[];S.amt[S.i]=S.amt[S.i]||[];S.at[S.i]=S.at[S.i]||[];left=SECS;scene(COL[S.i%COL.length]);
   $('stage').innerHTML=`<div class="play split"><div class="side"><p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)}</p>
    <div class="qh"><p class="secs"><span id="secs">${SECS}</span><span class="vh"> seconds left</span></p>
    <h2 class="q">${esc(p.q)}</h2></div>
@@ -323,7 +356,7 @@ function submit(){
   const it=P.items[i];
   if(S.picks[S.i].includes(i))return bad(`You already have ${it[1]}`);
   if(S.bank<=0)return;
-  const g=Math.max(pnl(it),-S.bank);S.picks[S.i].push(i);S.amt[S.i].push(g);S.bank+=g;m.textContent='';
+  const g=Math.max(pnl(it),-S.bank);S.picks[S.i].push(i);S.amt[S.i].push(g);S.at[S.i].push(+(SECS-left).toFixed(1));S.bank+=g;m.textContent='';
   // One trace at a time: a new guess jumps the one still playing to its end.
   document.querySelectorAll('#chips .tr').forEach(e=>e.classList.remove('tr'));clearTimeout(tickT);tickT=setTimeout(tick,CALM.matches?0:440);if(S.bank>0)sfx(g>=STAKE?'big':g>=0?'gain':'loss');
   $('chips').insertAdjacentHTML('afterbegin',row(it,g,false,PROMPTS[S.i].y,true));
@@ -362,32 +395,64 @@ async function realScores(bank){if(!DB||!UID)return null;const key='best_'+DAY+'
   if(!(d[key]>=bank))d[key]=Math.round(bank);d.runs=(d.runs||0)+1;await ref.set(d);
   const qs=await DB.collection('scores').get();return qs.docs.map(x=>x.data()[key]).filter(v=>Number.isFinite(v))}
 const gridTxt=()=>PROMPTS.map((p,k)=>p.icon+' '+(skipped(k)?'💸':(S.picks[k]||[]).map(i=>{const it=p.items[i],v=paid(k,i);return v<0?'🟥':it[4]===3?'💎':'🟩'}).join('')||'—')).join('\n');
-const gridHtml=()=>PROMPTS.map((p,k)=>{const ks=(S.picks[k]||[]).map(i=>{const it=p.items[i];return paid(k,i)<0?'l':it[4]===3?'d':'w'}),n=t=>ks.filter(x=>x===t).length;
-  const say=skipped(k)?'not played, out of money':ks.length?[[n('w'),'gain'],[n('d'),'deep cut'],[n('l'),'loss']].filter(x=>x[0]).map(([c,w])=>c+' '+w+(c>1?(w==='loss'?'es':'s'):'')).join(', '):'no picks';
-  return `<li><span>${esc(p.q)}</span><span class="sq" role="img" aria-label="${say}">${skipped(k)?'$0':ks.map(x=>x==='l'?'×':x==='d'?'◆':'■').join('')||'–'}</span></li>`}).join('');
 function cmp(pool,real){
   const beat=Math.round(100*pool.filter(v=>v<S.bank).length/pool.length);
   const so=pool.slice().sort((a,b)=>a-b),lo=Math.min(so[0],S.bank),hi=Math.max(so[so.length-1],S.bank)+1,N=30,bins=Array(N).fill(0);
   so.forEach(v=>bins[Math.min(N-1,Math.floor((v-lo)/(hi-lo)*N))]++);
   const mb=Math.min(N-1,Math.max(0,Math.floor((S.bank-lo)/(hi-lo)*N))),mx=Math.max(...bins);
+  const med=so[Math.floor(so.length/2)],you=`You · ${fmt(S.bank)}`;
   const who=real?pool.length.toLocaleString('en-US')+(pool.length===1?' player':' players'):SIM_N.toLocaleString('en-US')+' simulated players';
   return {beat,real,n:pool.length,lead:`Beat ${beat}% of ${who} today`,html:`<h3>Where you landed</h3>
-   <div class="dist" aria-hidden="true">${bins.map((v,k)=>`<i class="${k===mb?'me':''}" style="height:${Math.max(3,v/mx*100)}%"></i>`).join('')}</div>
-   <div class="axis" aria-hidden="true"><span>${fmt(lo)}</span><span>${fmt(hi-1)}</span></div>
+   <div class="dist" aria-hidden="true">${bins.map((v,k)=>`<i class="${k===mb?'me':''}" style="height:${Math.max(3,v/mx*100)}%"></i>`).join('')}<span class="you" style="left:clamp(64px,${((mb+.5)/N*100).toFixed(1)}%,calc(100% - 64px));bottom:${Math.max(3,bins[mb]/mx*100).toFixed(1)}%">${you}</span></div>
+   <div class="axis" aria-hidden="true"><span>${fmt(lo)}</span><span>Median ${fmt(med)}</span><span>${fmt(hi-1)}</span></div>
    <p class="note">${real?`Best scores from every player for ${esc(DAY)}, ${esc(PROMPTS[0].y)}.`:`Compared with ${SIM_N.toLocaleString('en-US')} simulated players who name 1 to 4 mostly famous companies per round. Real players replace them once ${REAL_MIN} people have played today's set for this period at these stakes.`}</p>`}}
 const kfmt=x=>x<1e4?fmt(x):'$'+(x/1e3).toFixed(x<1e5?1:0).replace(/\.0$/,'')+'K';
-// Bank after each round, drawn as a line from the $10,000 start. The x axis
-// always spans every round, so a run that went broke visibly stops early.
+// Money over the whole run: one dot per guess, placed at the second it was made
+// (each round is a fifth of the x axis), joined by straight lines. The x axis always
+// spans every round, so a run that went broke visibly stops early. Tapping a dot opens
+// that round's every answer.
 function curve(){
-  const N=PROMPTS.length,n=S.broke>=0?S.broke+1:N,v=[START];for(let k=0;k<n;k++)v.push(Math.max(0,v[k]+roundTot(k)));
-  let lo=Math.min(START,...v),hi=Math.max(START,...v);if(hi-lo<1){lo-=1000;hi+=1000}const pd=(hi-lo)*.12;lo=Math.max(lo-pd,lo>0?0:lo-pd);hi+=pd;
-  const X=i=>+(i/N*100).toFixed(2),Y=x=>+((hi-x)/(hi-lo)*100).toFixed(2),pts=v.map((x,i)=>`${X(i)},${Y(x)}`).join(' ');
-  const lab=i=>i?`Round ${i}`:'Start',said=v.map((x,i)=>`${lab(i)} ${fmt(x)}`).join(', ')+(n<N?`, then out of money`:'');
-  return `<div role="img" aria-label="Your money by round: ${said}"><div class="curve"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-   <polygon points="0,100 ${pts} ${X(n)},100"/><line x1="0" x2="100" y1="${Y(START)}" y2="${Y(START)}"/><polyline points="${pts}"/></svg>
-   ${v.map((x,i)=>`<i class="${i===n?'me':''}" style="left:${X(i)}%;top:${Y(x)}%"></i>`).join('')}</div>
-   <div class="cx" aria-hidden="true">${Array.from({length:N+1},(_,i)=>`<span style="left:${X(i)}%">${i?'R'+i:'Start'}<br>${i<v.length?`<b class="lv">${fmt(v[i])}</b><b class="sv">${kfmt(v[i])}</b>`:'—'}</span>`).join('')}</div></div>
-   <p class="note">Dashed line: your starting $10,000.</p>`}
+  const N=PROMPTS.length,n=S.broke>=0?S.broke+1:N,pts=[[0,START]],dots=[],ends=[];let b=START;
+  for(let k=0;k<n;k++){const pk=S.picks[k]||[],at=S.at[k]||[];
+    pk.forEach((i,j)=>{b+=S.amt[k][j];const t=at[j]??(j+1)/(pk.length+1)*SECS,x=k+Math.min(SECS,Math.max(0,t))/SECS;pts.push([x,b]);dots.push({x,b,k,i,v:S.amt[k][j],t:at[j]})});
+    ends.push(b)}
+  if(S.broke<0)pts.push([N,b]);
+  const vs=pts.map(p=>p[1]);let lo=Math.min(...vs),hi=Math.max(...vs);if(hi-lo<1){lo-=1000;hi+=1000}const pd=(hi-lo)*.12;lo=Math.max(lo-pd,lo>0?0:lo-pd);hi+=pd;
+  const X=x=>+(x/N*100).toFixed(2),Y=v=>+((hi-v)/(hi-lo)*100).toFixed(2),line=pts.map(p=>`${X(p[0])},${Y(p[1])}`).join(' ');
+  const said=`Start ${fmt(START)}, `+ends.map((v,k)=>`after round ${k+1} ${fmt(v)}`).join(', ')+(n<N?', then out of money':'');
+  return `<div class="curve" role="group" aria-label="Your money by round: ${said}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+   <polygon points="0,100 ${line} ${X(pts[pts.length-1][0])},100"/><line x1="0" x2="100" y1="${Y(START)}" y2="${Y(START)}"/><polyline points="${line}"/></svg>
+   ${Array.from({length:N-1},(_,k)=>`<b class="dv" style="left:${X(k+1)}%"></b>`).join('')}<i style="left:0%;top:${Y(START)}%"></i>
+   ${dots.map((d,j)=>{const it=PROMPTS[d.k].items[d.i],say=`${it[1]} ${sfmt(d.v)}, ${d.t!=null?Math.round(d.t)+' seconds into ':''}round ${d.k+1}. Money ${fmt(d.b)}. See every answer.`;
+     return `<button class="gd${d.v<0?' l':''}${j===dots.length-1?' me':''}" data-r="${d.k}" data-i="${d.i}" style="left:${X(d.x)}%;top:${Y(d.b)}%" aria-label="${esc(say)}" title="${esc(say)}"><i></i></button>`}).join('')}</div>
+   <div class="cx" aria-hidden="true">${Array.from({length:N},(_,k)=>`<span style="left:${X(k+.5)}%">R${k+1}<br>${k<ends.length?`<b class="lv">${fmt(ends[k])}</b><b class="sv">${kfmt(ends[k])}</b>`:'—'}</span>`).join('')}</div>
+   <p class="note">Each dot is one guess, placed at the second you made it. Filled: a gain. Hollow: a loss. Dashed line: your starting $10,000.</p>`}
+// Round by round: start, each round's picks as buttons with what they paid, the round total and the money after it.
+function ledger(){
+  let b=START;
+  return `<div class="lg lgh k" aria-hidden="true"><span></span><span>Category and your picks</span><span>Round</span><span>Your money</span></div>
+   <div class="lg lg0"><span class="k">Start</span><span></span><b>${fmt(START)}</b></div>
+   ${PROMPTS.map((p,k)=>{const mine=S.picks[k]||[],tot=roundTot(k),sk=skipped(k);if(!sk)b=Math.max(0,b+tot);
+     return `<section class="lg lgr"><span class="rn">R${k+1}</span><div><p class="rq">${esc(p.q)}</p>
+     ${mine.length?`<div class="picks">${mine.map((i,j)=>{const v=S.amt[k][j],it=p.items[i];return `<button class="pk${v<0?' l':''}" data-r="${k}" data-i="${i}" aria-label="${esc(it[1])} ${sfmt(v)}. See every answer for ${esc(p.q)}.">${esc(it[0])} ${sfmt(v)}</button>`}).join('')}</div>`:`<p class="note" style="margin:6px 0 0">${sk?'Not played: you were out of money.':'No picks this round.'}</p>`}
+     ${sk?'':`<button class="all" data-r="${k}" data-i="-1">All ${p.items.length} answers →</button>`}</div>
+     <div class="lgv"><em class="${Math.round(tot)>=0?'w':'l'}">${sk?'—':sfmt(tot)}</em><small>${sk?'—':fmt(b)}</small></div></section>`}).join('')}
+   <div class="lg lgf"><span class="k">You finished with</span><span></span><b>${fmt(S.bank)}</b></div>`}
+// Every answer for round k, best to worst, with your picks marked and pick i (if any) picked out.
+let SHEET_FROM=null;
+function closeSheet(quiet){const sh=$('sheet');if(!sh)return;sh.remove();$('scrim')?.remove();document.body.classList.remove('lock');if(!quiet&&SHEET_FROM&&SHEET_FROM.isConnected)SHEET_FROM.focus();SHEET_FROM=null}
+function sheet(k,i,from){
+  closeSheet(true);SHEET_FROM=from||null;
+  const p=PROMPTS[k],mine=S.picks[k]||[],all=p.items.map((it,j)=>[it,j,pnl(it)]).sort((a,b)=>b[2]-a[2]),n=all.length,best=all[0];
+  const sub=(i>=0?`${esc(p.items[i][1])} ranked #${all.findIndex(x=>x[1]===i)+1} of ${n}.`:`You named ${mine.length} of ${n}.`)+` ${esc(best[0][1])} was the best answer at ${sfmt(best[2])}.`;
+  document.body.insertAdjacentHTML('beforeend',`<div class="scrim" id="scrim"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shq" tabindex="-1">
+   <div class="shh"><button class="back" id="shx">← Your result</button><p class="k">Round ${k+1} of ${PROMPTS.length} · every answer, best to worst</p>
+   <h3 id="shq">${esc(p.q)}</h3><p class="note">${sub} A bar on the left marks your picks.</p></div>
+   <div class="board">${all.map(([it,j,v])=>{const r=row(it,v,mine.includes(j));return j===i?r.replace('class="row','class="row foc'):r}).join('')}</div></div>`);
+  document.body.classList.add('lock');
+  const sh=$('sheet');sh.onkeydown=e=>{if(e.key==='Escape')closeSheet()};$('shx').onclick=()=>closeSheet();$('scrim').onclick=()=>closeSheet();
+  $('shx').focus();const f=sh.querySelector('.row.foc');if(f)sh.scrollTop=f.offsetTop-sh.clientHeight/2;
+}
 let CMP=null;
 function end(){
   scene(HOME);
@@ -396,21 +461,15 @@ function end(){
    <p class="big" id="total" tabindex="-1" style="--n:${fmt(S.bank).length}">${fmt(S.bank)}</p>
    <p class="lead" id="lead" aria-live="polite">${esc(c.lead)}</p>
    ${S.broke>=0?`<p class="note"><strong>${brokeTxt()}.</strong> The run ended there.</p>`:''}
-   <ul class="grid" aria-label="Your picks by round">${gridHtml()}</ul>
-   <p class="note">■ gain · ◆ 3× deep cut that paid · × loss</p>
-   <h3>Your money by round</h3>
-   ${curve()}
    <div id="cmp">${c.html}</div>
    <div class="btns"><button class="p" id="share">Copy result</button><button id="again">Play again</button></div></div>
-   <div class="main"><h3>Best answer each round</h3>
-   <div>${PROMPTS.map((p,k)=>{const b=p.items.map((it,i)=>[it,i,pnl(it)]).sort((x,y)=>y[2]-x[2])[0],got=(S.picks[k]||[]).includes(b[1]),sk=skipped(k);return `<div class="row${got?' mine':''}"><span class="tk">${esc(b[0][0])}</span><span>${nm(b[0])}<small>${esc(p.q)} · ${chg(b[0][3])}</small></span><em class="say">${got?'You got it':sk?'Not played':'Missed'}</em></div>`}).join('')}</div>
-   <h3>Your answers</h3>
-   <div class="recap">${PROMPTS.map((p,k)=>{const mine=S.picks[k]||[],tot=roundTot(k),sk=skipped(k),all=p.items.map((it,i)=>[it,i,pnl(it)]).sort((x,y)=>y[2]-x[2]);
-     return `<section><div class="rh"><span>${esc(p.q)}</span><em class="${Math.round(tot)>=0?'w':'l'}">${sk?'—':sfmt(tot)}</em></div>
-     ${mine.length?mine.map(i=>row(p.items[i],paid(k,i),false)).join(''):`<p class="note">${sk?'Not played: you were out of money.':'No answers this round.'}</p>`}
-     <details><summary>All ${p.items.length} answers</summary><div class="board" tabindex="0" role="region" aria-label="All ${p.items.length} answers for ${esc(p.q)}">${all.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div></details></section>`}).join('')}</div></div></div>`;
+   <div class="main"><h3>Your money by round</h3>
+   ${curve()}
+   <h3>Round by round</h3><p class="note">Tap a pick to see every answer for that round.</p>
+   <div class="ledger">${ledger()}</div></div></div>`;
+  document.querySelectorAll('#stage [data-r]').forEach(e=>e.onclick=()=>sheet(+e.dataset.r,+e.dataset.i,e));
   $('share').onclick=async()=>{try{await navigator.clipboard.writeText(`Hindsight Rush 💸 ${DAY} · ${PROMPTS[0].y}\n${CMP.lead} · ${fmt(S.bank)}${S.broke>=0?`\n${brokeTxt()}`:''}\n${gridTxt()}`);toast('Copied. Paste it anywhere.')}catch{toast('Copy blocked here')}};
-  $('again').onclick=()=>{clearTimeout(tickT);cancelAnimationFrame(raf);S=fresh();shown=START;$('bank').textContent=fmt(START);intro()};
+  $('again').onclick=()=>{closeSheet(true);clearTimeout(tickT);cancelAnimationFrame(raf);S=fresh();shown=START;$('bank').textContent=fmt(START);intro()};
   const to=new Promise(r=>setTimeout(()=>r(null),10000));
   $('total').focus();
   const run=S;Promise.race([realScores(S.bank),to]).then(v=>{if(run!==S)return;if(v&&v.length>=REAL_MIN&&$('cmp')){const r=cmp(v,true);CMP=r;$('cmp').innerHTML=r.html;$('lead').textContent=r.lead}else if(v&&$('cmp')){const n=$('cmp').querySelector('.note');if(n)n.textContent+=` ${v.length} so far.`}}).catch(()=>{});

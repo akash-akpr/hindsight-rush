@@ -119,20 +119,40 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   const want=exp.flat().map(pay).reduce((a,b)=>a+b,10000);
   ok(`${btn} end total`,Math.abs(money(total)-want)<=exp.flat().length*.5+1,`${total} vs ${want}`);
   ok(`${btn} header bank matches end total`,(await page.textContent('#bank'))===total);
-  const rec=await page.$$eval('.recap .rh em',e=>e.map(x=>x.textContent));
+  const rec=await page.$$eval('.lgr .lgv em',e=>e.map(x=>x.textContent));
   ok(`${btn} round totals add up to end total`,Math.abs(rec.map(money).reduce((a,b)=>a+b,0)-(money(total)-10000))<=5,JSON.stringify(rec));
   const sq=p=>p.map(it=>pay(it)<0?'🟥':it.l===3?'💎':'🟩').join('')||'—';
   const expGrid=exp.map((p,k)=>icons[k]+' '+sq(p));
-  const sym=p=>p.map(it=>pay(it)<0?'×':it.l===3?'◆':'■').join('')||'–';
-  const expRows=exp.map((p,k)=>[data[k].q,sym(p)]);
-  const grid=await page.$$eval('.grid li',l=>l.map(x=>[...x.children].map(c=>c.textContent)));
-  ok(`${btn} on-page result grid`,JSON.stringify(grid)===JSON.stringify(expRows),JSON.stringify(grid)+' vs '+JSON.stringify(expRows));
-  const nAns=await page.$$eval('.recap section',s=>s.map(x=>x.querySelectorAll(':scope > div:not(.rh)').length));
-  ok(`${btn} "Your answers" shows every pick`,JSON.stringify(nAns)===JSON.stringify(exp.map(p=>p.length)),JSON.stringify(nAns));
-  await page.$$eval('details',d=>d.forEach(x=>x.open=true));
-  const allc=await page.$$eval('.recap details',d=>d.map(x=>[x.querySelector('summary').textContent,[...x.querySelectorAll('.board > div')].map(r=>r.lastElementChild.textContent)]));
-  ok(`${btn} "All N answers" lists all`,allc.every(([t,v],k)=>t===`All ${data[k].items.length} answers`&&v.length===data[k].items.length));
-  ok(`${btn} "All N answers" ranked`,allc.every(([,v])=>v.map(money).every((x,i,a)=>i===0||a[i-1]>=x)));
+  ok(`${btn} old picks grid is gone`,await page.locator('.grid, .recap, #stage details').count()===0);
+  const nAns=await page.$$eval('.lgr',s=>s.map(x=>x.querySelectorAll('.pk').length));
+  ok(`${btn} round by round shows every pick`,JSON.stringify(nAns)===JSON.stringify(exp.map(p=>p.length)),JSON.stringify(nAns));
+  ok(`${btn} money graph has a dot per guess`,await page.locator('.curve .gd').count()===exp.flat().length);
+  const order=await page.$$eval('#stage h3',h=>h.map(x=>x.textContent));
+  ok(`${btn} end screen order`,JSON.stringify(order)===JSON.stringify(['Where you landed','Your money by round','Round by round']),JSON.stringify(order));
+  // "All N answers" opens that round's every answer, best to worst; a pick opens it with that pick picked out.
+  let allOk=true,allMsg='';
+  for(let k=0;k<data.length;k++){
+   const link=page.locator('.lgr').nth(k).locator('.all');
+   if((await link.textContent())!==`All ${data[k].items.length} answers →`){allOk=false;allMsg+=`R${k+1} label; `}
+   await link.click();
+   const v=await page.$$eval('#sheet .board > div',d=>d.map(x=>x.lastElementChild.textContent));
+   const head=await page.textContent('#shq');
+   if(v.length!==data[k].items.length||!v.map(money).every((x,i,a)=>i===0||a[i-1]>=x)||head.toLowerCase()!==data[k].q.toLowerCase())allOk=false,allMsg+=`R${k+1} list ${v.length}; `;
+   if(await page.locator('#sheet .row.mine').count()!==exp[k].length)allOk=false,allMsg+=`R${k+1} marks; `;
+   await page.keyboard.press('Escape');
+   if(await page.locator('#sheet').count())allOk=false,allMsg+=`R${k+1} Escape; `;
+  }
+  ok(`${btn} "All N answers" pages list every answer, ranked`,allOk,allMsg);
+  {const pk=page.locator('.lgr .pk').first();
+   if(await pk.count()){const tk=(await pk.textContent()).split(' ')[0];await pk.click();
+    const foc=await page.$$eval('#sheet .row.foc .tk',e=>e.map(x=>x.textContent));
+    ok(`${btn} tapping a pick opens its round with that pick picked out`,JSON.stringify(foc)===JSON.stringify([tk])&&/ranked #\d+ of \d+/.test(await page.textContent('#sheet')),JSON.stringify(foc));
+    if(pid===periods[0][0]){await page.waitForTimeout(400);await page.screenshot({path:`${SHOTS}/sheet_1280.png`})}
+    await page.click('#shx');
+    ok(`${btn} back closes the page and returns focus`,await page.locator('#sheet').count()===0&&await page.evaluate(()=>document.activeElement.classList.contains('pk')));
+    await page.locator('.curve .gd').last().click();
+    ok(`${btn} tapping a graph dot opens its round`,await page.locator('#sheet .row.foc').count()===1);
+    await page.click('#shx')}}
   await page.click('#share');
   const clip=await page.evaluate(()=>navigator.clipboard.readText());
   const lines=clip.split('\n');
@@ -167,8 +187,11 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   await chk('round end');await p.screenshot({path:`${SHOTS}/board_${w}.png`});
   for(let r=0;r<4;r++){await p.click('#nx');await p.clock.fastForward(31000);await p.waitForSelector('#nx')}
   await p.click('#nx');await p.waitForSelector('.big');
-  await p.$$eval('details',d=>d.forEach(x=>x.open=true));
   await chk('end');await p.screenshot({path:`${SHOTS}/end_${w}.png`,fullPage:true});
+  await p.locator('.lgr .all').first().click();await p.waitForTimeout(400);
+  const so=await p.evaluate(()=>{const s=document.getElementById('sheet').getBoundingClientRect();return {l:Math.round(s.left),r:Math.round(s.right),sw:document.getElementById('sheet').scrollWidth,cw:document.getElementById('sheet').clientWidth,iw:innerWidth}});
+  ok(`${w}px every-answer page fills the screen without sideways scroll`,so.l===0&&so.r===so.iw&&so.sw<=so.cw,JSON.stringify(so));
+  await p.screenshot({path:`${SHOTS}/sheet_${w}.png`});
   await c.close();
  }
  // Fit: on the play screen the timer and the input are both on screen without scrolling,
