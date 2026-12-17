@@ -1,6 +1,13 @@
-.PHONY: all prices data page clean-worktrees
+.PHONY: all prices data page dev clean-worktrees
 all: data page
 prices: ; python3 scripts/fetch_prices.py
 data: ; python3 scripts/build_data.py
 page: ; python3 scripts/build_page.py
+# Rebuild the page, serve dist/ on this machine only and open the dev build. Ctrl-C stops it.
+PORT ?= 8765
+OPEN ?= $(shell command -v open || command -v xdg-open)
+dev: page
+	@echo "Dev build: http://127.0.0.1:$(PORT)/dev.html (Ctrl-C to stop)"
+	@(sleep 1; $(OPEN) http://127.0.0.1:$(PORT)/dev.html >/dev/null 2>&1) &
+	@python3 -m http.server $(PORT) --bind 127.0.0.1 -d dist
 clean-worktrees: ; bash scripts/clean_worktrees.sh $(ARGS)

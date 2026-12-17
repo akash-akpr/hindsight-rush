@@ -24,7 +24,8 @@ Needs Python 3.9 or later and no packages.
 
 ```sh
 make prices   # download price history (skips tickers already downloaded)
-make          # build data/prompts.json and dist/index.html
+make          # build data/prompts.json and dist/index.html (and dist/dev.html)
+make dev      # rebuild the page, serve it locally and open dist/dev.html
 ```
 
 To add a company, add it to `config/categories.json` and run `make prices && make`. To add a period, add it to `config/periods.json` (widen `--start`/`--end` in `fetch_prices.py` if needed) and run `make`.
@@ -39,6 +40,8 @@ python3 scripts/analysis/balance.py /tmp/old.json
 ## Dev build
 
 `make` also writes `dist/dev.html`: the game built from the same `src/index.html` and data, plus a panel from `src/dev.js` pasted in at the `/*__DEV__*/` marker. Because it is built from the same source, it always matches what's on main. `dist/index.html` never contains it.
+
+Run `make dev` to rebuild the page, serve `dist/` on 127.0.0.1 (port 8765; change it with `make dev PORT=9000`) and open `dev.html` in your browser. Ctrl-C stops the server. It rebuilds only the page; after a data change, run `make` first.
 
 The panel is docked on the right on wide screens. On narrow screens it is a DEV tab. Press `` ` `` to show or hide it. It can:
 
