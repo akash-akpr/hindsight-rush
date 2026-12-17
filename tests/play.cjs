@@ -21,6 +21,13 @@ const warn=(n,c,d='')=>{res.push([c?'PASS':'WARN',n,d]);if(!c)console.log('WARN'
 const money=s=>Number(String(s).replace('−','-').replace(/[$,+\s]/g,''));
 const pay=it=>Math.max(-2500,Math.round(2500*it.r*it.l));
 const strip=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+// Today's daily set (category indexes into RAW, in play order), mirroring dailySet() in src/index.html.
+const daySet=()=>{const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+ const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const ids=RAW.map((p,k)=>[p.id||String(k),k]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(x=>x[1]);
+ const g=rng(hash('hindsight-rush|'+day));for(let i=ids.length-1;i>0;i--){const j=Math.floor(g()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ return {day,set:ids.slice(0,Math.min(5,ids.length))}};
 
 (async()=>{
  const b=await chromium.launch(CH?{executablePath:CH,headless:true}:{headless:true});
@@ -32,21 +39,25 @@ const strip=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
  page.on('request',r=>{if(!r.url().startsWith(URL)&&!r.url().startsWith('data:'))reqs.push(r.url())});
  await page.clock.install();
  await page.goto(URL);
- const periods=await page.evaluate(()=>DATA.periods.map(p=>[p.id,p.button]));
- const icons=await page.evaluate(()=>RAW.map(p=>p.icon));
+ const periods=await page.evaluate(()=>DATA.periods.map(p=>[p.id,p.button,p.label]));
+ const {day,set}=await page.evaluate(`(${daySet})()`);
+ const icons=await page.evaluate(set=>set.map(k=>RAW[k].icon),set);
+ ok(`intro shows today's date ${day}`,(await page.textContent('#stage')).includes(`Today's set · ${day}`));
  ok(`intro has ${periods.length} period radios`,await page.locator('.per button[role=radio]').count()===periods.length);
 
- for(const [pid,btn] of periods){
+ for(const [pid,btn,label] of periods){
   await page.goto(URL);
   await page.locator(`.per button[data-k="${pid}"]`).focus();await page.keyboard.press('Enter');
   const sel=page.locator(`.per button[data-k="${pid}"]`);
   ok(`${btn}: aria-checked after keyboard`,await sel.getAttribute('aria-checked')==='true'&&await page.locator('.per button[aria-checked=true]').count()===1);
   warn(`${btn}: focus kept on selected period (keyboard users)`,await page.evaluate(()=>document.activeElement&&document.activeElement.dataset.k)===pid);
   await page.click('#go');
-  const data=await page.evaluate(pid=>RAW.map(p=>({q:p.q,items:p.items.filter(i=>i[3][pid]).map(i=>({t:i[0],n:i[1],a:i[2],r:i[3][pid][0],l:i[3][pid][1]}))})),pid);
+  const data=await page.evaluate(([pid,set])=>set.map(k=>RAW[k]).map(p=>({q:p.q,items:p.items.filter(i=>i[3][pid]).map(i=>({t:i[0],n:i[1],a:i[2],r:i[3][pid][0],l:i[3][pid][1]}))})),[pid,set]);
+
   const exp=[];
   for(let r=0;r<data.length;r++){
    const items=data[r].items;
+   ok(`${btn} R${r+1} is today's category`,(await page.textContent('h2')).trim().toLowerCase()===data[r].q.toLowerCase(),`${await page.textContent('h2')} vs ${data[r].q}`);
    const other=data.filter((_,k)=>k!==r).flatMap(d=>d.items.filter(o=>!items.some(x=>x.n===o.n||x.t===o.t||x.a.includes(o.n))));
    const picked=[];
    const count=()=>page.locator('#chips .row').count();
@@ -104,7 +115,8 @@ const strip=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
   await page.click('#share');
   const clip=await page.evaluate(()=>navigator.clipboard.readText());
   const lines=clip.split('\n');
-  ok(`${btn} copy text matches page`,lines[0]==='Hindsight Rush 💸'&&lines[1].startsWith('$10,000 → '+total)&&JSON.stringify(lines.slice(2))===JSON.stringify(expGrid),clip);
+  ok(`${btn} copy text matches page`,lines[0]===`Hindsight Rush 💸 ${day} · ${label}`&&/^Beat \d+% of ([\d,]+ )?(simulated )?players? today · /.test(lines[1])&&lines[1].endsWith(' · '+total)&&JSON.stringify(lines.slice(2))===JSON.stringify(expGrid),clip);
+  ok(`${btn} end screen leads with today's comparison`,/^Beat \d+% of .* today$/.test((await page.textContent('#lead')).trim()));
   ok(`${btn} toast shown`,await page.locator('#toast.on').count()===1);
   if(pid===periods[0][0])await page.screenshot({path:`${SHOTS}/end_1280.png`,fullPage:true});
   await page.click('#again');
@@ -124,7 +136,7 @@ const strip=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
    ok(`${w}px ${tag}: no horizontal overflow`,o.sw<=o.iw&&o.bad.length===0,JSON.stringify(o))};
   await chk('intro');await p.screenshot({path:`${SHOTS}/intro_${w}.png`});
   await p.click('#go');
-  for(const n of await p.evaluate(()=>RAW[0].items.slice(0,6).map(i=>i[1]))){await p.fill('#q',n);await p.press('#q','Enter')}
+  for(const n of await p.evaluate(`RAW[(${daySet})().set[0]].items.slice(0,6).map(i=>i[1])`)){await p.fill('#q',n);await p.press('#q','Enter')}
   await chk('mid-round');await p.screenshot({path:`${SHOTS}/round_${w}.png`});
   await p.clock.fastForward(31000);await p.waitForSelector('#nx');
   await chk('round end');await p.screenshot({path:`${SHOTS}/board_${w}.png`});

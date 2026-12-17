@@ -54,6 +54,10 @@ input:focus{outline:none}
 input.bad{animation:shake .25s var(--out)}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .msg{min-height:26px;font-weight:700;font-size:15px;margin:8px 0 6px}
+.msg.info{font-weight:500;border-left:4px solid var(--fg);padding-left:10px}
+.rule{font-weight:500;font-size:16px;margin:8px 0 0;max-width:36em}
+.day{margin:0 0 12px;font-variant-numeric:tabular-nums}
+.lead{font:800 clamp(24px,6vw,32px)/1.05 var(--cond);text-transform:uppercase;margin:-10px 0 22px}
 /* rows */
 .row{position:relative;display:grid;grid-template-columns:3.6em minmax(0,1fr) auto;gap:0 12px;align-items:baseline;padding:8px 0}
 .chips .row{animation:in .2s var(--out)}
@@ -112,7 +116,8 @@ const RAW=DATA.prompts;
 {
 const START=10000,STAKE=2500,SECS=30;
 const PERIODS=DATA.periods.map(p=>[p.id,p.label,p.button]);
-let PER=DATA.periods[0].id,PROMPTS=[],KEYS=[],CROWD=[];
+const ROUNDS=5;
+let PER=DATA.periods[0].id,DAY='',SET=[],PROMPTS=[],KEYS=[],NOSTOCK=[],CROWD=[];
 const $=s=>document.getElementById(s);
 const fmt=v=>(v<0?'−':'')+'$'+Math.round(Math.abs(v)).toLocaleString('en-US');
 const sfmt=v=>(Math.round(v)===0?'':Math.round(v)>0?'+':'−')+'$'+Math.round(Math.abs(v)).toLocaleString('en-US');
@@ -129,16 +134,37 @@ const fresh=()=>({i:0,bank:START,picks:[],amt:[],broke:-1,phase:'intro'});
 let S=fresh(),timer=null,left=SECS,shown=START,raf=null;
 
 function keys(it){const k=new Set([norm(it[1]),...it[2].map(norm)]);if(it[0].length>1)k.add(it[0].toLowerCase());return k}
-function setPeriod(k){PER=k;const lab=PERIODS.find(x=>x[0]===k)[1];
-  PROMPTS=RAW.map(p=>({q:p.q,y:lab,items:p.items.filter(it=>it[3][k]).map(it=>[it[0],it[1],it[2],it[3][k][0],it[3][k][1]])}));
-  KEYS=PROMPTS.map(p=>p.items.map(it=>[...keys(it)]));CROWD=sim()}
+// Daily set: everyone gets the same ROUNDS categories on the same local calendar date.
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function dailySet(day){const ids=RAW.map((p,k)=>[p.id||String(k),k]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(x=>x[1]);
+  const g=rng(hash('hindsight-rush|'+day));for(let i=ids.length-1;i>0;i--){const j=Math.floor(g()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+  return ids.slice(0,Math.min(ROUNDS,ids.length))}
+// items: playable this period; gone: in the category but no prices for this period (kept so the name is recognised)
+function setPeriod(k){PER=k;const lab=PERIODS.find(x=>x[0]===k)[1],pd=DATA.periods.find(x=>x.id===k);
+  PROMPTS=SET.map(n=>{const p=RAW[n];return {q:p.q,icon:p.icon,rule:p.rule||'',y:lab,
+    items:p.items.filter(it=>it[3][k]).map(it=>[it[0],it[1],it[2],it[3][k][0],it[3][k][1],it[4]]),
+    gone:p.items.filter(it=>!it[3][k]).map(it=>[it[0],it[1],it[2],it[5]||'',it[6]||0]),
+    no_stock:p.no_stock||[]}});
+  PROMPTS.forEach(p=>{p.start=pd.start;p.end=pd.end});
+  KEYS=PROMPTS.map(p=>[...p.items,...p.gone].map(it=>[...keys(it)]));
+  NOSTOCK=PROMPTS.map(p=>p.no_stock.map(norm));CROWD=sim()}
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+// Matching is scoped to the current round: its companies (KEYS[S.i]) and its no-stock brands (NOSTOCK[S.i]).
+// Returns {i} for a company (i >= items.length means no prices this period), {ns} for a no-stock brand, or null.
 function match(raw){
-  const q=norm(raw);if(!q)return -1;const K=KEYS[S.i];
-  let i=K.findIndex(ks=>ks.includes(q));if(i>=0)return i;
-  if(q.length>=4){const hits=K.map((ks,j)=>ks.some(k=>k.startsWith(q))?j:-1).filter(j=>j>=0);if(hits.length===1)return hits[0]}
-  if(q.length>=5){let best=-1,bd=9;K.forEach((ks,j)=>ks.forEach(k=>{if(k.length<4)return;const d=lev(q,k);if(d<bd){bd=d;best=j}}));if(bd<=(q.length>=9?2:1))return best}
-  return -1}
+  const q=norm(raw);if(!q)return null;const K=KEYS[S.i],N=NOSTOCK[S.i];
+  let i=K.findIndex(ks=>ks.includes(q));if(i>=0)return {i};
+  let n=N.indexOf(q);if(n>=0)return {ns:n};
+  if(q.length>=4){const hits=K.map((ks,j)=>ks.some(k=>k.startsWith(q))?j:-1).filter(j=>j>=0);if(hits.length===1)return {i:hits[0]}}
+  if(q.length>=5){const tol=q.length>=9?2:1;let best=-1,bd=9;K.forEach((ks,j)=>ks.forEach(k=>{if(k.length<4)return;const d=lev(q,k);if(d<bd){bd=d;best=j}}));if(bd<=tol)return {i:best};
+    let nb=-1,nd=9;N.forEach((k,j)=>{if(k.length<4)return;const d=lev(q,k);if(d<nd){nd=d;nb=j}});if(nd<=tol)return {ns:nb}}
+  return null}
+// Relisted tickers (it[4]) have price history that starts after the company was first public, so the first day says nothing.
+function goneMsg(it,p){const f=it[4]?'':it[3];
+  if(f&&f>p.end)return `${it[1]} wasn't public yet in ${p.y}, so it can't count this round`;
+  if(f&&f>=p.start)return `${it[1]} only went public partway through ${p.y}, so it can't count this round`;
+  return `We don't have ${p.y} prices for ${it[1]}, so it can't count this round`}
 
 const CALM=matchMedia('(prefers-reduced-motion: reduce)');
 function tick(){const to=S.bank;cancelAnimationFrame(raf);if(CALM.matches){shown=to;$('bank').textContent=fmt(to);return}const from=shown,t0=performance.now();
@@ -150,17 +176,18 @@ const arr=v=>{const r=Math.round(v*100);return r>0?'▲ ':r<0?'▼ ':''};
 const chg=v=>`<span class="nw">${arr(v)}${pct(v)}</span>`;
 const levTag=x=>x>1?`<span class="lev l${x}">${x}×</span>`:'';
 const nm=it=>{const w=esc(it[1]).split(' '),z=w.pop();return `<strong>${w.length?w.join(' ')+' ':''}<span class="nw">${z}${levTag(it[4])}</span></strong>`};
-const row=(it,v,mine,y)=>`<div class="row${mine?' mine':''}">${mine?'<span class="vh">Your pick: </span>':''}<span class="tk">${esc(it[0])}</span><span>${nm(it)}<small>${chg(it[3])}${y?' in '+esc(y):''}</small></span><em class="${Math.round(v)>=0?'w':'l'}">${sfmt(v)}</em></div>`;
+const row=(it,v,mine,y)=>`<div class="row${mine?' mine':''}">${mine?'<span class="vh">Your pick: </span>':''}<span class="tk">${esc(it[0])}</span><span>${nm(it)}<small>${chg(it[3])}${y?' in '+esc(y):''}${it[5]?' · stretch':''}</small></span><em class="${Math.round(v)>=0?'w':'l'}">${sfmt(v)}</em></div>`;
 function intro(){
-  scene(HOME);
+  scene(HOME);DAY=today();SET=dailySet(DAY);
   $('stage').innerHTML=`<h2>5 rounds.<br>30 seconds.</h2>
   <p class="tag">Name stocks fast. Get paid in real returns.</p>
   <ol class="rules">
-   <li><b>1</b><span>Each round names a category, like <strong>Restaurant chains</strong>. Returns are for the period you pick below.</span></li>
+   <li><b>1</b><span>Each round names a category, like <strong>Restaurant chains</strong>. Everyone gets the same 5 categories each day. Returns are for the period you pick below.</span></li>
    <li><b>2</b><span>Type as many companies as you can. Brands, company names and tickers all count: <strong>Chili's</strong>, <strong>Brinker</strong> or <strong>EAT</strong>. Each one puts <strong>$2,500</strong> of your money in that stock.</span></li>
    <li><b>3</b><span>Lesser-known stocks get <strong>2× or 3×</strong> leverage. Big wins, bigger risks. You can lose at most $2,500 per name. Hit $0 and the run ends.</span></li></ol>
   <p class="k" id="perl">Returns for</p>
   <div class="per" role="radiogroup" aria-labelledby="perl">${PERIODS.map(([k,l,btn])=>`<button role="radio" aria-checked="${k===PER}" data-k="${k}" class="${k===PER?'on':''}">${esc(btn)}</button>`).join('')}</div>
+  <p class="k day">Today's set · ${esc(DAY)}</p>
   <button class="p" id="go">Start with $10,000</button>`;
   document.querySelectorAll('.per button').forEach(b=>b.onclick=()=>{PER=b.dataset.k;intro();document.querySelector(`.per button[data-k="${PER}"]`).focus()});
   $('go').onclick=()=>{setPeriod(PER);S.phase='play';play()};}
@@ -170,6 +197,7 @@ function play(){
   $('stage').innerHTML=`<p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)}</p>
    <p class="secs"><span id="secs">${SECS}</span><span class="vh"> seconds left</span></p>
    <h2>${esc(p.q)}</h2>
+   ${p.rule?`<p class="rule">${esc(p.rule)}</p>`:''}
    <div class="clock"><i id="bar"></i></div>
    <form id="f" autocomplete="off"><input id="q" placeholder="Brand, company or ticker" enterkeyhint="send" autocapitalize="off" spellcheck="false" aria-label="Company name"></form>
    <div class="msg" id="msg" aria-live="polite"></div>
@@ -181,10 +209,13 @@ function play(){
 }
 function submit(){
   const inp=$('q'),raw=inp.value;if(!raw.trim())return;
-  const i=match(raw),m=$('msg');inp.value='';
+  const r=match(raw),m=$('msg'),P=PROMPTS[S.i];inp.value='';m.className='msg';
   const bad=t=>{m.textContent=t;inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad')};
-  if(i<0)return bad(`“${raw.trim().slice(0,30)}” isn't on our list for this round`);
-  const it=PROMPTS[S.i].items[i];
+  const info=t=>{m.textContent=t;m.className='msg info'};
+  if(!r)return bad(`“${raw.trim().slice(0,30)}” isn't on our list for this round`);
+  if(r.ns!==undefined)return info(`${P.no_stock[r.ns]} isn't a US-listed stock, so it can't count`);
+  const i=r.i;if(i>=P.items.length)return info(goneMsg(P.gone[i-P.items.length],P));
+  const it=P.items[i];
   if(S.picks[S.i].includes(i))return bad(`You already have ${it[1]}`);
   if(S.bank<=0)return;
   const g=Math.max(pnl(it),-S.bank);S.picks[S.i].push(i);S.amt[S.i].push(g);S.bank+=g;m.textContent='';tick();
@@ -213,15 +244,17 @@ function roundEnd(){
 }
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const W={1:8,2:3,3:1};
-function sim(){const g=rng(7),o=[];for(let j=0;j<2000;j++){let b=START;for(const p of PROMPTS){const pool=p.items.slice(),k=1+Math.floor(g()*4);for(let n=0;n<k&&pool.length;n++){const tot=pool.reduce((a,it)=>a+W[it[4]],0);let r=g()*tot,x=0;while((r-=W[pool[x][4]])>0)x++;b+=Math.max(pnl(pool[x]),-b);pool.splice(x,1);if(b<=0)break}if(b<=0)break}o.push(b)}return o.sort((a,b)=>a-b)}
+// Simulated crowd: SIM_N players on today's PROMPTS (today's categories, selected period).
+// Seeded by date+period so the same score always gets the same % on replay.
+const SIM_N=2000;
+function sim(){const g=rng(hash('crowd|'+DAY+'|'+PER)),o=[];for(let j=0;j<SIM_N;j++){let b=START;for(const p of PROMPTS){const pool=p.items.slice(),k=1+Math.floor(g()*4);for(let n=0;n<k&&pool.length;n++){const tot=pool.reduce((a,it)=>a+W[it[4]],0);let r=g()*tot,x=0;while((r-=W[pool[x][4]])>0)x++;b+=Math.max(pnl(pool[x]),-b);pool.splice(x,1);if(b<=0)break}if(b<=0)break}o.push(b)}return o.sort((a,b)=>a-b)}
 let DB=null,UID=null;const REAL_MIN=20;
 (async()=>{try{const c=window.claude;if(!c||!c.use)return;const [db,u]=await Promise.all([c.use('db'),c.use('user')]);if(db&&u){UID=await u.id();DB=db}}catch(e){}})();
-async function realScores(bank){if(!DB||!UID)return null;const key='best_'+PER+'_s'+STAKE;
+async function realScores(bank){if(!DB||!UID)return null;const key='best_'+DAY+'_'+PER+'_s'+STAKE;
   const ref=DB.doc('scores/'+UID),snap=await ref.get(),d=snap.exists?{...snap.data()}:{};
   if(!(d[key]>=bank))d[key]=Math.round(bank);d.runs=(d.runs||0)+1;await ref.set(d);
   const qs=await DB.collection('scores').get();return qs.docs.map(x=>x.data()[key]).filter(v=>Number.isFinite(v))}
-const ICON=RAW.map(p=>p.icon);
-const gridTxt=()=>PROMPTS.map((p,k)=>ICON[k]+' '+(skipped(k)?'💸':(S.picks[k]||[]).map(i=>{const it=p.items[i],v=paid(k,i);return v<0?'🟥':it[4]===3?'💎':'🟩'}).join('')||'—')).join('\n');
+const gridTxt=()=>PROMPTS.map((p,k)=>p.icon+' '+(skipped(k)?'💸':(S.picks[k]||[]).map(i=>{const it=p.items[i],v=paid(k,i);return v<0?'🟥':it[4]===3?'💎':'🟩'}).join('')||'—')).join('\n');
 const gridHtml=()=>PROMPTS.map((p,k)=>{const ks=(S.picks[k]||[]).map(i=>{const it=p.items[i];return paid(k,i)<0?'l':it[4]===3?'d':'w'}),n=t=>ks.filter(x=>x===t).length;
   const say=skipped(k)?'not played, out of money':ks.length?[[n('w'),'gain'],[n('d'),'deep cut'],[n('l'),'loss']].filter(x=>x[0]).map(([c,w])=>c+' '+w+(c>1?(w==='loss'?'es':'s'):'')).join(', '):'no picks';
   return `<li><span>${esc(p.q)}</span><span class="sq" role="img" aria-label="${say}">${skipped(k)?'$0':ks.map(x=>x==='l'?'×':x==='d'?'◆':'■').join('')||'–'}</span></li>`}).join('');
@@ -230,16 +263,18 @@ function cmp(pool,real){
   const so=pool.slice().sort((a,b)=>a-b),lo=Math.min(so[0],S.bank),hi=Math.max(so[so.length-1],S.bank)+1,N=30,bins=Array(N).fill(0);
   so.forEach(v=>bins[Math.min(N-1,Math.floor((v-lo)/(hi-lo)*N))]++);
   const mb=Math.min(N-1,Math.max(0,Math.floor((S.bank-lo)/(hi-lo)*N))),mx=Math.max(...bins);
-  return {beat,html:`<h3>Better than ${beat}% of ${real?pool.length.toLocaleString('en-US')+' players':'simulated players'}</h3>
+  const who=real?pool.length.toLocaleString('en-US')+(pool.length===1?' player':' players'):SIM_N.toLocaleString('en-US')+' simulated players';
+  return {beat,real,n:pool.length,lead:`Beat ${beat}% of ${who} today`,html:`<h3>Where you landed</h3>
    <div class="dist" aria-hidden="true">${bins.map((v,k)=>`<i class="${k===mb?'me':''}" style="height:${Math.max(3,v/mx*100)}%"></i>`).join('')}</div>
    <div class="axis" aria-hidden="true"><span>${fmt(lo)}</span><span>${fmt(hi-1)}</span></div>
-   <p class="note">${real?`Best scores from every player for ${esc(PROMPTS[0].y)}.`:`Compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round. Real players replace them once ${REAL_MIN} people have played this period at these stakes.`}</p>`}}
-let BEAT=0;
+   <p class="note">${real?`Best scores from every player for ${esc(DAY)}, ${esc(PROMPTS[0].y)}.`:`Compared with ${SIM_N.toLocaleString('en-US')} simulated players who name 1 to 4 mostly famous companies per round. Real players replace them once ${REAL_MIN} people have played today's set for this period at these stakes.`}</p>`}}
+let CMP=null;
 function end(){
   scene(HOME);
-  const c=cmp(CROWD,false);BEAT=c.beat;
-  $('stage').innerHTML=`<p class="k">Your $10,000 became</p>
+  const c=cmp(CROWD,false);CMP=c;
+  $('stage').innerHTML=`<p class="k">${esc(DAY)} · ${esc(PROMPTS[0].y)} · Your $10,000 became</p>
    <p class="big" id="total" tabindex="-1" style="--n:${fmt(S.bank).length}">${fmt(S.bank)}</p>
+   <p class="lead" id="lead" aria-live="polite">${esc(c.lead)}</p>
    ${S.broke>=0?`<p class="note"><strong>${brokeTxt()}.</strong> The run ended there.</p>`:''}
    <ul class="grid" aria-label="Your picks by round">${gridHtml()}</ul>
    <p class="note">■ gain · ◆ 3× deep cut that paid · × loss</p>
@@ -252,11 +287,11 @@ function end(){
      ${mine.length?mine.map(i=>row(p.items[i],paid(k,i),false)).join(''):`<p class="note">${sk?'Not played: you were out of money.':'No answers this round.'}</p>`}
      <details><summary>All ${p.items.length} answers</summary><div class="board" tabindex="0" role="region" aria-label="All ${p.items.length} answers for ${esc(p.q)}">${all.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div></details></section>`}).join('')}</div>
    <div class="btns"><button class="p" id="share">Copy result</button><button id="again">Play again</button></div>`;
-  $('share').onclick=async()=>{try{await navigator.clipboard.writeText(`Hindsight Rush 💸\n$10,000 → ${fmt(S.bank)} (better than ${BEAT}%)${S.broke>=0?`\n${brokeTxt()}`:''}\n${gridTxt()}`);toast('Copied. Paste it anywhere.')}catch{toast('Copy blocked here')}};
+  $('share').onclick=async()=>{try{await navigator.clipboard.writeText(`Hindsight Rush 💸 ${DAY} · ${PROMPTS[0].y}\n${CMP.lead} · ${fmt(S.bank)}${S.broke>=0?`\n${brokeTxt()}`:''}\n${gridTxt()}`);toast('Copied. Paste it anywhere.')}catch{toast('Copy blocked here')}};
   $('again').onclick=()=>{S=fresh();shown=START;$('bank').textContent=fmt(START);intro()};
   const to=new Promise(r=>setTimeout(()=>r(null),10000));
   $('total').focus();
-  const run=S;Promise.race([realScores(S.bank),to]).then(v=>{if(run!==S)return;if(v&&v.length>=REAL_MIN&&$('cmp')){const r=cmp(v,true);BEAT=r.beat;$('cmp').innerHTML=r.html}else if(v&&$('cmp')){const n=$('cmp').querySelector('.note');if(n)n.textContent+=` ${v.length} so far.`}}).catch(()=>{});
+  const run=S;Promise.race([realScores(S.bank),to]).then(v=>{if(run!==S)return;if(v&&v.length>=REAL_MIN&&$('cmp')){const r=cmp(v,true);CMP=r;$('cmp').innerHTML=r.html;$('lead').textContent=r.lead}else if(v&&$('cmp')){const n=$('cmp').querySelector('.note');if(n)n.textContent+=` ${v.length} so far.`}}).catch(()=>{});
 }
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
 

@@ -1,0 +1,137 @@
+== flagged rounds (cat x period)
+cat|per|n|L|W|deep%|topshare|top|flags
+food|2026|27|10|17|0.93|0.0|CMG|deep 93%
+food|2025|27|17|10|0.93|0.01|DPZ|deep 93%
+food|2024|27|12|15|0.89|0.0|MCD|deep 89%
+food|2023|26|8|18|0.88|0.0|YUM|deep 88%
+food|5y|23|12|11|0.91|0.01|DPZ|deep 91%
+travel|2026|20|10|10|0.9|0.0|WH|deep 90%
+travel|2025|20|8|12|0.95|0.0|SKYW|deep 95%
+travel|2024|20|2|18|0.9|0.02|LUV|losers=2; deep 90%
+travel|2023|20|4|16|0.9|0.01|AAL|deep 90%
+travel|5y|19|8|11|0.89|0.03|CCL|deep 89%
+style|2026|19|13|6|0.95|0.03|RL|deep 95%
+style|2025|19|11|8|0.89|0.03|GAP|deep 89%
+style|2024|19|7|12|0.89|0.02|COLM|deep 89%
+style|2023|18|7|11|0.89|0.0|TPR|deep 89%
+style|5y|17|8|9|0.88|0.01|LEVI|deep 88%
+apps|2026|25|16|9|0.52|0.01|SHOP|deep 52%
+apps|2025|25|9|16|0.48|0.0|MTCH|deep 48%
+apps|2024|24|7|17|0.58|0.01|XYZ|deep 58%
+apps|2023|24|6|18|0.62|0.0|ZM|deep 62%
+apps|5y|19|10|9|0.53|0.04|AMZN|deep 53%
+stores|2026|22|10|12|0.82|0.01|CVS|deep 82%
+stores|2025|22|8|14|0.86|0.0|BJ|deep 86%
+stores|2024|22|9|13|0.73|0.02|LOW|deep 73%
+stores|2023|22|5|17|0.68|0.0|DLTR|deep 68%
+stores|5y|22|5|17|0.73|0.0|FIVE|deep 73%
+pay-monthly|2026|34|17|17|0.62|0.01|SPOT|deep 62%
+pay-monthly|2025|34|12|22|0.56|0.0|BJ|deep 56%
+pay-monthly|2024|34|8|26|0.62|0.01|MSFT|deep 62%
+pay-monthly|2023|34|10|24|0.65|0.0|BJ|deep 65%
+pay-monthly|5y|30|12|18|0.6|0.01|AMZN|deep 60%
+everyday-words|2026|23|12|11|0.65|0.02|ZM|deep 65%
+everyday-words|2025|23|13|10|0.65|0.02|NFLX|deep 65%
+everyday-words|2024|23|8|15|0.61|0.01|OTIS|deep 61%
+everyday-words|2023|23|6|17|0.57|0.01|CLX|deep 57%
+everyday-words|5y|23|12|11|0.57|0.01|CRM|deep 57%
+mascots|2026|25|8|17|0.8|0.01|PGR|deep 80%
+mascots|2025|25|17|8|0.76|0.02|DIS|deep 76%
+mascots|2024|25|11|14|0.76|0.0|MCD|deep 76%
+mascots|2023|25|12|13|0.76|0.0|BGS|deep 76%
+mascots|5y|24|14|10|0.75|0.01|MDLZ|deep 75%
+snacks|2026|17|13|4|0.94|0.06|KHC|deep 94%
+snacks|2025|17|15|2|0.94|0.29|HSY|winners=2; deep 94%
+snacks|2024|17|10|7|0.94|0.0|CPB|deep 94%
+snacks|2023|17|12|5|0.94|0.02|SMPL|deep 94%
+snacks|5y|16|10|6|0.94|0.02|MDLZ|deep 94%
+drinks|2026|17|4|13|0.82|0.02|STZ|deep 82%
+drinks|2025|17|12|5|0.82|0.03|KO|deep 82%
+drinks|2024|17|13|4|0.82|0.01|KO|deep 82%
+drinks|2023|17|9|8|0.82|0.02|STZ|deep 82%
+drinks|5y|14|8|6|0.79|0.02|PEP|deep 79%
+streaming|2026|17|10|7|0.59|0.01|NXST|deep 59%
+streaming|2025|17|4|13|0.59|0.0|DIS|deep 59%
+streaming|2024|17|6|11|0.59|0.01|NXST|deep 59%
+streaming|2023|17|5|12|0.65|0.0|DIS|deep 65%
+streaming|5y|17|10|7|0.65|0.03|AMZN|deep 65%
+ai|2023|27|0|27|0.3|0.0|IBM|losers=0
+ai|5y|23|3|20|0.22|0.0|CRM|losers=3
+ballpark|2026|31|18|13|0.68|0.0|RCI|deep 68%
+ballpark|2025|31|13|18|0.65|0.0|DIS|deep 65%
+ballpark|2024|30|12|18|0.63|0.0|CAG|deep 63%
+ballpark|2023|30|13|17|0.63|0.01|DIS|deep 63%
+ballpark|5y|28|11|17|0.61|0.0|TSN|deep 61%
+named-after|2026|45|22|23|0.69|0.0|GM|deep 69%
+named-after|2025|45|14|31|0.69|0.0|PFE|deep 69%
+named-after|2024|45|17|28|0.67|0.0|MCD|deep 67%
+named-after|2023|45|15|30|0.64|0.0|TPR|deep 64%
+named-after|5y|45|13|32|0.64|0.0|BA|deep 64%
+road-trip|2026|30|6|24|0.7|0.0|WH|deep 70%
+road-trip|2025|30|8|22|0.77|0.01|MCD|deep 77%
+road-trip|2024|30|15|15|0.77|0.0|MCD|deep 77%
+road-trip|2023|30|7|23|0.73|0.0|CHH|deep 73%
+road-trip|5y|29|5|24|0.79|0.01|MCD|deep 79%
+[(('2023', 'deep'), 14), (('2023', 'losers'), 1), (('2024', 'deep'), 14), (('2024', 'losers'), 1), (('2025', 'deep'), 14), (('2025', 'winners'), 1), (('2026', 'deep'), 14), (('5y', 'deep'), 14), (('5y', 'losers'), 1)]
+total cells 75 flagged 72
+== per-period flags summary: share of cats with deep>=30%, top>40%
+2026 cats 15 deep>=30%: 14 top>40%: 0 L<4: 0 W<4: 0 median n 25 median top share 0.01
+2025 cats 15 deep>=30%: 14 top>40%: 0 L<4: 0 W<4: 1 median n 25 median top share 0.00
+2024 cats 15 deep>=30%: 14 top>40%: 0 L<4: 1 W<4: 0 median n 24 median top share 0.01
+2023 cats 15 deep>=30%: 14 top>40%: 0 L<4: 1 W<4: 0 median n 24 median top share 0.00
+5y cats 15 deep>=30%: 14 top>40%: 0 L<4: 1 W<4: 0 median n 23 median top share 0.01
+== tier shift on old 113 tickers
+old tickers 113
+2026 n 113 changed 8 (more leveraged 8, less 0) ret changed 0 by 2+ tiers 0
+2025 n 113 changed 13 (more leveraged 8, less 5) ret changed 0 by 2+ tiers 0
+   [('TXRH', 3, 2), ('CMG', 1, 2), ('QSR', 3, 2), ('RCL', 1, 2), ('ABNB', 1, 2), ('UAL', 1, 2), ('AAL', 1, 2), ('ALK', 3, 2), ('CROX', 3, 2), ('TJX', 1, 2), ('LOW', 1, 2), ('TGT', 1, 2), ('FIVE', 3, 2)]
+2024 n 112 changed 8 (more leveraged 5, less 3) ret changed 0 by 2+ tiers 0
+2023 n 110 changed 7 (more leveraged 5, less 2) ret changed 0 by 2+ tiers 0
+5y n 100 changed 7 (more leveraged 4, less 3) ret changed 0 by 2+ tiers 0
+   [('CCL', 1, 2), ('AAL', 1, 2), ('GAP', 3, 2), ('SPOT', 1, 2), ('CVS', 1, 2), ('KSS', 3, 2), ('FIVE', 3, 2)]
+old 2026 {1: 29, 2: 39, 3: 45}
+old 2025 {1: 29, 2: 39, 3: 45}
+old 2024 {1: 28, 2: 40, 3: 44}
+old 2023 {1: 28, 2: 38, 3: 44}
+old 5y {1: 25, 2: 35, 3: 40}
+new 2026 {1: 69, 2: 95, 3: 109}
+new 2025 {1: 68, 2: 96, 3: 108}
+new 2024 {1: 68, 2: 94, 3: 107}
+new 2023 {1: 67, 2: 93, 3: 106}
+new 5y {1: 61, 2: 85, 3: 97}
+old cats ['food', 'travel', 'style', 'apps', 'stores']
+== focus rounds
+ai 5y 23 top6: [('VST', 8.12, 2, 16250), ('VRT', 7.72, 2, 15430), ('NVDA', 13.33, 1, 13326), ('ANET', 6.22, 2, 12430), ('SMCI', 8.25, 1, 8245), ('AVGO', 7.79, 1, 7787)] bottom3: [('INTC', -0.18, 1), ('ADBE', -0.3, 1), ('AI', -0.9, 2)] best4 sum 57436 max share of best4 28%
+pay-monthly 5y 30 top6: [('BJ', 1.42, 3, 4245), ('PGR', 1.54, 2, 3083), ('GOOGL', 2.6, 1, 2599), ('HIMS', 1.22, 2, 2448), ('ALL', 1.14, 2, 2283), ('WM', 1.02, 2, 2031)] bottom3: [('LMND', -0.42, 3), ('CHGG', -0.99, 3), ('SFIX', -0.91, 3)] best4 sum 12375 max share of best4 34%
+ballpark 5y 28 top6: [('FOXA', 1.68, 3, 5033), ('AFG', 1.59, 3, 4778), ('PGR', 1.54, 2, 3083), ('ORCL', 2.23, 1, 2230), ('CFG', 1.02, 2, 2041), ('JPM', 1.89, 1, 1887)] bottom3: [('STZ', -0.32, 2), ('CAG', -0.4, 2), ('JJSF', -0.36, 3)] best4 sum 15124 max share of best4 33%
+drinks 5y 14 top6: [('CELH', 1.73, 2, 3455), ('MNST', 0.66, 2, 1316), ('TAP', 0.19, 3, 560), ('PRMB', 0.18, 3, 532), ('KO', 0.48, 1, 482), ('PEP', 0.13, 1, 129)] bottom3: [('SAM', -0.8, 3), ('DEO', -0.38, 3), ('BF-B', -0.64, 3)] best4 sum 5863 max share of best4 59%
+ai 2023 27 top6: [('APP', 2.78, 3, 8353), ('BBAI', 2.18, 3, 6525), ('VRT', 2.52, 2, 5036), ('SMCI', 2.46, 1, 2462), ('NVDA', 2.39, 1, 2390), ('META', 1.94, 1, 1941)] bottom3: [('ASML', 0.4, 1), ('ORCL', 0.31, 1), ('IBM', 0.22, 1)] best4 sum 22376 max share of best4 37%
+ai 2024 28 top6: [('SOUN', 8.36, 2, 16717), ('APP', 7.13, 1, 7126), ('PLTR', 3.4, 1, 3405), ('BBAI', 1.08, 3, 3238), ('VST', 2.62, 1, 2615), ('NVDA', 1.71, 1, 1712)] bottom3: [('AMD', -0.18, 1), ('ADBE', -0.25, 1), ('INTC', -0.6, 1)] best4 sum 30486 max share of best4 55%
+== sim crowd: fixed old-5 (old data) / fixed old-5 (new data) / daily random 5 (new data, all days)
+2026 | old5/old data: p10 7237 p50 9461 p90 12281 sd 2052
+  old5/new data: p10 7086 p50 9383 p90 12558 sd 2186
+  daily: p10 7850 p50 10060 p90 12733 sd 1988
+2025 | old5/old data: p10 8512 p50 11031 p90 13982 sd 2140
+  old5/new data: p10 8685 p50 11295 p90 14244 sd 2207
+  daily: p10 8474 p50 11080 p90 14112 sd 2230
+2024 | old5/old data: p10 11688 p50 15150 p90 19819 sd 3296
+  old5/new data: p10 11765 p50 15371 p90 20209 sd 3372
+  daily: p10 10798 p50 13979 p90 18924 sd 3724
+2023 | old5/old data: p10 13221 p50 17045 p90 23229 sd 4010
+  old5/new data: p10 13507 p50 17671 p90 23821 sd 4095
+  daily: p10 11601 p50 15206 p90 20706 sd 3642
+5y | old5/old data: p10 12807 p50 20362 p90 32711 sd 9245
+  old5/new data: p10 13240 p50 20819 p90 33264 sd 9199
+  daily: p10 13221 p50 20846 p90 34816 sd 9230
+== strategies, daily sets
+2026 crowd: 7825/10143/12789 | famous: 8583/9854/11395 | everything: 4643/11454/19634 | deep: 5044/9775/15224 | skilled: 6289/10714/15772 | best: 26787/33315/40413
+2025 crowd: 8505/11093/14220 | famous: 10143/11438/13495 | everything: 3711/12545/22656 | deep: 4507/9778/16626 | skilled: 5828/11265/17848 | best: 26249/32802/41267
+2024 crowd: 10699/13868/18683 | famous: 11292/13272/16107 | everything: 17748/28371/44565 | deep: 11400/19830/37624 | skilled: 12432/19003/28639 | best: 38082/50456/72326
+2023 crowd: 11639/15347/20935 | famous: 12368/14948/18676 | everything: 24819/36975/51484 | deep: 14090/22307/34732 | skilled: 15485/23024/32936 | best: 45407/56592/69777
+5y crowd: 13340/21046/35004 | famous: 13702/19048/28411 | everything: 34217/64872/104705 | deep: 15689/36313/71410 | skilled: 18561/35542/63581 | best: 75506/111247/151314
+== per-set mean crowd score (analytic via mc) extremes
+2026 set-mean p5 9000 p50 10303 p95 11621 min 7887 max 13241 worst ('apps', 'ballpark', 'snacks', 'streaming', 'style') best ('ai', 'drinks', 'food', 'mascots', 'road-trip')
+2025 set-mean p5 9352 p50 11309 p95 13076 min 8216 max 14279 worst ('ballpark', 'drinks', 'everyday-words', 'mascots', 'snacks') best ('ai', 'named-after', 'road-trip', 'stores', 'streaming')
+2024 set-mean p5 12099 p50 14270 p95 17409 min 11084 max 18647 worst ('drinks', 'mascots', 'named-after', 'road-trip', 'snacks') best ('ai', 'food', 'stores', 'streaming', 'travel')
+2023 set-mean p5 12985 p50 15697 p95 19301 min 10680 max 21328 worst ('ballpark', 'drinks', 'mascots', 'named-after', 'snacks') best ('ai', 'apps', 'food', 'named-after', 'streaming')
+5y set-mean p5 16042 p50 22523 p95 30462 min 14083 max 35621 worst ('apps', 'ballpark', 'drinks', 'everyday-words', 'snacks') best ('ai', 'named-after', 'road-trip', 'streaming', 'travel')

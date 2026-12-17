@@ -1,17 +1,19 @@
 # Hindsight Rush
 
-A fast stock trivia game built on real returns. Each 30-second round names a category ("Restaurant chains", "Apps on your phone"). Every company you type puts $2,500 of a pretend $10,000 into that stock for the chosen period. Lesser-known stocks carry 2x or 3x leverage, and a loss is capped at $2,500 per name. After 5 rounds you get your total, every answer ranked, a shareable emoji grid and how you compare with other players.
+A fast stock trivia game built on real returns. Each 30-second round names a category ("Restaurant chains", "Apps on your phone") with a one-line rule for what counts. Everyone gets the same 5 categories each day, picked from the full pool. Every company you type puts $2,500 of a pretend $10,000 into that stock for the chosen period. Lesser-known stocks carry 2x or 3x leverage, and a loss is capped at $2,500 per name. After 5 rounds you get your total, every answer ranked, a shareable emoji grid and how you compare with other players.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
 | `src/index.html` | The game: one HTML file with all CSS and JS. The data goes in at the `/*__DATA__*/null` marker. |
-| `config/categories.json` | Rounds, their companies, display names (brands people know) and typing aliases. |
+| `config/categories.json` | The category pool. Each has a `rule` shown under the round title, a `no_stock` list of brands with no US-listed stock (private or listed abroad), written as players should see them ("M&M's", "OpenAI"), and companies with display names (brands people know), typing aliases, an optional `stretch` flag and an optional `relisted` flag (the ticker's price history starts later than the company was actually public, so its first trading day isn't an IPO date). The same ticker can appear in several categories with its own name and aliases there. |
 | `config/periods.json` | Selectable time periods. The first one is the default. |
 | `scripts/fetch_prices.py` | Downloads daily prices from Yahoo Finance into `data/raw/` (git-ignored). |
-| `scripts/build_data.py` | Computes each company's return and leverage per period into `data/prompts.json`. |
+| `scripts/build_data.py` | Computes each ticker's return and leverage per period into `data/prompts.json`. |
 | `scripts/build_page.py` | Inlines the data into the page and writes `dist/index.html`. |
+| `scripts/analysis/balance.py` | Flags thin or lopsided rounds per category and period in `data/prompts.json` and compares returns and leverage with an older build. Run from the repo root after `make` (see below). |
+| `reports/balance/` | Saved balance reports. |
 | `dist/index.html` | The built, self-contained game. Open it in a browser or host it anywhere. |
 
 ## Build
@@ -25,17 +27,31 @@ make          # build data/prompts.json and dist/index.html
 
 To add a company, add it to `config/categories.json` and run `make prices && make`. To add a period, add it to `config/periods.json` (widen `--start`/`--end` in `fetch_prices.py` if needed) and run `make`.
 
+To check balance against the previous build, save the old answer key and compare:
+
+```sh
+git show main:data/prompts.json > /tmp/old.json
+python3 scripts/analysis/balance.py /tmp/old.json
+```
+
+## Daily set
+
+The page ships every category. Each day it picks 5 of them, with no repeats and in a shuffled order, seeded from the player's local calendar date (`YYYY-MM-DD`). Everyone playing on the same date gets the same 5, and replaying that day gives the same 5. The period the player picks still decides the returns. The date shows on the start and result screens and in the share text. Adding, removing or renaming category ids changes the set for every date.
+
 ## How scoring works
 
 - **Return:** the adjusted close on the period's last trading day divided by the adjusted close just before it starts, minus 1. Splits and dividends are included.
-- **Leverage:** average daily dollar volume in the period, ranked across every company in the game: top 25% get 1x, the next 35% get 2x and the bottom 40% get 3x. This stands in for how famous a stock is until there are real answer counts, which would allow Krillion-style rarity scoring.
-- **Payout per name:** `$2,500 × return × leverage`, rounded to the dollar, with a floor of −$2,500.
+- **Leverage:** average daily dollar volume in the period, ranked across every distinct ticker in the game (a ticker listed in several categories counts once): top 25% get 1x, the next 35% get 2x and the bottom 40% get 3x. This stands in for how famous a stock is until there are real answer counts, which would allow Krillion-style rarity scoring.
+- **Payout per name:** `$2,500 × return × leverage`, rounded to the dollar, with a floor of −$2,500. Return and leverage belong to the ticker, so they're the same in every category that lists it.
 - **Going broke:** your money can't go below $0. A loss larger than what you have left takes only what is left, and hitting $0 ends the run and goes straight to the results. Simulated players follow the same rule.
-- **Name matching:** ticker, display name or alias, ignoring case, punctuation and "the". It also accepts a unique 4+ letter prefix or 1 to 2 typos on longer names.
+- **Stretch answers:** a company marked `stretch` is a looser fit for its category. It scores exactly like any other answer; the answer list just labels it "stretch".
+- **No-stock brands:** typing a brand on the round's `no_stock` list (brands with no US-listed stock, private or listed abroad) says "Heineken isn't a US-listed stock, so it can't count" and records nothing, which is different from a name that isn't on the list.
+- **Missing prices:** a company with no prices for a period (for example, it went public later) is left out of that period. The page still recognises its name and says why it can't count, such as "wasn't public yet in 2023", and records nothing. For a company marked `relisted` it says only that there are no prices for that period, since the first trading day isn't when it went public. A company with no prices for any period is dropped at build time.
+- **Name matching:** ticker, display name or alias, ignoring case, punctuation and "the". It also accepts a unique 4+ letter prefix or 1 to 2 typos on longer names. Matching only looks at the current round's companies and no-stock brands.
 
 ## Player comparison
 
-Until 20 real scores exist for a period, players are compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round, and the page says so. When it runs as a Claude artifact, each player's best score per period is saved through the artifact database (`scores/<user id>`, one best score per period and stake), and the comparison switches to real players at 20. On claude.ai only people with edit access can save scores, so a public launch needs its own small backend for scores.
+Until 20 real scores exist for a day's set, period and stake, players are compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round, and the page says so. The end screen and the share text lead with "Beat X% of … today". The simulated crowd plays today's 5 categories and is seeded by date and period, so a replay gets the same percentage. When it runs as a Claude artifact, each player's best score is saved through the artifact database (`scores/<user id>`, field `best_<date>_<period>_s<stake>`), and the comparison switches to real players at 20. On claude.ai only people with edit access can save scores, so a public launch needs its own small backend for scores.
 
 ## Known limits
 

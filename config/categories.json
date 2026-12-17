@@ -3,6 +3,8 @@
   "id": "food",
   "title": "Restaurant chains",
   "icon": "🍔",
+  "rule": "A restaurant, fast-food or coffee chain.",
+  "no_stock": [],
   "companies": [
    {
     "ticker": "EAT",
@@ -65,7 +67,6 @@
      "olive garden",
      "longhorn steakhouse",
      "longhorn",
-     "darden",
      "darden"
     ]
    },
@@ -196,6 +197,8 @@
   "id": "travel",
   "title": "Airlines, cruises & hotels",
   "icon": "✈️",
+  "rule": "An airline, cruise line, hotel brand or booking site.",
+  "no_stock": [],
   "companies": [
    {
     "ticker": "SKYW",
@@ -348,6 +351,10 @@
   "id": "style",
   "title": "Clothing & shoe brands",
   "icon": "👟",
+  "rule": "A clothing, shoe or accessory brand.",
+  "no_stock": [
+   "Supreme"
+  ],
   "companies": [
    {
     "ticker": "ONON",
@@ -419,7 +426,6 @@
      "vans",
      "timberland",
      "jansport",
-     "supreme",
      "vf corp"
     ]
    },
@@ -503,6 +509,43 @@
      "jimmy choo",
      "capri"
     ]
+   },
+   {
+    "ticker": "KTB",
+    "name": "Wrangler & Lee (Kontoor)",
+    "aliases": [
+     "wrangler",
+     "lee",
+     "lee jeans",
+     "kontoor",
+     "kontoor brands"
+    ]
+   },
+   {
+    "ticker": "FOSL",
+    "name": "Fossil",
+    "aliases": [
+     "skagen",
+     "michele"
+    ]
+   },
+   {
+    "ticker": "VRA",
+    "name": "Vera Bradley",
+    "aliases": [],
+    "stretch": true
+   },
+   {
+    "ticker": "RCKY",
+    "name": "Rocky Brands",
+    "aliases": [
+     "rocky boots",
+     "rocky",
+     "muck boots",
+     "xtratuf",
+     "georgia boot"
+    ],
+    "stretch": true
    }
   ]
  },
@@ -510,6 +553,8 @@
   "id": "apps",
   "title": "Apps on your phone",
   "icon": "📱",
+  "rule": "An app or online service people use on their phone.",
+  "no_stock": [],
   "companies": [
    {
     "ticker": "HOOD",
@@ -678,6 +723,10 @@
   "id": "stores",
   "title": "Stores you shop at",
   "icon": "🛒",
+  "rule": "A store or retailer you shop at.",
+  "no_stock": [
+   "Family Dollar"
+  ],
   "companies": [
    {
     "ticker": "GME",
@@ -821,14 +870,2409 @@
    {
     "ticker": "DLTR",
     "name": "Dollar Tree",
-    "aliases": [
-     "family dollar"
-    ]
+    "aliases": []
    },
    {
     "ticker": "FIVE",
     "name": "Five Below",
     "aliases": []
+   }
+  ]
+ },
+ {
+  "id": "pay-monthly",
+  "title": "Things you pay for every month",
+  "icon": "🧾",
+  "rule": "A bill or subscription people pay every month.",
+  "no_stock": [],
+  "companies": [
+   {
+    "ticker": "NFLX",
+    "name": "Netflix",
+    "aliases": []
+   },
+   {
+    "ticker": "SPOT",
+    "name": "Spotify",
+    "aliases": []
+   },
+   {
+    "ticker": "AMZN",
+    "name": "Amazon",
+    "aliases": [
+     "prime",
+     "amazon prime",
+     "prime video",
+     "audible"
+    ]
+   },
+   {
+    "ticker": "COST",
+    "name": "Costco",
+    "aliases": [
+     "costco membership"
+    ]
+   },
+   {
+    "ticker": "PLNT",
+    "name": "Planet Fitness",
+    "aliases": []
+   },
+   {
+    "ticker": "LTH",
+    "name": "Life Time",
+    "aliases": [
+     "lifetime",
+     "life time fitness",
+     "lifetime fitness"
+    ]
+   },
+   {
+    "ticker": "XPOF",
+    "name": "Xponential Fitness",
+    "aliases": [
+     "xponential",
+     "club pilates",
+     "pure barre"
+    ]
+   },
+   {
+    "ticker": "PTON",
+    "name": "Peloton",
+    "aliases": []
+   },
+   {
+    "ticker": "DUOL",
+    "name": "Duolingo",
+    "aliases": [
+     "super duolingo"
+    ]
+   },
+   {
+    "ticker": "MTCH",
+    "name": "Match Group",
+    "aliases": [
+     "tinder",
+     "hinge",
+     "match",
+     "okcupid"
+    ]
+   },
+   {
+    "ticker": "BMBL",
+    "name": "Bumble",
+    "aliases": []
+   },
+   {
+    "ticker": "SIRI",
+    "name": "SiriusXM",
+    "aliases": [
+     "sirius xm",
+     "sirius",
+     "pandora"
+    ]
+   },
+   {
+    "ticker": "ADBE",
+    "name": "Adobe",
+    "aliases": [
+     "photoshop",
+     "creative cloud",
+     "acrobat"
+    ]
+   },
+   {
+    "ticker": "MSFT",
+    "name": "Microsoft",
+    "aliases": [
+     "microsoft 365",
+     "office 365",
+     "game pass",
+     "xbox game pass",
+     "xbox"
+    ]
+   },
+   {
+    "ticker": "VZ",
+    "name": "Verizon",
+    "aliases": [
+     "verizon wireless"
+    ]
+   },
+   {
+    "ticker": "T",
+    "name": "AT&T",
+    "aliases": [
+     "att",
+     "at and t"
+    ]
+   },
+   {
+    "ticker": "TMUS",
+    "name": "T-Mobile",
+    "aliases": [
+     "tmobile",
+     "metro",
+     "metro by t mobile",
+     "sprint"
+    ]
+   },
+   {
+    "ticker": "CMCSA",
+    "name": "Comcast",
+    "aliases": [
+     "xfinity",
+     "peacock",
+     "nbcuniversal"
+    ]
+   },
+   {
+    "ticker": "CHTR",
+    "name": "Spectrum",
+    "aliases": [
+     "charter",
+     "charter communications",
+     "spectrum internet"
+    ]
+   },
+   {
+    "ticker": "NYT",
+    "name": "New York Times",
+    "aliases": [
+     "ny times",
+     "nytimes",
+     "wordle"
+    ]
+   },
+   {
+    "ticker": "DIS",
+    "name": "Disney+",
+    "aliases": [
+     "disney plus",
+     "hulu",
+     "espn",
+     "espn plus",
+     "walt disney"
+    ]
+   },
+   {
+    "ticker": "WM",
+    "name": "Waste Management",
+    "aliases": [
+     "trash",
+     "garbage",
+     "wm"
+    ]
+   },
+   {
+    "ticker": "AWK",
+    "name": "American Water",
+    "aliases": [
+     "american water works",
+     "water bill"
+    ]
+   },
+   {
+    "ticker": "ADT",
+    "name": "ADT",
+    "aliases": [
+     "adt security",
+     "adt home security"
+    ]
+   },
+   {
+    "ticker": "PGR",
+    "name": "Progressive",
+    "aliases": [
+     "progressive insurance"
+    ]
+   },
+   {
+    "ticker": "ALL",
+    "name": "Allstate",
+    "aliases": [
+     "allstate insurance"
+    ]
+   },
+   {
+    "ticker": "LMND",
+    "name": "Lemonade",
+    "aliases": [
+     "lemonade insurance"
+    ]
+   },
+   {
+    "ticker": "AAPL",
+    "name": "Apple",
+    "aliases": [
+     "icloud",
+     "apple music",
+     "apple tv",
+     "apple one",
+     "applecare"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "GOOGL",
+    "name": "Google",
+    "aliases": [
+     "alphabet",
+     "youtube premium",
+     "youtube tv",
+     "google one",
+     "youtube"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "ROL",
+    "name": "Orkin",
+    "aliases": [
+     "rollins"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "HIMS",
+    "name": "Hims & Hers",
+    "aliases": [
+     "hims"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "CHGG",
+    "name": "Chegg",
+    "aliases": [],
+    "stretch": true
+   },
+   {
+    "ticker": "SFIX",
+    "name": "Stitch Fix",
+    "aliases": [],
+    "stretch": true
+   },
+   {
+    "ticker": "BJ",
+    "name": "BJ's",
+    "aliases": [
+     "bjs wholesale",
+     "bjs wholesale club"
+    ],
+    "stretch": true
+   }
+  ]
+ },
+ {
+  "id": "everyday-words",
+  "title": "Brands that became words",
+  "icon": "🗣️",
+  "rule": "A brand people use as a plain word, like “google it” or “Venmo me”.",
+  "no_stock": [
+   "Ziploc",
+   "Velcro",
+   "Jacuzzi",
+   "Frisbee",
+   "Lysol",
+   "Hoover",
+   "Jet Ski"
+  ],
+  "companies": [
+   {
+    "ticker": "GOOGL",
+    "name": "Google",
+    "aliases": [
+     "alphabet"
+    ]
+   },
+   {
+    "ticker": "UBER",
+    "name": "Uber",
+    "aliases": [
+     "uber eats"
+    ]
+   },
+   {
+    "ticker": "PYPL",
+    "name": "Venmo",
+    "aliases": [
+     "paypal"
+    ]
+   },
+   {
+    "ticker": "ZM",
+    "name": "Zoom",
+    "aliases": [
+     "zoom video"
+    ]
+   },
+   {
+    "ticker": "ADBE",
+    "name": "Photoshop",
+    "aliases": [
+     "adobe"
+    ]
+   },
+   {
+    "ticker": "XRX",
+    "name": "Xerox",
+    "aliases": []
+   },
+   {
+    "ticker": "FDX",
+    "name": "FedEx",
+    "aliases": [
+     "fed ex",
+     "federal express"
+    ]
+   },
+   {
+    "ticker": "AAPL",
+    "name": "FaceTime",
+    "aliases": [
+     "apple",
+     "airdrop"
+    ]
+   },
+   {
+    "ticker": "KMB",
+    "name": "Kleenex",
+    "aliases": [
+     "kimberly clark",
+     "kimberly-clark"
+    ]
+   },
+   {
+    "ticker": "UL",
+    "name": "Q-tips",
+    "aliases": [
+     "qtips",
+     "q tip",
+     "vaseline",
+     "unilever"
+    ]
+   },
+   {
+    "ticker": "MMM",
+    "name": "Post-it",
+    "aliases": [
+     "post it notes",
+     "scotch tape",
+     "scotch",
+     "3m"
+    ]
+   },
+   {
+    "ticker": "NWL",
+    "name": "Sharpie",
+    "aliases": [
+     "crock pot",
+     "crockpot",
+     "newell",
+     "newell brands"
+    ]
+   },
+   {
+    "ticker": "AXON",
+    "name": "Taser",
+    "aliases": [
+     "axon enterprise"
+    ]
+   },
+   {
+    "ticker": "OTIS",
+    "name": "Escalator",
+    "aliases": [
+     "otis elevator"
+    ]
+   },
+   {
+    "ticker": "CC",
+    "name": "Teflon",
+    "aliases": [
+     "chemours"
+    ]
+   },
+   {
+    "ticker": "KHC",
+    "name": "Jell-O",
+    "aliases": [
+     "jello",
+     "kraft heinz",
+     "kraft"
+    ]
+   },
+   {
+    "ticker": "CLX",
+    "name": "Clorox",
+    "aliases": []
+   },
+   {
+    "ticker": "CRM",
+    "name": "Slack",
+    "aliases": [
+     "salesforce"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "SNAP",
+    "name": "Snapchat",
+    "aliases": [
+     "snap inc"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "META",
+    "name": "Instagram",
+    "aliases": [
+     "facebook",
+     "meta platforms"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "NFLX",
+    "name": "Netflix",
+    "aliases": [
+     "netflix and chill"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "ABNB",
+    "name": "Airbnb",
+    "aliases": [
+     "air bnb"
+    ],
+    "stretch": true
+   }
+  ]
+ },
+ {
+  "id": "mascots",
+  "title": "Famous mascots",
+  "icon": "🦆",
+  "rule": "The company behind a well-known mascot. Type the mascot or the brand.",
+  "no_stock": [
+   "M&M's",
+   "Tony the Tiger",
+   "Keebler Elves",
+   "Michelin Man",
+   "Snap Crackle Pop",
+   "Pringles guy"
+  ],
+  "companies": [
+   {
+    "ticker": "BRK-B",
+    "name": "GEICO",
+    "aliases": [
+     "gecko",
+     "the gecko",
+     "berkshire",
+     "berkshire hathaway",
+     "brk b",
+     "brkb"
+    ]
+   },
+   {
+    "ticker": "PGR",
+    "name": "Progressive",
+    "aliases": [
+     "flo",
+     "flo from progressive"
+    ]
+   },
+   {
+    "ticker": "ALL",
+    "name": "Allstate",
+    "aliases": [
+     "mayhem",
+     "allstate mayhem"
+    ]
+   },
+   {
+    "ticker": "AFL",
+    "name": "Aflac",
+    "aliases": [
+     "aflac duck"
+    ]
+   },
+   {
+    "ticker": "MCD",
+    "name": "McDonald's",
+    "aliases": [
+     "ronald",
+     "ronald mcdonald",
+     "grimace",
+     "hamburglar"
+    ]
+   },
+   {
+    "ticker": "WEN",
+    "name": "Wendy's",
+    "aliases": [
+     "wendy"
+    ]
+   },
+   {
+    "ticker": "YUM",
+    "name": "KFC",
+    "aliases": [
+     "colonel",
+     "colonel sanders",
+     "yum",
+     "yum brands"
+    ]
+   },
+   {
+    "ticker": "JACK",
+    "name": "Jack in the Box",
+    "aliases": [
+     "jack box"
+    ]
+   },
+   {
+    "ticker": "QSR",
+    "name": "Burger King",
+    "aliases": [
+     "restaurant brands"
+    ]
+   },
+   {
+    "ticker": "GIS",
+    "name": "Pillsbury",
+    "aliases": [
+     "doughboy",
+     "pillsbury doughboy",
+     "trix rabbit",
+     "lucky the leprechaun",
+     "lucky charms",
+     "general mills"
+    ]
+   },
+   {
+    "ticker": "HRL",
+    "name": "Planters",
+    "aliases": [
+     "mr peanut",
+     "hormel"
+    ]
+   },
+   {
+    "ticker": "PEP",
+    "name": "Cheetos",
+    "aliases": [
+     "chester cheetah",
+     "cap'n crunch",
+     "quaker man",
+     "pepsico"
+    ]
+   },
+   {
+    "ticker": "KHC",
+    "name": "Kool-Aid",
+    "aliases": [
+     "kool aid man",
+     "wienermobile",
+     "oscar mayer",
+     "kraft heinz",
+     "kraft"
+    ]
+   },
+   {
+    "ticker": "PG",
+    "name": "Mr. Clean",
+    "aliases": [
+     "charmin bears",
+     "old spice guy",
+     "procter and gamble"
+    ]
+   },
+   {
+    "ticker": "ENR",
+    "name": "Energizer",
+    "aliases": [
+     "energizer bunny"
+    ]
+   },
+   {
+    "ticker": "DIS",
+    "name": "Disney",
+    "aliases": [
+     "mickey",
+     "mickey mouse",
+     "walt disney"
+    ]
+   },
+   {
+    "ticker": "DUOL",
+    "name": "Duolingo",
+    "aliases": [
+     "duo",
+     "duo the owl"
+    ]
+   },
+   {
+    "ticker": "BGS",
+    "name": "Green Giant",
+    "aliases": [
+     "jolly green giant",
+     "b and g foods"
+    ]
+   },
+   {
+    "ticker": "DEO",
+    "name": "Captain Morgan",
+    "aliases": [
+     "johnnie walker",
+     "diageo"
+    ]
+   },
+   {
+    "ticker": "BUD",
+    "name": "Budweiser",
+    "aliases": [
+     "clydesdales",
+     "budweiser clydesdales",
+     "spuds mackenzie",
+     "anheuser busch"
+    ]
+   },
+   {
+    "ticker": "TGT",
+    "name": "Target",
+    "aliases": [
+     "bullseye"
+    ]
+   },
+   {
+    "ticker": "CAG",
+    "name": "Chef Boyardee",
+    "aliases": [
+     "boyardee",
+     "conagra"
+    ]
+   },
+   {
+    "ticker": "SJM",
+    "name": "Hostess",
+    "aliases": [
+     "twinkie the kid",
+     "twinkies",
+     "smucker",
+     "smuckers"
+    ]
+   },
+   {
+    "ticker": "FUN",
+    "name": "Six Flags",
+    "aliases": [
+     "mr six",
+     "six flags entertainment",
+     "cedar fair"
+    ]
+   },
+   {
+    "ticker": "MDLZ",
+    "name": "Sour Patch Kids",
+    "aliases": [
+     "mondelez"
+    ],
+    "stretch": true
+   }
+  ]
+ },
+ {
+  "id": "snacks",
+  "title": "Snacks & candy",
+  "icon": "🍫",
+  "rule": "Chips, cookies, candy and other snacks.",
+  "no_stock": [
+   "M&M's",
+   "Snickers",
+   "Skittles",
+   "Pringles",
+   "Cheez-It",
+   "Nutella",
+   "Butterfinger",
+   "Little Debbie",
+   "Lindt"
+  ],
+  "companies": [
+   {
+    "ticker": "HSY",
+    "name": "Hershey",
+    "aliases": [
+     "hersheys",
+     "reese's",
+     "kit kat",
+     "twizzlers",
+     "jolly rancher",
+     "skinnypop"
+    ]
+   },
+   {
+    "ticker": "MDLZ",
+    "name": "Oreo",
+    "aliases": [
+     "mondelez",
+     "chips ahoy",
+     "ritz",
+     "cadbury",
+     "sour patch kids",
+     "swedish fish",
+     "clif bar",
+     "trident"
+    ]
+   },
+   {
+    "ticker": "PEP",
+    "name": "Doritos",
+    "aliases": [
+     "pepsico",
+     "lay's",
+     "cheetos",
+     "tostitos",
+     "fritos",
+     "quaker",
+     "smartfood",
+     "cracker jack"
+    ]
+   },
+   {
+    "ticker": "CPB",
+    "name": "Goldfish",
+    "aliases": [
+     "campbell's",
+     "pepperidge farm",
+     "snyder's",
+     "cape cod",
+     "kettle chips",
+     "pretzel crisps"
+    ]
+   },
+   {
+    "ticker": "SJM",
+    "name": "Twinkies",
+    "aliases": [
+     "hostess",
+     "smucker",
+     "smuckers",
+     "uncrustables",
+     "jif"
+    ]
+   },
+   {
+    "ticker": "GIS",
+    "name": "Nature Valley",
+    "aliases": [
+     "general mills",
+     "chex mix",
+     "bugles",
+     "fruit by the foot"
+    ]
+   },
+   {
+    "ticker": "TR",
+    "name": "Tootsie Roll",
+    "aliases": [
+     "dubble bubble",
+     "tootsie pop",
+     "junior mints",
+     "blow pop"
+    ]
+   },
+   {
+    "ticker": "JJSF",
+    "name": "Superpretzel",
+    "aliases": [
+     "icee",
+     "j&j snack foods",
+     "jj snack foods"
+    ]
+   },
+   {
+    "ticker": "HRL",
+    "name": "Planters",
+    "aliases": [
+     "hormel",
+     "skippy"
+    ]
+   },
+   {
+    "ticker": "CAG",
+    "name": "Slim Jim",
+    "aliases": [
+     "conagra",
+     "orville redenbacher",
+     "act ii"
+    ]
+   },
+   {
+    "ticker": "DNUT",
+    "name": "Krispy Kreme",
+    "aliases": [
+     "krispy kreme doughnuts"
+    ]
+   },
+   {
+    "ticker": "HAIN",
+    "name": "Terra Chips",
+    "aliases": [
+     "terra",
+     "hain celestial",
+     "garden veggie straws",
+     "veggie straws"
+    ]
+   },
+   {
+    "ticker": "KHC",
+    "name": "Lunchables",
+    "aliases": [
+     "kraft heinz",
+     "jell-o",
+     "oscar mayer"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "SMPL",
+    "name": "Quest",
+    "aliases": [
+     "quest bars",
+     "quest bar",
+     "atkins",
+     "simply good foods"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "BRBR",
+    "name": "Premier Protein",
+    "aliases": [
+     "bellring",
+     "bellring brands"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "POST",
+    "name": "Pebbles",
+    "aliases": [
+     "post",
+     "post holdings",
+     "fruity pebbles"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "RMCF",
+    "name": "Rocky Mountain Chocolate",
+    "aliases": [
+     "rocky mountain",
+     "rocky mountain chocolate factory"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "BGS",
+    "name": "Crunchmaster (B&G Foods)",
+    "aliases": [
+     "b&g foods",
+     "bg foods",
+     "crunchmaster",
+     "snackwell"
+    ],
+    "stretch": true
+   }
+  ]
+ },
+ {
+  "id": "drinks",
+  "title": "Things to drink",
+  "icon": "🥤",
+  "rule": "Soda, energy drinks, water, beer and spirits.",
+  "no_stock": [
+   "Red Bull",
+   "Heineken",
+   "Prime"
+  ],
+  "companies": [
+   {
+    "ticker": "KO",
+    "name": "Coca-Cola",
+    "aliases": [
+     "coke",
+     "sprite",
+     "fanta",
+     "dasani",
+     "powerade",
+     "topo chico",
+     "fairlife",
+     "smartwater",
+     "vitaminwater"
+    ]
+   },
+   {
+    "ticker": "PEP",
+    "name": "Pepsi",
+    "aliases": [
+     "pepsico",
+     "mountain dew",
+     "mtn dew",
+     "gatorade",
+     "aquafina",
+     "bubly",
+     "poppi",
+     "starry"
+    ]
+   },
+   {
+    "ticker": "KDP",
+    "name": "Dr Pepper",
+    "aliases": [
+     "keurig dr pepper",
+     "7up",
+     "canada dry",
+     "snapple",
+     "a&w",
+     "keurig",
+     "ghost"
+    ]
+   },
+   {
+    "ticker": "MNST",
+    "name": "Monster",
+    "aliases": [
+     "monster energy",
+     "bang",
+     "reign"
+    ]
+   },
+   {
+    "ticker": "CELH",
+    "name": "Celsius",
+    "aliases": [
+     "alani nu"
+    ]
+   },
+   {
+    "ticker": "FIZZ",
+    "name": "LaCroix",
+    "aliases": [
+     "la croix",
+     "shasta",
+     "faygo",
+     "national beverage"
+    ]
+   },
+   {
+    "ticker": "COCO",
+    "name": "Vita Coco",
+    "aliases": []
+   },
+   {
+    "ticker": "ZVIA",
+    "name": "Zevia",
+    "aliases": []
+   },
+   {
+    "ticker": "OTLY",
+    "name": "Oatly",
+    "aliases": []
+   },
+   {
+    "ticker": "BUD",
+    "name": "Budweiser",
+    "aliases": [
+     "bud light",
+     "michelob ultra",
+     "stella artois",
+     "stella",
+     "busch",
+     "natty light",
+     "anheuser busch"
+    ]
+   },
+   {
+    "ticker": "TAP",
+    "name": "Coors",
+    "aliases": [
+     "coors light",
+     "molson coors",
+     "miller lite",
+     "blue moon"
+    ]
+   },
+   {
+    "ticker": "STZ",
+    "name": "Modelo",
+    "aliases": [
+     "corona",
+     "pacifico",
+     "constellation brands"
+    ]
+   },
+   {
+    "ticker": "SAM",
+    "name": "Sam Adams",
+    "aliases": [
+     "samuel adams",
+     "boston beer",
+     "truly",
+     "twisted tea",
+     "angry orchard"
+    ]
+   },
+   {
+    "ticker": "DEO",
+    "name": "Guinness",
+    "aliases": [
+     "diageo",
+     "smirnoff",
+     "don julio",
+     "casamigos",
+     "crown royal",
+     "johnnie walker",
+     "captain morgan"
+    ]
+   },
+   {
+    "ticker": "BF-B",
+    "name": "Jack Daniel's",
+    "aliases": [
+     "jack daniels",
+     "brown forman",
+     "brown-forman",
+     "woodford reserve",
+     "bf b",
+     "bfb"
+    ]
+   },
+   {
+    "ticker": "PRMB",
+    "name": "Poland Spring",
+    "aliases": [
+     "primo brands",
+     "primo",
+     "deer park",
+     "ozarka"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "SBUX",
+    "name": "Starbucks",
+    "aliases": [
+     "frappuccino"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "KOF",
+    "name": "FEMSA (Coca-Cola bottler)",
+    "aliases": [
+     "femsa"
+    ]
+   },
+   {
+    "ticker": "CCEP",
+    "name": "Europacific (Coca-Cola bottler)",
+    "aliases": [
+     "ccep",
+     "europacific"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "AKO-B",
+    "name": "Andina (Coca-Cola bottler)",
+    "aliases": [
+     "andina",
+     "embotelladora andina",
+     "ako b"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "ABEV",
+    "name": "Ambev (Brahma & Skol)",
+    "aliases": [
+     "ambev",
+     "brahma",
+     "skol",
+     "antarctica"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "CCU",
+    "name": "Cervecerias Unidas (CCU)",
+    "aliases": [
+     "ccu",
+     "cristal",
+     "escudo"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "WVVI",
+    "name": "Willamette Valley Vineyards",
+    "aliases": [
+     "willamette",
+     "willamette valley"
+    ],
+    "stretch": true
+   }
+  ]
+ },
+ {
+  "id": "streaming",
+  "title": "Streaming, TV & music",
+  "icon": "📺",
+  "rule": "Streaming services, TV networks and music.",
+  "no_stock": [
+   "Universal Music"
+  ],
+  "companies": [
+   {
+    "ticker": "NFLX",
+    "name": "Netflix",
+    "aliases": []
+   },
+   {
+    "ticker": "DIS",
+    "name": "Disney+",
+    "aliases": [
+     "disney plus",
+     "hulu",
+     "espn",
+     "espn plus",
+     "walt disney"
+    ]
+   },
+   {
+    "ticker": "CMCSA",
+    "name": "Peacock",
+    "aliases": [
+     "nbc",
+     "xfinity",
+     "comcast",
+     "nbcuniversal"
+    ]
+   },
+   {
+    "ticker": "SPOT",
+    "name": "Spotify",
+    "aliases": []
+   },
+   {
+    "ticker": "SIRI",
+    "name": "SiriusXM",
+    "aliases": [
+     "sirius xm",
+     "sirius",
+     "pandora"
+    ]
+   },
+   {
+    "ticker": "FUBO",
+    "name": "Fubo",
+    "aliases": [
+     "fubotv"
+    ]
+   },
+   {
+    "ticker": "AMCX",
+    "name": "AMC Networks",
+    "aliases": [
+     "amc",
+     "amc plus",
+     "amc global media"
+    ]
+   },
+   {
+    "ticker": "FOXA",
+    "name": "Fox",
+    "aliases": [
+     "tubi",
+     "fox news",
+     "fox corporation",
+     "fox sports"
+    ]
+   },
+   {
+    "ticker": "WMG",
+    "name": "Warner Music",
+    "aliases": [
+     "warner music group"
+    ]
+   },
+   {
+    "ticker": "IHRT",
+    "name": "iHeartRadio",
+    "aliases": [
+     "iheart",
+     "iheartmedia"
+    ]
+   },
+   {
+    "ticker": "CURI",
+    "name": "CuriosityStream",
+    "aliases": [
+     "curiosity stream"
+    ]
+   },
+   {
+    "ticker": "GAIA",
+    "name": "Gaia",
+    "aliases": []
+   },
+   {
+    "ticker": "GOOGL",
+    "name": "YouTube",
+    "aliases": [
+     "google",
+     "alphabet",
+     "youtube tv"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "AMZN",
+    "name": "Prime Video",
+    "aliases": [
+     "amazon",
+     "amazon prime"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "AAPL",
+    "name": "Apple TV",
+    "aliases": [
+     "apple",
+     "apple music",
+     "apple tv plus"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "TME",
+    "name": "Tencent Music",
+    "aliases": [
+     "tencent",
+     "qq music"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "NXST",
+    "name": "The CW",
+    "aliases": [
+     "nexstar",
+     "cw network"
+    ],
+    "stretch": true
+   }
+  ]
+ },
+ {
+  "id": "ai",
+  "title": "Things powering AI",
+  "icon": "🤖",
+  "rule": "A company making the chips, cloud, power or software behind AI.",
+  "no_stock": [
+   "OpenAI",
+   "ChatGPT",
+   "Anthropic",
+   "xAI"
+  ],
+  "companies": [
+   {
+    "ticker": "NVDA",
+    "name": "Nvidia",
+    "aliases": []
+   },
+   {
+    "ticker": "MSFT",
+    "name": "Microsoft",
+    "aliases": [
+     "copilot",
+     "azure"
+    ]
+   },
+   {
+    "ticker": "GOOGL",
+    "name": "Google",
+    "aliases": [
+     "alphabet",
+     "gemini",
+     "deepmind"
+    ]
+   },
+   {
+    "ticker": "META",
+    "name": "Meta",
+    "aliases": [
+     "facebook",
+     "llama",
+     "meta platforms"
+    ]
+   },
+   {
+    "ticker": "AMZN",
+    "name": "Amazon",
+    "aliases": [
+     "aws",
+     "amazon web services"
+    ]
+   },
+   {
+    "ticker": "AMD",
+    "name": "AMD",
+    "aliases": [
+     "advanced micro devices"
+    ]
+   },
+   {
+    "ticker": "AVGO",
+    "name": "Broadcom",
+    "aliases": []
+   },
+   {
+    "ticker": "TSM",
+    "name": "TSMC",
+    "aliases": [
+     "taiwan semiconductor"
+    ]
+   },
+   {
+    "ticker": "ORCL",
+    "name": "Oracle",
+    "aliases": []
+   },
+   {
+    "ticker": "PLTR",
+    "name": "Palantir",
+    "aliases": []
+   },
+   {
+    "ticker": "SMCI",
+    "name": "Super Micro",
+    "aliases": [
+     "supermicro",
+     "super micro computer"
+    ]
+   },
+   {
+    "ticker": "ARM",
+    "name": "Arm",
+    "aliases": [
+     "arm holdings"
+    ]
+   },
+   {
+    "ticker": "MU",
+    "name": "Micron",
+    "aliases": []
+   },
+   {
+    "ticker": "ASML",
+    "name": "ASML",
+    "aliases": []
+   },
+   {
+    "ticker": "VRT",
+    "name": "Vertiv",
+    "aliases": []
+   },
+   {
+    "ticker": "DELL",
+    "name": "Dell",
+    "aliases": [
+     "dell technologies"
+    ]
+   },
+   {
+    "ticker": "ANET",
+    "name": "Arista",
+    "aliases": [
+     "arista networks"
+    ]
+   },
+   {
+    "ticker": "MRVL",
+    "name": "Marvell",
+    "aliases": []
+   },
+   {
+    "ticker": "AI",
+    "name": "C3.ai",
+    "aliases": [
+     "c3",
+     "c3 ai"
+    ]
+   },
+   {
+    "ticker": "SOUN",
+    "name": "SoundHound",
+    "aliases": [
+     "soundhound ai"
+    ]
+   },
+   {
+    "ticker": "CEG",
+    "name": "Constellation Energy",
+    "aliases": [
+     "constellation"
+    ]
+   },
+   {
+    "ticker": "VST",
+    "name": "Vistra",
+    "aliases": []
+   },
+   {
+    "ticker": "NBIS",
+    "name": "Nebius",
+    "aliases": [],
+    "relisted": true
+   },
+   {
+    "ticker": "CRWV",
+    "name": "CoreWeave",
+    "aliases": [
+     "core weave"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "INTC",
+    "name": "Intel",
+    "aliases": [],
+    "stretch": true
+   },
+   {
+    "ticker": "CRM",
+    "name": "Salesforce",
+    "aliases": [
+     "agentforce"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "ADBE",
+    "name": "Adobe",
+    "aliases": [
+     "firefly"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "IBM",
+    "name": "IBM",
+    "aliases": [
+     "watsonx",
+     "watson"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "APP",
+    "name": "AppLovin",
+    "aliases": [
+     "app lovin"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "BBAI",
+    "name": "BigBear.ai",
+    "aliases": [
+     "big bear ai",
+     "bigbear"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "VERI",
+    "name": "Veritone",
+    "aliases": [],
+    "stretch": true
+   },
+   {
+    "ticker": "AMBA",
+    "name": "Ambarella",
+    "aliases": [],
+    "stretch": true
+   },
+   {
+    "ticker": "CEVA",
+    "name": "Ceva",
+    "aliases": [],
+    "stretch": true
+   },
+   {
+    "ticker": "CIEN",
+    "name": "Ciena",
+    "aliases": [],
+    "stretch": true
+   },
+   {
+    "ticker": "BE",
+    "name": "Bloom Energy",
+    "aliases": [
+     "bloom"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "SNOW",
+    "name": "Snowflake",
+    "aliases": []
+   },
+   {
+    "ticker": "ESTC",
+    "name": "Elastic",
+    "aliases": [
+     "elasticsearch"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "CRNC",
+    "name": "Cerence",
+    "aliases": [
+     "cerence ai"
+    ],
+    "stretch": true
+   }
+  ]
+ },
+ {
+  "id": "ballpark",
+  "title": "Brands at the ballpark",
+  "icon": "⚾",
+  "rule": "Sold, worn, sponsoring or on TV at a baseball game. Stadium names count.",
+  "no_stock": [
+   "Fanatics",
+   "New Era",
+   "Wrigley"
+  ],
+  "companies": [
+   {
+    "ticker": "BUD",
+    "name": "Budweiser",
+    "aliases": [
+     "bud light",
+     "michelob ultra",
+     "busch stadium",
+     "anheuser busch"
+    ]
+   },
+   {
+    "ticker": "TAP",
+    "name": "Coors",
+    "aliases": [
+     "coors field",
+     "miller lite",
+     "molson coors"
+    ]
+   },
+   {
+    "ticker": "STZ",
+    "name": "Modelo",
+    "aliases": [
+     "corona",
+     "constellation brands"
+    ]
+   },
+   {
+    "ticker": "KO",
+    "name": "Coca-Cola",
+    "aliases": [
+     "coke"
+    ]
+   },
+   {
+    "ticker": "PEP",
+    "name": "Pepsi",
+    "aliases": [
+     "pepsico",
+     "cracker jack",
+     "gatorade"
+    ]
+   },
+   {
+    "ticker": "TSN",
+    "name": "Ball Park Franks",
+    "aliases": [
+     "ball park",
+     "tyson"
+    ]
+   },
+   {
+    "ticker": "KHC",
+    "name": "Oscar Mayer",
+    "aliases": [
+     "heinz",
+     "kraft heinz"
+    ]
+   },
+   {
+    "ticker": "MKC",
+    "name": "French's",
+    "aliases": [
+     "frenchs mustard",
+     "mccormick"
+    ]
+   },
+   {
+    "ticker": "CAG",
+    "name": "Hebrew National",
+    "aliases": [
+     "conagra",
+     "david seeds"
+    ]
+   },
+   {
+    "ticker": "JJSF",
+    "name": "ICEE",
+    "aliases": [
+     "j&j snack foods",
+     "jj snack foods",
+     "superpretzel"
+    ]
+   },
+   {
+    "ticker": "NKE",
+    "name": "Nike",
+    "aliases": []
+   },
+   {
+    "ticker": "AS",
+    "name": "Wilson",
+    "aliases": [
+     "louisville slugger",
+     "amer sports"
+    ]
+   },
+   {
+    "ticker": "LYV",
+    "name": "Ticketmaster",
+    "aliases": [
+     "live nation"
+    ]
+   },
+   {
+    "ticker": "FOXA",
+    "name": "Fox",
+    "aliases": [
+     "fox sports"
+    ]
+   },
+   {
+    "ticker": "DIS",
+    "name": "ESPN",
+    "aliases": [
+     "disney",
+     "walt disney"
+    ]
+   },
+   {
+    "ticker": "TMUS",
+    "name": "T-Mobile Park",
+    "aliases": [
+     "t-mobile",
+     "tmobile"
+    ]
+   },
+   {
+    "ticker": "C",
+    "name": "Citi Field",
+    "aliases": [
+     "citi",
+     "citigroup",
+     "citibank"
+    ]
+   },
+   {
+    "ticker": "TFC",
+    "name": "Truist Park",
+    "aliases": [
+     "truist"
+    ]
+   },
+   {
+    "ticker": "PNC",
+    "name": "PNC Park",
+    "aliases": [
+     "pnc bank"
+    ]
+   },
+   {
+    "ticker": "JPM",
+    "name": "Chase Field",
+    "aliases": [
+     "chase",
+     "jpmorgan",
+     "jpmorgan chase"
+    ]
+   },
+   {
+    "ticker": "PGR",
+    "name": "Progressive Field",
+    "aliases": [
+     "progressive"
+    ]
+   },
+   {
+    "ticker": "GL",
+    "name": "Globe Life Field",
+    "aliases": [
+     "globe life"
+    ]
+   },
+   {
+    "ticker": "ORCL",
+    "name": "Oracle Park",
+    "aliases": [
+     "oracle"
+    ]
+   },
+   {
+    "ticker": "TGT",
+    "name": "Target Field",
+    "aliases": [
+     "target"
+    ]
+   },
+   {
+    "ticker": "CFG",
+    "name": "Citizens Bank Park",
+    "aliases": [
+     "citizens bank",
+     "citizens financial"
+    ]
+   },
+   {
+    "ticker": "RCI",
+    "name": "Rogers Centre",
+    "aliases": [
+     "rogers",
+     "rogers communications"
+    ]
+   },
+   {
+    "ticker": "AFG",
+    "name": "Great American Ball Park",
+    "aliases": [
+     "american financial group",
+     "great american"
+    ]
+   },
+   {
+    "ticker": "LDI",
+    "name": "loanDepot Park",
+    "aliases": [
+     "loan depot",
+     "loandepot"
+    ]
+   },
+   {
+    "ticker": "NFLX",
+    "name": "Netflix",
+    "aliases": [],
+    "stretch": true
+   },
+   {
+    "ticker": "CMCSA",
+    "name": "NBC",
+    "aliases": [
+     "comcast",
+     "nbcuniversal"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "WOOF",
+    "name": "Petco Park",
+    "aliases": [
+     "petco"
+    ],
+    "stretch": true
+   }
+  ]
+ },
+ {
+  "id": "named-after",
+  "title": "Named after a real person",
+  "icon": "👤",
+  "rule": "The company or brand is named after a real person.",
+  "no_stock": [],
+  "companies": [
+   {
+    "ticker": "F",
+    "name": "Ford",
+    "aliases": [
+     "ford motor",
+     "lincoln"
+    ]
+   },
+   {
+    "ticker": "GM",
+    "name": "Chevrolet",
+    "aliases": [
+     "chevy",
+     "general motors",
+     "cadillac"
+    ]
+   },
+   {
+    "ticker": "STLA",
+    "name": "Dodge",
+    "aliases": [
+     "chrysler",
+     "stellantis"
+    ]
+   },
+   {
+    "ticker": "TSLA",
+    "name": "Tesla",
+    "aliases": []
+   },
+   {
+    "ticker": "RACE",
+    "name": "Ferrari",
+    "aliases": []
+   },
+   {
+    "ticker": "HMC",
+    "name": "Honda",
+    "aliases": [
+     "honda motor"
+    ]
+   },
+   {
+    "ticker": "HOG",
+    "name": "Harley-Davidson",
+    "aliases": [
+     "harley",
+     "harley davidson"
+    ]
+   },
+   {
+    "ticker": "DIS",
+    "name": "Disney",
+    "aliases": [
+     "walt disney"
+    ]
+   },
+   {
+    "ticker": "MCD",
+    "name": "McDonald's",
+    "aliases": []
+   },
+   {
+    "ticker": "WEN",
+    "name": "Wendy's",
+    "aliases": []
+   },
+   {
+    "ticker": "PZZA",
+    "name": "Papa John's",
+    "aliases": [
+     "papa john"
+    ]
+   },
+   {
+    "ticker": "HSY",
+    "name": "Hershey",
+    "aliases": [
+     "hersheys"
+    ]
+   },
+   {
+    "ticker": "CPB",
+    "name": "Campbell's",
+    "aliases": [
+     "campbell soup"
+    ]
+   },
+   {
+    "ticker": "KHC",
+    "name": "Heinz",
+    "aliases": [
+     "kraft heinz",
+     "kraft",
+     "oscar mayer"
+    ]
+   },
+   {
+    "ticker": "MKC",
+    "name": "McCormick",
+    "aliases": []
+   },
+   {
+    "ticker": "TSN",
+    "name": "Tyson",
+    "aliases": [
+     "tyson foods"
+    ]
+   },
+   {
+    "ticker": "DELL",
+    "name": "Dell",
+    "aliases": [
+     "dell technologies"
+    ]
+   },
+   {
+    "ticker": "HPQ",
+    "name": "HP",
+    "aliases": [
+     "hewlett packard",
+     "hewlett-packard",
+     "hp inc"
+    ]
+   },
+   {
+    "ticker": "BA",
+    "name": "Boeing",
+    "aliases": []
+   },
+   {
+    "ticker": "JPM",
+    "name": "JPMorgan",
+    "aliases": [
+     "jp morgan",
+     "jpmorgan chase",
+     "chase"
+    ]
+   },
+   {
+    "ticker": "WFC",
+    "name": "Wells Fargo",
+    "aliases": []
+   },
+   {
+    "ticker": "GS",
+    "name": "Goldman Sachs",
+    "aliases": [
+     "goldman"
+    ]
+   },
+   {
+    "ticker": "SCHW",
+    "name": "Charles Schwab",
+    "aliases": [
+     "schwab"
+    ]
+   },
+   {
+    "ticker": "LEVI",
+    "name": "Levi's",
+    "aliases": [
+     "levi strauss",
+     "levi"
+    ]
+   },
+   {
+    "ticker": "RL",
+    "name": "Ralph Lauren",
+    "aliases": [
+     "polo",
+     "polo ralph lauren"
+    ]
+   },
+   {
+    "ticker": "PVH",
+    "name": "Calvin Klein",
+    "aliases": [
+     "tommy hilfiger",
+     "pvh"
+    ]
+   },
+   {
+    "ticker": "CPRI",
+    "name": "Michael Kors",
+    "aliases": [
+     "versace",
+     "jimmy choo",
+     "capri holdings",
+     "capri"
+    ]
+   },
+   {
+    "ticker": "TPR",
+    "name": "Kate Spade",
+    "aliases": [
+     "coach",
+     "tapestry"
+    ]
+   },
+   {
+    "ticker": "SHOO",
+    "name": "Steve Madden",
+    "aliases": [
+     "steven madden",
+     "madden"
+    ]
+   },
+   {
+    "ticker": "LOW",
+    "name": "Lowe's",
+    "aliases": [
+     "lowes"
+    ]
+   },
+   {
+    "ticker": "KR",
+    "name": "Kroger",
+    "aliases": []
+   },
+   {
+    "ticker": "M",
+    "name": "Macy's",
+    "aliases": []
+   },
+   {
+    "ticker": "DKS",
+    "name": "Dick's Sporting Goods",
+    "aliases": [
+     "dicks"
+    ]
+   },
+   {
+    "ticker": "LLY",
+    "name": "Eli Lilly",
+    "aliases": [
+     "lilly"
+    ]
+   },
+   {
+    "ticker": "PFE",
+    "name": "Pfizer",
+    "aliases": []
+   },
+   {
+    "ticker": "JNJ",
+    "name": "Johnson & Johnson",
+    "aliases": [
+     "j and j"
+    ]
+   },
+   {
+    "ticker": "HLT",
+    "name": "Hilton",
+    "aliases": []
+   },
+   {
+    "ticker": "MAR",
+    "name": "Marriott",
+    "aliases": []
+   },
+   {
+    "ticker": "DE",
+    "name": "John Deere",
+    "aliases": [
+     "deere"
+    ]
+   },
+   {
+    "ticker": "GT",
+    "name": "Goodyear",
+    "aliases": [
+     "goodyear tire"
+    ]
+   },
+   {
+    "ticker": "WMT",
+    "name": "Walmart",
+    "aliases": [
+     "wal-mart"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "HAS",
+    "name": "Hasbro",
+    "aliases": [],
+    "stretch": true
+   },
+   {
+    "ticker": "MAT",
+    "name": "Mattel",
+    "aliases": [],
+    "stretch": true
+   },
+   {
+    "ticker": "KDP",
+    "name": "Dr Pepper",
+    "aliases": [
+     "keurig dr pepper"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "TM",
+    "name": "Toyota",
+    "aliases": [
+     "toyota motor"
+    ],
+    "stretch": true
+   }
+  ]
+ },
+ {
+  "id": "road-trip",
+  "title": "Road trip stops",
+  "icon": "🚗",
+  "rule": "Where you fuel up, eat, sleep or fix the car on a drive.",
+  "no_stock": [
+   "Buc-ee's",
+   "Wawa",
+   "Sheetz",
+   "QuikTrip",
+   "Love's",
+   "7-Eleven",
+   "Circle K"
+  ],
+  "companies": [
+   {
+    "ticker": "XOM",
+    "name": "Exxon",
+    "aliases": [
+     "exxonmobil",
+     "exxon mobil",
+     "mobil"
+    ]
+   },
+   {
+    "ticker": "CVX",
+    "name": "Chevron",
+    "aliases": [
+     "texaco"
+    ]
+   },
+   {
+    "ticker": "SHEL",
+    "name": "Shell",
+    "aliases": [
+     "shell oil"
+    ]
+   },
+   {
+    "ticker": "BP",
+    "name": "BP",
+    "aliases": [
+     "amoco",
+     "british petroleum",
+     "travelcenters of america",
+     "ta travel centers"
+    ]
+   },
+   {
+    "ticker": "PSX",
+    "name": "Phillips 66",
+    "aliases": [
+     "76",
+     "conoco",
+     "phillips"
+    ]
+   },
+   {
+    "ticker": "MPC",
+    "name": "Marathon Petroleum",
+    "aliases": [
+     "marathon",
+     "arco"
+    ]
+   },
+   {
+    "ticker": "VLO",
+    "name": "Valero",
+    "aliases": []
+   },
+   {
+    "ticker": "MUSA",
+    "name": "Murphy USA",
+    "aliases": [
+     "murphy"
+    ]
+   },
+   {
+    "ticker": "CASY",
+    "name": "Casey's",
+    "aliases": [
+     "caseys general store"
+    ]
+   },
+   {
+    "ticker": "SUN",
+    "name": "Sunoco",
+    "aliases": []
+   },
+   {
+    "ticker": "BRK-B",
+    "name": "Pilot Flying J",
+    "aliases": [
+     "pilot",
+     "flying j",
+     "berkshire",
+     "berkshire hathaway",
+     "brk b",
+     "brkb"
+    ]
+   },
+   {
+    "ticker": "CBRL",
+    "name": "Cracker Barrel",
+    "aliases": []
+   },
+   {
+    "ticker": "MCD",
+    "name": "McDonald's",
+    "aliases": []
+   },
+   {
+    "ticker": "SBUX",
+    "name": "Starbucks",
+    "aliases": []
+   },
+   {
+    "ticker": "QSR",
+    "name": "Burger King",
+    "aliases": [
+     "popeyes",
+     "tim hortons",
+     "restaurant brands"
+    ]
+   },
+   {
+    "ticker": "YUM",
+    "name": "Taco Bell",
+    "aliases": [
+     "kfc",
+     "pizza hut",
+     "yum",
+     "yum brands"
+    ]
+   },
+   {
+    "ticker": "MAR",
+    "name": "Marriott",
+    "aliases": [
+     "courtyard",
+     "fairfield inn"
+    ]
+   },
+   {
+    "ticker": "HLT",
+    "name": "Hilton",
+    "aliases": [
+     "hampton inn",
+     "hampton",
+     "doubletree"
+    ]
+   },
+   {
+    "ticker": "CHH",
+    "name": "Choice Hotels",
+    "aliases": [
+     "comfort inn",
+     "econo lodge",
+     "quality inn"
+    ]
+   },
+   {
+    "ticker": "WH",
+    "name": "Wyndham",
+    "aliases": [
+     "days inn",
+     "super 8",
+     "la quinta",
+     "ramada"
+    ]
+   },
+   {
+    "ticker": "HTZ",
+    "name": "Hertz",
+    "aliases": [],
+    "relisted": true
+   },
+   {
+    "ticker": "CAR",
+    "name": "Avis",
+    "aliases": [
+     "avis budget",
+     "budget"
+    ]
+   },
+   {
+    "ticker": "AZO",
+    "name": "AutoZone",
+    "aliases": [
+     "auto zone"
+    ]
+   },
+   {
+    "ticker": "ORLY",
+    "name": "O'Reilly",
+    "aliases": [
+     "oreilly auto parts",
+     "o reilly"
+    ]
+   },
+   {
+    "ticker": "VVV",
+    "name": "Valvoline",
+    "aliases": []
+   },
+   {
+    "ticker": "SPOT",
+    "name": "Spotify",
+    "aliases": [],
+    "stretch": true
+   },
+   {
+    "ticker": "SIRI",
+    "name": "SiriusXM",
+    "aliases": [
+     "sirius xm",
+     "sirius"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "GOOGL",
+    "name": "Google Maps",
+    "aliases": [
+     "google",
+     "waze"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "ARKO",
+    "name": "Arko",
+    "aliases": [
+     "gpm",
+     "gpm investments"
+    ],
+    "stretch": true
+   },
+   {
+    "ticker": "MNST",
+    "name": "Monster",
+    "aliases": [
+     "monster energy"
+    ],
+    "stretch": true
    }
   ]
  }
