@@ -1,5 +1,6 @@
 // Plays Hindsight Rush end to end in headless Chrome and checks scoring, name
-// matching, the end screen and layout. Prints one PASS/FAIL/WARN line per check
+// matching, the end screen and layout (no sideways scroll on phones; the play
+// screen fits phones upright, on their side and with the keyboard up, tablets and laptops). Prints one PASS/FAIL/WARN line per check
 // and a final "FAILS n of m" line; exits 1 if anything failed.
 //
 // Usage, from the repo root after `make`:
@@ -158,6 +159,10 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   await p.click('#go');
   for(const n of await p.evaluate(`RAW[(${daySet})().set[0]].items.slice(0,6).map(i=>i[1])`)){await p.fill('#q',n);await p.press('#q','Enter')}
   await chk('mid-round');await p.screenshot({path:`${SHOTS}/round_${w}.png`});
+  // Price line on each guess, typed back to back: only the newest row still traces, older ones are finished.
+  const sp=await p.$$eval('#chips .row',r=>r.map(x=>[!!x.querySelector('svg.spark polyline'),x.classList.contains('tr')]));
+  ok(`${w}px every guess draws a price line`,sp.length>0&&sp.every(x=>x[0]),JSON.stringify(sp));
+  ok(`${w}px fast typing: one trace at a time`,sp.length>0&&sp[0][1]&&sp.slice(1).every(x=>!x[1]),JSON.stringify(sp));
   await p.clock.fastForward(31000);await p.waitForSelector('#nx');
   await chk('round end');await p.screenshot({path:`${SHOTS}/board_${w}.png`});
   for(let r=0;r<4;r++){await p.click('#nx');await p.clock.fastForward(31000);await p.waitForSelector('#nx')}
@@ -166,6 +171,23 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   await chk('end');await p.screenshot({path:`${SHOTS}/end_${w}.png`,fullPage:true});
   await c.close();
  }
+ // Fit: on the play screen the timer and the input are both on screen without scrolling,
+ // on a phone (upright, on its side, and with the keyboard up), a tablet and a laptop.
+ for(const [w,h,tag] of [[390,844,'phone'],[390,480,'phone with keyboard'],[844,390,'phone on its side'],[768,1024,'tablet'],[1366,768,'laptop']]){
+  const c=await b.newContext({viewport:{width:w,height:h}});const p=await c.newPage();
+  await p.clock.install();await p.goto(URL);await p.click('#go');await p.waitForSelector('#q');
+  const f=await p.evaluate(()=>{const t=document.getElementById('secs').getBoundingClientRect(),q=document.getElementById('q').getBoundingClientRect();
+   return {timerTop:Math.round(t.top),inputBottom:Math.round(q.bottom),h:innerHeight,sw:document.documentElement.scrollWidth,w:innerWidth}});
+  ok(`${w}x${h} ${tag}: timer and input both in view`,f.timerTop>=0&&f.inputBottom<=f.h&&f.sw<=f.w,JSON.stringify(f));
+  await p.screenshot({path:`${SHOTS}/fit_${w}x${h}.png`});await c.close();
+ }
+ // Reduced motion: lines and amounts show finished at once, with no trace.
+ {const c=await b.newContext({viewport:{width:375,height:800},reducedMotion:'reduce'});const p=await c.newPage();
+  await p.goto(URL);await p.click('#go');
+  for(const n of await p.evaluate(`RAW[(${daySet})().set[0]].items.slice(0,3).map(i=>i[1])`)){await p.fill('#q',n);await p.press('#q','Enter')}
+  const st=await p.$$eval('#chips .row',r=>r.map(x=>[getComputedStyle(x.querySelector('svg.spark')).clipPath,getComputedStyle(x.querySelector('em')).opacity]));
+  ok('reduced motion: price lines and amounts shown finished',st.length>0&&st.every(([cp,o])=>cp==='none'&&o==='1'),JSON.stringify(st));
+  await c.close()}
  await b.close();
  const fails=res.filter(r=>r[0]==='FAIL').length,warns=res.filter(r=>r[0]==='WARN').length;
  console.log(`FAILS ${fails} of ${res.length} checks, ${warns} warnings. Screenshots in ${SHOTS}`);

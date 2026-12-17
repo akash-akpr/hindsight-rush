@@ -17,7 +17,8 @@ doesn't count (for example, it wasn't public yet). A company with no data for
 any period is dropped.
 
 Output:
-  {"periods": [...], "prompts": [{"id", "q", "icon", "rule", "no_stock", "items"}]}
+  {"periods": [...], "prompts": [{"id", "q", "icon", "rule", "no_stock", "items"}],
+   "paths": {ticker: {period_id: [lo, hi, shape]}}}
   item = [ticker, name, aliases, {period_id: [return, leverage]}, stretch (0/1), first trading day,
           relisted (0/1)]
   relisted marks a ticker whose price history starts after the company was
@@ -29,11 +30,19 @@ Output:
   no_stock entries are display-cased brand names, passed through as written
   (trimmed, duplicates by normalised form dropped); the page normalises them
   for matching.
+  paths hold each ticker's price line over each period, for the chart drawn on
+  a guess. A path is PATH_N points from the close just before the period to its
+  last trading day, as adjusted close / starting adjusted close. lo and hi are
+  the lowest and highest of those ratios; shape has one character per point,
+  its index in PATH_ABC giving the level between lo (0) and hi (63). Each
+  ticker is stored once, however many categories list it.
 """
 import json, datetime, pathlib, re, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEV_CUTS = (0.40, 0.75)  # quantiles of dollar volume for the 2x and 1x tiers
+PATH_N = 32  # points per price path
+PATH_ABC = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_"  # 64 levels
 
 
 def norm(s):
@@ -79,6 +88,25 @@ def period_stats(d, start, end):
     return adj[inside[-1]] / adj[before[-1]] - 1, dollar_vol
 
 
+def period_path(d, start, end):
+    """Downsampled price line for one period: [lo, hi, shape] (see the module docstring)."""
+    days, adj = d[0], d[1]
+    idx = [i for i, x in enumerate(days) if x < start][-1:] + [i for i, x in enumerate(days) if start <= x <= end]
+    vals, last = [], None
+    for i in idx:  # carry the last price over gaps
+        last = adj[i] if adj[i] is not None else last
+        if last is not None:
+            vals.append(last)
+    if len(vals) < 2:
+        return None
+    pick = [vals[round(k * (len(vals) - 1) / (PATH_N - 1))] for k in range(PATH_N)]
+    r = [v / pick[0] for v in pick]
+    lo, hi = min(r), max(r)
+    span = hi - lo or 1
+    shape = "".join(PATH_ABC[round((v - lo) / span * 63)] for v in r)
+    return [round(lo, 3), round(hi, 3), shape]
+
+
 def main():
     cats = json.loads((ROOT / "config/categories.json").read_text())
     periods = json.loads((ROOT / "config/periods.json").read_text())
@@ -89,7 +117,7 @@ def main():
     # `relisted` marks history that starts after the company was first public.
     listed = {c["ticker"]: c["listed"] for cat in cats for c in cat["companies"] if c.get("listed")}
     relisted = {c["ticker"] for cat in cats for c in cat["companies"] if c.get("relisted")}
-    stats, first_day = {}, {}  # ticker -> {period: (ret, dv)}, ticker -> first trading day
+    stats, first_day, paths = {}, {}, {}  # ticker -> {period: (ret, dv)}, first trading day, {period: path}
     for t in tickers:
         d = load(t)
         st = {}
@@ -101,6 +129,9 @@ def main():
                 s = period_stats(d, p["start"], p["end"])
                 if s:
                     st[p["id"]] = s
+                    pth = period_path(d, p["start"], p["end"])
+                    if pth:
+                        paths.setdefault(t, {})[p["id"]] = pth
         if not st:
             print("no data:", t)
         stats[t] = st
@@ -120,7 +151,7 @@ def main():
                  for c in cat["companies"] if out_stats[c["ticker"]]]
         out.append({"id": cat["id"], "q": cat["title"], "icon": cat["icon"], "rule": cat.get("rule", ""),
                     "no_stock": no_stock(cat), "items": items})
-    (ROOT / "data/prompts.json").write_text(json.dumps({"periods": periods, "prompts": out}, ensure_ascii=False, separators=(",", ":")))
+    (ROOT / "data/prompts.json").write_text(json.dumps({"periods": periods, "prompts": out, "paths": {t: paths[t] for t in sorted(paths) if out_stats[t]}}, ensure_ascii=False, separators=(",", ":")))
     n = sum(len(p["items"]) for p in out)
     print("wrote data/prompts.json:", len(out), "categories,", n, "companies,", len(tickers), "tickers,", len(periods), "periods")
     for p in periods:

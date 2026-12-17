@@ -74,6 +74,16 @@ Tokens:
   underline.
 - **Motion:** the bank counts up over 300 ms, ease-out, and jumps straight to
   the value under reduced motion. New rows slide in 200 ms.
+- **Price line on a guess** (the one longer moment): each accepted guess
+  draws that stock's line over the period, wiped in left to right over
+  500 ms with the same ease-out, since a line needs longer than ~250 ms to
+  read as drawn. The dollar amount and end square then settle in 160 ms, and
+  the bank ticks once the amount lands. A new guess jumps any line still
+  drawing to its end, so fast typing never queues motion. Under reduced
+  motion the line, amount and bank appear finished at once. The line is ink
+  only, a dashed hairline marks the starting price, and the y range is at
+  least ±10% so a small move looks small. Inline at the right of the row on
+  wide screens; on a full-width line under the name at 420 px and below.
 
 ## Constraints
 
