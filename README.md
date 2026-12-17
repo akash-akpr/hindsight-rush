@@ -19,6 +19,8 @@ A fast stock trivia game built on real returns. Each 30-second round names a cat
 | `reports/balance/` | Saved balance reports. |
 | `dist/index.html` | The built, self-contained game. Open it in a browser or host it anywhere. |
 | `dist/dev.html` | The same game plus a dev panel. Not for players. |
+| `.github/workflows/pages.yml` | Publishes `dist/index.html` (only) to GitHub Pages when it changes on main. |
+| `.github/workflows/monthly-refresh.yml` | On the 1st of each month: rolls the periods, downloads prices, validates, rebuilds, plays the page and opens a PR. |
 
 ## Build
 
@@ -38,6 +40,14 @@ To check balance against the previous build, save the old answer key and compare
 git show main:data/prompts.json > /tmp/old.json
 python3 scripts/analysis/balance.py /tmp/old.json
 ```
+
+## Hosting and monthly refresh
+
+The live game is `dist/index.html` on GitHub Pages. `pages.yml` deploys it whenever a merge to main changes it (or from the Actions tab: "Deploy to GitHub Pages" > Run workflow). `dist/dev.html` is never deployed.
+
+Prices are baked into the page, so `monthly-refresh.yml` runs at 14:00 UTC on the 1st of every month. It runs `scripts/roll_periods.py` (YTD ends yesterday; each January the finished year becomes a full-year period and the 5-year window moves on), downloads every ticker, runs the validator, `make`, `tests/play.cjs` and the balance comparison, then opens a PR "Monthly price refresh: prices through …". Merging it updates the site. If the validator or the play test fails, the PR is still opened with the output, and the run is marked failed: fix the PR branch (often a delisted ticker to remove from `config/categories.json`) or close it. Run it early from the Actions tab: "Monthly price refresh" > Run workflow.
+
+One-time setup: Settings > Pages > Source "GitHub Actions"; Settings > Actions > General > tick "Allow GitHub Actions to create and approve pull requests". GitHub turns off scheduled workflows after 60 days with no commits, so merge the monthly PRs.
 
 ## Dev build
 
@@ -78,4 +88,4 @@ Until 20 real scores exist for a day's set, period and stake, players are compar
 ## Known limits
 
 - Companies come from a hand-picked list of current US listings. Delisted names (Skechers, Foot Locker, Walgreens) aren't in it.
-- Prices come from Yahoo Finance's unofficial chart endpoint, which may change without notice.
+- Prices come from Yahoo Finance's unofficial chart endpoint, which may change without notice. The monthly refresh stops if more than 25 tickers fail to download.
