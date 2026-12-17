@@ -26,6 +26,7 @@ p{margin:0}
 /* header */
 .top{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
 .top h1{font-size:19px;letter-spacing:.01em}
+.snd{min-height:44px;padding:0;margin-top:2px;font-size:12px;letter-spacing:.06em;box-shadow:none;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
 .bank{text-align:right}
 .bank b{display:block;font:800 clamp(30px,8vw,40px)/.9 var(--cond);font-variant-numeric:tabular-nums}
 /* intro */
@@ -105,16 +106,43 @@ input.bad{animation:shake .25s var(--out)}
 .rh span{min-width:0}
 details{margin:4px 0 8px}
 summary{cursor:pointer;font-weight:800;font-size:15px;text-transform:uppercase;min-height:40px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.nxd{margin-top:24px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--fg);color:var(--bg);font:800 15px var(--sans);text-transform:uppercase;padding:12px 18px;opacity:0;transition:opacity .18s var(--out),transform .18s var(--out);pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:420px){.cx .lv{display:none}.cx .sv{display:inline}.curve,.cx{margin-left:22px;margin-right:22px}.cx span:first-child,.cx span:last-child{transform:translateX(-50%);text-align:center}.row{grid-template-columns:3em minmax(0,1fr) auto;gap:0 8px}.row em{font-size:26px}.btns{grid-template-columns:1fr}}
+/* desktop: wider page, two columns per screen (stacked on phones) */
+@media (min-width:1000px){
+main{max-width:none;min-height:100dvh;padding:28px clamp(32px,4vw,96px) 72px}
+.top{margin-bottom:40px;padding-bottom:18px;box-shadow:inset 0 -3px 0 var(--fg)}
+.top h1{font-size:24px}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(48px,5vw,120px);align-items:start}
+.split>.side{position:sticky;top:28px}
+.end>.side{position:static}
+h2{font-size:clamp(72px,7.4vw,200px)}
+.tag{font-size:22px;margin-top:22px}
+.intro .rules{margin-top:0}
+.intro .split{align-items:center;min-height:calc(100dvh - 220px)}
+.secs{font-size:clamp(180px,17vw,280px);margin-top:.12em}
+.play .clock{margin-top:0}
+.chips{max-height:calc(100dvh - 300px);overflow:auto}
+.board{max-height:calc(100dvh - 200px)}
+.rh{font-size:30px}
+.sum b{font-size:clamp(72px,7vw,104px)}
+.big{font-size:min(260px,calc((48vw - 80px)/(var(--n,7)*.6)));margin-top:.14em}
+.rules span{max-width:44em}
+.curve{height:200px}
+.dist{height:130px}
+.end .side h3:first-of-type{margin-top:24px}
+.end .btns{margin-top:28px}
+.end .main>h3:first-child{margin-top:0}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<header class="top"><h1>Hindsight Rush</h1>
+<header class="top"><div><h1>Hindsight Rush</h1><button class="snd" id="snd" aria-pressed="true">Sound on</button></div>
 <div class="bank"><span class="k">Your money</span><b id="bank">$10,000</b></div></header>
 <div id="stage"></div>
 </main>
@@ -143,6 +171,20 @@ const skipped=k=>S.broke>=0&&k>S.broke;
 const brokeTxt=()=>S.broke>=0?`Out of money in round ${S.broke+1} of ${PROMPTS.length}`:'';
 const fresh=()=>({i:0,bank:START,picks:[],amt:[],broke:-1,phase:'intro'});
 let S=fresh(),timer=null,left=SECS,shown=START,raf=null;
+// Sound: short synthesized tones, no audio files. Off switch is remembered.
+let AC=null,SND=true;try{SND=localStorage.getItem('hr_sound')!=='off'}catch(e){}
+function snd(){const b=$('snd');b.textContent='Sound '+(SND?'on':'off');b.setAttribute('aria-pressed',SND)}
+$('snd').onclick=()=>{SND=!SND;try{localStorage.setItem('hr_sound',SND?'on':'off')}catch(e){}snd();if(SND)sfx('info')};snd();
+function sfx(kind){if(!SND)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  try{if(!AC){AC=new C();AC.out=AC.createGain();AC.out.gain.value=.55;AC.out.connect(AC.destination)}if(AC.state==='suspended')AC.resume();
+  const t=AC.currentTime+.01,n=(f,at,d,v,type,f2)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t+at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+at+d);
+    g.gain.setValueAtTime(0,t+at);g.gain.linearRampToValueAtTime(v,t+at+.006);g.gain.exponentialRampToValueAtTime(.0001,t+at+d);o.connect(g).connect(AC.out);o.start(t+at);o.stop(t+at+d+.02)};
+  ({gain:()=>{n(784,0,.16,.22);n(1175,.07,.28,.2);n(2350,.07,.12,.03)},
+    big:()=>{n(784,0,.14,.2);n(988,.06,.16,.2);n(1568,.12,.36,.2);n(3136,.12,.14,.03)},
+    loss:()=>{n(392,0,.16,.2,'triangle');n(294,.08,.26,.18,'triangle')},
+    miss:()=>{n(180,0,.12,.22,'sine',120)},
+    info:()=>{n(660,0,.1,.12,'triangle')},
+    broke:()=>{n(392,0,.2,.18,'triangle');n(330,.12,.2,.18,'triangle');n(247,.24,.5,.2,'triangle')}})[kind]()}catch(e){}}
 
 function keys(it){const k=new Set([norm(it[1]),...it[2].map(norm)]);if(it[0].length>1)k.add(it[0].toLowerCase());return k}
 // Daily set: everyone gets the same ROUNDS categories on the same local calendar date.
@@ -204,29 +246,29 @@ const nm=it=>{const w=esc(it[1]).split(' '),z=w.pop();return `<strong>${w.length
 const row=(it,v,mine,y)=>`<div class="row${mine?' mine':''}">${mine?'<span class="vh">Your pick: </span>':''}<span class="tk">${esc(it[0])}</span><span>${nm(it)}<small>${chg(it[3])}${y?' in '+esc(y):''}${it[5]?' · stretch':''}</small></span><em class="${Math.round(v)>=0?'w':'l'}">${sfmt(v)}</em></div>`;
 function intro(){
   scene(HOME);DAY=today();SET=dailySet(DAY);
-  $('stage').innerHTML=`<h2>5 rounds.<br>30 seconds.</h2>
-  <p class="tag">Name stocks fast. Get paid in real returns.</p>
-  <ol class="rules">
+  $('stage').innerHTML=`<div class="intro"><div class="split"><div><h2>5 rounds.<br>30 seconds.</h2>
+  <p class="tag">Name stocks fast. Get paid in real returns.</p></div>
+  <div><ol class="rules">
    <li><b>1</b><span>Each round names a category, like <strong>Restaurant chains</strong>. Everyone gets the same 5 categories each day. Returns are for the period you pick below.</span></li>
    <li><b>2</b><span>Type as many companies as you can. Brands, company names and tickers all count: <strong>Chili's</strong>, <strong>Brinker</strong> or <strong>EAT</strong>. Each one puts <strong>$2,500</strong> of your money in that stock.</span></li>
    <li><b>3</b><span>Lesser-known stocks get <strong>2× or 3×</strong> leverage. Big wins, bigger risks. You can lose at most $2,500 per name. Hit $0 and the run ends.</span></li></ol>
   <p class="k" id="perl">Returns for</p>
   <div class="per" role="radiogroup" aria-labelledby="perl">${PERIODS.map(([k,l,btn])=>`<button role="radio" aria-checked="${k===PER}" data-k="${k}" class="${k===PER?'on':''}">${esc(btn)}</button>`).join('')}</div>
   <p class="k day">Today's set · ${esc(DAY)}</p>
-  <button class="p" id="go">Start with $10,000</button>`;
+  <button class="p" id="go">Start with $10,000</button></div></div></div>`;
   document.querySelectorAll('.per button').forEach(b=>b.onclick=()=>{PER=b.dataset.k;intro();document.querySelector(`.per button[data-k="${PER}"]`).focus()});
   $('go').onclick=()=>{setPeriod(PER);S.phase='play';play()};}
 
 function play(){
   const p=PROMPTS[S.i];S.picks[S.i]=S.picks[S.i]||[];S.amt[S.i]=S.amt[S.i]||[];left=SECS;scene(COL[S.i%COL.length]);
-  $('stage').innerHTML=`<p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)}</p>
+  $('stage').innerHTML=`<div class="play split"><div class="side"><p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)}</p>
    <p class="secs"><span id="secs">${SECS}</span><span class="vh"> seconds left</span></p>
    <h2>${esc(p.q)}</h2>
-   ${p.rule?`<p class="rule">${esc(p.rule)}</p>`:''}
-   <div class="clock"><i id="bar"></i></div>
+   ${p.rule?`<p class="rule">${esc(p.rule)}</p>`:''}</div>
+   <div><div class="clock"><i id="bar"></i></div>
    <form id="f" autocomplete="off"><input id="q" placeholder="Brand, company or ticker" enterkeyhint="send" autocapitalize="off" spellcheck="false" aria-label="Company name"></form>
    <div class="msg" id="msg" aria-live="polite"></div>
-   <div class="chips" id="chips"></div>`;
+   <div class="chips" id="chips"></div></div></div>`;
   $('q').focus();
   $('f').onsubmit=e=>{e.preventDefault();submit()};
   const t0=performance.now();clearInterval(timer);
@@ -235,21 +277,21 @@ function play(){
 function submit(){
   const inp=$('q'),raw=inp.value;if(!raw.trim())return;
   const r=match(raw),m=$('msg'),P=PROMPTS[S.i];inp.value='';m.className='msg';
-  const bad=t=>{m.textContent=t;inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad')};
-  const info=t=>{m.textContent=t;m.className='msg info'};
+  const bad=t=>{sfx('miss');m.textContent=t;inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad')};
+  const info=t=>{sfx('info');m.textContent=t;m.className='msg info'};
   if(!r)return bad(`“${raw.trim().slice(0,30)}” isn't on our list for this round`);
   if(r.ns!==undefined)return info(`${P.no_stock[r.ns]} isn't a US-listed stock, so it can't count`);
   const i=r.i;if(i>=P.items.length)return info(goneMsg(P.gone[i-P.items.length],P));
   const it=P.items[i];
   if(S.picks[S.i].includes(i))return bad(`You already have ${it[1]}`);
   if(S.bank<=0)return;
-  const g=Math.max(pnl(it),-S.bank);S.picks[S.i].push(i);S.amt[S.i].push(g);S.bank+=g;m.textContent='';tick();
+  const g=Math.max(pnl(it),-S.bank);S.picks[S.i].push(i);S.amt[S.i].push(g);S.bank+=g;m.textContent='';tick();if(S.bank>0)sfx(g>=STAKE?'big':g>=0?'gain':'loss');
   $('chips').insertAdjacentHTML('afterbegin',row(it,g,false,PROMPTS[S.i].y));
   if(S.bank<=0)broke();
 }
 // Out of money: stop the clock, say so, then go straight to the results.
 function broke(){
-  clearInterval(timer);S.bank=0;S.broke=S.i;S.phase='end';
+  clearInterval(timer);S.bank=0;S.broke=S.i;S.phase='end';sfx('broke');
   const inp=$('q');inp.disabled=true;inp.placeholder='Out of money';
   $('msg').textContent="You're out of money. This run is over.";
   setTimeout(()=>{if(S.phase==='end'&&S.broke>=0)end()},1600);
@@ -258,13 +300,13 @@ function roundEnd(){
   const p=PROMPTS[S.i],mine=S.picks[S.i],g=roundTot(S.i);
   const last=S.i===PROMPTS.length-1;
   const board=p.items.map((it,i)=>[it,i,pnl(it)]).sort((a,b)=>b[2]-a[2]);
-  $('stage').innerHTML=`<p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)} · time's up</p>
+  $('stage').innerHTML=`<div class="split"><div class="side"><p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)} · time's up</p>
    <h2 style="margin-top:10px">${esc(p.q)}</h2>
    <div class="sum"><div><p class="k">Names</p><b>${mine.length}</b></div><div><p class="k">This round</p><b class="${Math.round(g)>=0?'w':'l'}">${sfmt(g)}</b></div></div>
-   <h3>Every answer, best to worst</h3>
+   <button class="p nxd" id="nx">${last?'See your result':'Next round →'}</button></div>
+   <div><h3>Every answer, best to worst</h3>
    <p class="note">A bar on the left marks your picks. <span class="lev l3">3×</span> marks the deep cuts.</p>
-   <div class="board" tabindex="0" role="region" aria-label="Every answer">${board.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div>
-   <button class="p" id="nx">${last?'See your result':'Next round →'}</button>`;
+   <div class="board" tabindex="0" role="region" aria-label="Every answer">${board.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div></div></div>`;
   $('nx').onclick=()=>{if(last){S.phase='end';end()}else{S.i++;play()}};$('nx').focus();
 }
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -310,7 +352,7 @@ let CMP=null;
 function end(){
   scene(HOME);
   const c=cmp(CROWD,false);CMP=c;
-  $('stage').innerHTML=`<p class="k">${esc(DAY)} · ${esc(PROMPTS[0].y)} · Your $10,000 became</p>
+  $('stage').innerHTML=`<div class="end split"><div class="side"><p class="k">${esc(DAY)} · ${esc(PROMPTS[0].y)} · Your $10,000 became</p>
    <p class="big" id="total" tabindex="-1" style="--n:${fmt(S.bank).length}">${fmt(S.bank)}</p>
    <p class="lead" id="lead" aria-live="polite">${esc(c.lead)}</p>
    ${S.broke>=0?`<p class="note"><strong>${brokeTxt()}.</strong> The run ended there.</p>`:''}
@@ -319,14 +361,14 @@ function end(){
    <h3>Your money by round</h3>
    ${curve()}
    <div id="cmp">${c.html}</div>
-   <h3>Best answer each round</h3>
+   <div class="btns"><button class="p" id="share">Copy result</button><button id="again">Play again</button></div></div>
+   <div class="main"><h3>Best answer each round</h3>
    <div>${PROMPTS.map((p,k)=>{const b=p.items.map((it,i)=>[it,i,pnl(it)]).sort((x,y)=>y[2]-x[2])[0],got=(S.picks[k]||[]).includes(b[1]),sk=skipped(k);return `<div class="row${got?' mine':''}"><span class="tk">${esc(b[0][0])}</span><span>${nm(b[0])}<small>${esc(p.q)} · ${chg(b[0][3])}</small></span><em class="say">${got?'You got it':sk?'Not played':'Missed'}</em></div>`}).join('')}</div>
    <h3>Your answers</h3>
    <div class="recap">${PROMPTS.map((p,k)=>{const mine=S.picks[k]||[],tot=roundTot(k),sk=skipped(k),all=p.items.map((it,i)=>[it,i,pnl(it)]).sort((x,y)=>y[2]-x[2]);
      return `<section><div class="rh"><span>${esc(p.q)}</span><em class="${Math.round(tot)>=0?'w':'l'}">${sk?'—':sfmt(tot)}</em></div>
      ${mine.length?mine.map(i=>row(p.items[i],paid(k,i),false)).join(''):`<p class="note">${sk?'Not played: you were out of money.':'No answers this round.'}</p>`}
-     <details><summary>All ${p.items.length} answers</summary><div class="board" tabindex="0" role="region" aria-label="All ${p.items.length} answers for ${esc(p.q)}">${all.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div></details></section>`}).join('')}</div>
-   <div class="btns"><button class="p" id="share">Copy result</button><button id="again">Play again</button></div>`;
+     <details><summary>All ${p.items.length} answers</summary><div class="board" tabindex="0" role="region" aria-label="All ${p.items.length} answers for ${esc(p.q)}">${all.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div></details></section>`}).join('')}</div></div></div>`;
   $('share').onclick=async()=>{try{await navigator.clipboard.writeText(`Hindsight Rush 💸 ${DAY} · ${PROMPTS[0].y}\n${CMP.lead} · ${fmt(S.bank)}${S.broke>=0?`\n${brokeTxt()}`:''}\n${gridTxt()}`);toast('Copied. Paste it anywhere.')}catch{toast('Copy blocked here')}};
   $('again').onclick=()=>{S=fresh();shown=START;$('bank').textContent=fmt(START);intro()};
   const to=new Promise(r=>setTimeout(()=>r(null),10000));
@@ -334,7 +376,6 @@ function end(){
   const run=S;Promise.race([realScores(S.bank),to]).then(v=>{if(run!==S)return;if(v&&v.length>=REAL_MIN&&$('cmp')){const r=cmp(v,true);CMP=r;$('cmp').innerHTML=r.html;$('lead').textContent=r.lead}else if(v&&$('cmp')){const n=$('cmp').querySelector('.note');if(n)n.textContent+=` ${v.length} so far.`}}).catch(()=>{});
 }
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
-
 intro();
 }
 </script>
