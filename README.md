@@ -11,10 +11,12 @@ A fast stock trivia game built on real returns. Each 30-second round names a cat
 | `config/periods.json` | Selectable time periods. The first one is the default. |
 | `scripts/fetch_prices.py` | Downloads daily prices from Yahoo Finance into `data/raw/` (git-ignored). |
 | `scripts/build_data.py` | Computes each ticker's return and leverage per period into `data/prompts.json`, plus a 32-point price path per ticker and period for the chart drawn on each guess. |
-| `scripts/build_page.py` | Inlines the data into the page and writes `dist/index.html`. |
+| `src/dev.js` | Dev tools, pasted into `dist/dev.html` only (see [Dev build](#dev-build)). |
+| `scripts/build_page.py` | Inlines the data into the page and writes `dist/index.html` and `dist/dev.html`. |
 | `scripts/analysis/balance.py` | Flags thin or lopsided rounds per category and period in `data/prompts.json` and compares returns and leverage with an older build. Run from the repo root after `make` (see below). |
 | `reports/balance/` | Saved balance reports. |
 | `dist/index.html` | The built, self-contained game. Open it in a browser or host it anywhere. |
+| `dist/dev.html` | The same game plus a dev panel. Not for players. |
 
 ## Build
 
@@ -22,7 +24,8 @@ Needs Python 3.9 or later and no packages.
 
 ```sh
 make prices   # download price history (skips tickers already downloaded)
-make          # build data/prompts.json and dist/index.html
+make          # build data/prompts.json and dist/index.html (and dist/dev.html)
+make dev      # rebuild the page, serve it locally and open dist/dev.html
 ```
 
 To add a company, add it to `config/categories.json` and run `make prices && make`. To add a period, add it to `config/periods.json` (widen `--start`/`--end` in `fetch_prices.py` if needed) and run `make`.
@@ -33,6 +36,22 @@ To check balance against the previous build, save the old answer key and compare
 git show main:data/prompts.json > /tmp/old.json
 python3 scripts/analysis/balance.py /tmp/old.json
 ```
+
+## Dev build
+
+`make` also writes `dist/dev.html`: the game built from the same `src/index.html` and data, plus a panel from `src/dev.js` pasted in at the `/*__DEV__*/` marker. Because it is built from the same source, it always matches what's on main. `dist/index.html` never contains it.
+
+Run `make dev` to rebuild the page, serve `dist/` on 127.0.0.1 (port 8765; change it with `make dev PORT=9000`) and open `dev.html` in your browser. Ctrl-C stops the server. It rebuilds only the page; after a data change, run `make` first.
+
+The panel is docked on the right on wide screens. On narrow screens it is a DEV tab. Press `` ` `` to show or hide it. It can:
+
+- **Go to** the intro, any round or the results screen.
+- **Round:** stop the clock, end the round now ("Time's up"), or play the 3 best (or all) remaining answers.
+- **Money:** set your money to any amount, or to $1 to test going broke.
+- **Day:** play as another date to get that day's 5 categories (or open `dev.html?day=2026-01-02`).
+- **Answers:** every answer for the current round, best to worst, with ticker, aliases, return, leverage and payout, plus the names with no prices and the no-stock brands. Click one to play it through the real name matcher.
+
+Dev runs never save scores.
 
 ## Daily set
 
