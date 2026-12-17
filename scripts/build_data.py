@@ -22,6 +22,10 @@ Output:
           relisted (0/1)]
   relisted marks a ticker whose price history starts after the company was
   first public (e.g. a re-listing), so the first trading day isn't its IPO.
+  A company's optional "listed" date (config) drops periods that start before
+  it, for SPAC mergers whose early history is the shell company's prices; it
+  also replaces the first trading day. Both are per ticker: set in any
+  category, they apply in all of them.
   no_stock entries are display-cased brand names, passed through as written
   (trimmed, duplicates by normalised form dropped); the page normalises them
   for matching.
@@ -80,13 +84,20 @@ def main():
     periods = json.loads((ROOT / "config/periods.json").read_text())
     # Stats per distinct ticker, so a ticker in several categories is ranked once.
     tickers = sorted({c["ticker"] for cat in cats for c in cat["companies"]})
+    # Per ticker, from any category that sets them: `listed` is the day the real company started
+    # trading (after a SPAC merger the ticker's history starts with the shell company's prices);
+    # `relisted` marks history that starts after the company was first public.
+    listed = {c["ticker"]: c["listed"] for cat in cats for c in cat["companies"] if c.get("listed")}
+    relisted = {c["ticker"] for cat in cats for c in cat["companies"] if c.get("relisted")}
     stats, first_day = {}, {}  # ticker -> {period: (ret, dv)}, ticker -> first trading day
     for t in tickers:
         d = load(t)
         st = {}
         if d:
-            first_day[t] = d[0][0] if d[0] else ""
+            first_day[t] = max(d[0][0] if d[0] else "", listed.get(t, ""))
             for p in periods:
+                if listed.get(t, "") >= p["start"]:
+                    continue  # prices before the listing belong to a shell company
                 s = period_stats(d, p["start"], p["end"])
                 if s:
                     st[p["id"]] = s
@@ -105,7 +116,7 @@ def main():
                 out_stats[t][p["id"]] = [round(r, 4), 1 if v >= hi else 2 if v >= lo else 3]
     out = []
     for cat in cats:
-        items = [[c["ticker"], c["name"], c.get("aliases", []), out_stats[c["ticker"]], 1 if c.get("stretch") else 0, first_day.get(c["ticker"], ""), 1 if c.get("relisted") else 0]
+        items = [[c["ticker"], c["name"], c.get("aliases", []), out_stats[c["ticker"]], 1 if c.get("stretch") else 0, first_day.get(c["ticker"], ""), 1 if c["ticker"] in relisted else 0]
                  for c in cat["companies"] if out_stats[c["ticker"]]]
         out.append({"id": cat["id"], "q": cat["title"], "icon": cat["icon"], "rule": cat.get("rule", ""),
                     "no_stock": no_stock(cat), "items": items})
