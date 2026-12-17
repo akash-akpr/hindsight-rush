@@ -2,11 +2,15 @@
 
 What Hindsight Rush should do next. Each item lists why it matters, the
 evidence, rough effort, who does it, and how we'll measure it.
-Status: **Later** = agreed but not started.
+Status: **Later** = agreed but not started. **In review** = PR open.
 
 ## Later
 
-### Many more categories, with checked answers
+### Many more categories, with checked answers (In review)
+
+- **Status (2026-12-16):** pool grown from 15 to 101 categories; daily set now
+  rotates so no category repeats within 7 days; `scripts/validate_categories.py`
+  added. Next: game-balance pass over the new pool.
 
 - **Why:** the daily set draws 5 categories from the pool each day, so a
   small pool repeats quickly. More categories (sector and themed ones) keep
