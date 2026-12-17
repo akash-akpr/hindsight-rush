@@ -37,7 +37,7 @@ Two or three of these on one screen make it read as generated:
 rounded cards on every screen, a hot-pink accent used for both the brand and
 warnings, and emoji as round icons. It is clean, but generic.
 
-## Direction (proposal, not yet chosen)
+## Direction: Bold poster (chosen 2026-12-16)
 
 The subject gives us an identity: markets, tickers, the financial pages.
 
