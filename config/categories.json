@@ -17969,5 +17969,68 @@
     "stretch": true
    }
   ]
+ },
+ {
+  "id": "letter-c",
+  "title": "Starts with C",
+  "icon": "🔤",
+  "rule": "Any company or brand whose name starts with C. A brand counts for the company that owns it: Cheetos counts for PepsiCo.",
+  "letter": "C",
+  "no_stock": [],
+  "companies": []
+ },
+ {
+  "id": "letter-a",
+  "title": "Starts with A",
+  "icon": "🔤",
+  "rule": "Any company or brand whose name starts with A. A brand counts for the company that owns it: Aquafina counts for PepsiCo.",
+  "letter": "A",
+  "no_stock": [],
+  "companies": []
+ },
+ {
+  "id": "letter-s",
+  "title": "Starts with S",
+  "icon": "🔤",
+  "rule": "Any company or brand whose name starts with S. A brand counts for the company that owns it: Sprite counts for Coca-Cola.",
+  "letter": "S",
+  "no_stock": [],
+  "companies": []
+ },
+ {
+  "id": "letter-b",
+  "title": "Starts with B",
+  "icon": "🔤",
+  "rule": "Any company or brand whose name starts with B. A brand counts for the company that owns it: Barbie counts for Mattel.",
+  "letter": "B",
+  "no_stock": [],
+  "companies": []
+ },
+ {
+  "id": "letter-t",
+  "title": "Starts with T",
+  "icon": "🔤",
+  "rule": "Any company or brand whose name starts with T. A brand counts for the company that owns it: Taco Bell counts for Yum.",
+  "letter": "T",
+  "no_stock": [],
+  "companies": []
+ },
+ {
+  "id": "letter-m",
+  "title": "Starts with M",
+  "icon": "🔤",
+  "rule": "Any company or brand whose name starts with M. A brand counts for the company that owns it: Marshalls counts for TJX.",
+  "letter": "M",
+  "no_stock": [],
+  "companies": []
+ },
+ {
+  "id": "letter-p",
+  "title": "Starts with P",
+  "icon": "🔤",
+  "rule": "Any company or brand whose name starts with P. A brand counts for the company that owns it: Pixar counts for Disney.",
+  "letter": "P",
+  "no_stock": [],
+  "companies": []
  }
 ]
