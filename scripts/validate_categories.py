@@ -22,6 +22,7 @@ from collections import defaultdict
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_data import load, period_stats  # same price rules as the build
+from letters import expand  # letter categories are checked as the build fills them
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STALE_DAYS = 10
@@ -56,7 +57,7 @@ def meta(t):
 
 
 def main():
-    cats = json.loads((ROOT / "config/categories.json").read_text())
+    cats = expand(json.loads((ROOT / "config/categories.json").read_text()))
     periods = json.loads((ROOT / "config/periods.json").read_text())
     end = max(p["end"] for p in periods)
     stale = (datetime.date.fromisoformat(end) - datetime.timedelta(days=STALE_DAYS)).isoformat()

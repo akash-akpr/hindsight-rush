@@ -17,7 +17,7 @@ doesn't count (for example, it wasn't public yet). A company with no data for
 any period is dropped.
 
 Output:
-  {"periods": [...], "prompts": [{"id", "q", "icon", "rule", "no_stock", "items"}],
+  {"periods": [...], "prompts": [{"id", "q", "icon", "rule", "no_stock", "items", "letter"?}],
    "paths": {ticker: {period_id: [lo, hi, shape]}}}
   item = [ticker, name, aliases, {period_id: [return, leverage]}, stretch (0/1), first trading day,
           relisted (0/1)]
@@ -27,6 +27,8 @@ Output:
   it, for SPAC mergers whose early history is the shell company's prices; it
   also replaces the first trading day. Both are per ticker: set in any
   category, they apply in all of them.
+  letter is set only on letter categories ("Starts with C"), whose companies come
+  from the rest of the pool (scripts/letters.py); the page checks a guess starts with it.
   no_stock entries are display-cased brand names, passed through as written
   (trimmed, duplicates by normalised form dropped); the page normalises them
   for matching.
@@ -37,7 +39,10 @@ Output:
   its index in PATH_ABC giving the level between lo (0) and hi (63). Each
   ticker is stored once, however many categories list it.
 """
-import json, datetime, pathlib, re, unicodedata
+import json, datetime, pathlib, re, sys, unicodedata
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from letters import expand  # letter categories ("Starts with C") filled from the pool
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEV_CUTS = (0.40, 0.75)  # quantiles of dollar volume for the 2x and 1x tiers
@@ -108,7 +113,7 @@ def period_path(d, start, end):
 
 
 def main():
-    cats = json.loads((ROOT / "config/categories.json").read_text())
+    cats = expand(json.loads((ROOT / "config/categories.json").read_text()))
     periods = json.loads((ROOT / "config/periods.json").read_text())
     # Stats per distinct ticker, so a ticker in several categories is ranked once.
     tickers = sorted({c["ticker"] for cat in cats for c in cat["companies"]})
@@ -150,7 +155,7 @@ def main():
         items = [[c["ticker"], c["name"], c.get("aliases", []), out_stats[c["ticker"]], 1 if c.get("stretch") else 0, first_day.get(c["ticker"], ""), 1 if c["ticker"] in relisted else 0]
                  for c in cat["companies"] if out_stats[c["ticker"]]]
         out.append({"id": cat["id"], "q": cat["title"], "icon": cat["icon"], "rule": cat.get("rule", ""),
-                    "no_stock": no_stock(cat), "items": items})
+                    "no_stock": no_stock(cat), "items": items, **({"letter": cat["letter"].upper()} if cat.get("letter") else {})})
     (ROOT / "data/prompts.json").write_text(json.dumps({"periods": periods, "prompts": out, "paths": {t: paths[t] for t in sorted(paths) if out_stats[t]}}, ensure_ascii=False, separators=(",", ":")))
     n = sum(len(p["items"]) for p in out)
     print("wrote data/prompts.json:", len(out), "categories,", n, "companies,", len(tickers), "tickers,", len(periods), "periods")

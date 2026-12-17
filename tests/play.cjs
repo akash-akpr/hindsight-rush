@@ -72,7 +72,7 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   ok(`${btn}: aria-checked after keyboard`,await sel.getAttribute('aria-checked')==='true'&&await page.locator('.per button[aria-checked=true]').count()===1);
   warn(`${btn}: focus kept on selected period (keyboard users)`,await page.evaluate(()=>document.activeElement&&document.activeElement.dataset.k)===pid);
   await page.click('#go');
-  const data=await page.evaluate(([pid,set])=>set.map(k=>RAW[k]).map(p=>({q:p.q,items:p.items.filter(i=>i[3][pid]).map(i=>({t:i[0],n:i[1],a:i[2],r:i[3][pid][0],l:i[3][pid][1]}))})),[pid,set]);
+  const data=await page.evaluate(([pid,set])=>set.map(k=>RAW[k]).map(p=>({q:p.q,L:(p.letter||'').toLowerCase(),items:p.items.filter(i=>i[3][pid]).map(i=>({t:i[0],n:i[1],a:i[2],r:i[3][pid][0],l:i[3][pid][1]}))})),[pid,set]);
 
   const exp=[];
   for(let r=0;r<data.length;r++){
@@ -85,12 +85,16 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
    const pick=async(it,txt,label)=>{const c0=await count();const m=await tryIn(txt);const c1=await count();
     ok(`${btn} R${r+1} ${label} "${txt}" -> ${it.n}`,c1===c0+1&&m==='',m);if(c1===c0+1)picked.push(it)};
    if(items[0])await pick(items[0],items[0].n.toUpperCase(),'name caps');
-   if(items[1])await pick(items[1],items[1].t.toLowerCase(),'ticker');
+   // Letter rounds only take what starts with the letter, so type a ticker that does.
+   const L=data[r].L,tk=L?items.find(x=>x!==items[0]&&x!==items[2]&&x.t.toLowerCase().startsWith(L)):items[1];
+   if(tk)await pick(tk,tk.t.toLowerCase(),'ticker');
    if(items[2]&&items[2].a[0])await pick(items[2],items[2].a[0],'alias');
    else if(items[2])await pick(items[2],items[2].n.toLowerCase(),'name');
-   const ty=items.slice(3).find(i=>strip(i.n).length>=9);
+   const ty=items.slice(3).find(i=>!picked.includes(i)&&strip(i.n).length>=9);
    if(ty){const s=ty.n.toLowerCase();await pick(ty,s.slice(0,4)+s.slice(5),'1-typo')}
    if(picked[0]){const c0=await count();const m=await tryIn(picked[0].n);ok(`${btn} R${r+1} duplicate rejected`,!!m&&await count()===c0,m)}
+   if(L){const off=items.find(x=>!picked.includes(x)&&!x.t.toLowerCase().startsWith(L));
+    if(off){const c0=await count();const m=await tryIn(off.t.toLowerCase());ok(`${btn} R${r+1} letter round rejects off-letter ticker ${off.t}`,await count()===c0&&/has to start with/.test(m),m)}}
    {const c0=await count();const m=await tryIn('zzqx notacompany');ok(`${btn} R${r+1} unknown rejected`,!!m&&await count()===c0,m)}
    let bad=0;
    for(const o of other.slice(0,60)){await page.fill('#q',o.n);await page.keyboard.press('Enter');if(await count()!==picked.length){bad++;console.log('cross-round name matched:',o.n)}}
@@ -164,6 +168,25 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   await page.clock.fastForward(2000);
   ok(`${btn} play again resets to $10,000`,(await page.textContent('#bank'))==='$10,000'&&await page.locator('#go').count()===1);
  }
+ // Letter rounds ("Starts with C"), played on the first day from today whose set has one, via dev.html?day=.
+ {const c=await b.newContext({viewport:{width:1280,height:900}});const p=await c.newPage();await p.clock.install();await p.goto(URL);
+  const found=await p.evaluate(`(()=>{const ms=new Date().setHours(12);for(let i=0;i<60;i++){const d=new Date(ms+i*864e5),s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const st=(${daySet})(s).set,r=st.findIndex(k=>RAW[k].letter);if(r>=0)return {day:s,r,k:st[r]}}return null})()`);
+  ok('letter rounds: one comes up in the next 60 days',!!found);
+  if(found){
+   const info=await p.evaluate(k=>{const P=RAW[k],L=P.letter.toLowerCase(),pid=DATA.periods[0].id,its=P.items.filter(i=>i[3][pid]);
+     const brand=its.find(i=>/\(/.test(i[1])),off=its.find(i=>!i[0].toLowerCase().startsWith(L));
+     return {L:P.letter,q:P.q,brand:brand&&[brand[1].replace(/\s*\(.*/,''),brand[1]],off:off&&off[0],n:its.length}},found.k);
+   await p.goto(URL.replace(/[^/]*$/,'')+'dev.html?day='+found.day);await p.click('#go');
+   for(let r=0;r<found.r;r++){await p.clock.fastForward(31000);await p.click('#nx')}
+   await p.waitForSelector('#q');
+   ok(`letter round ${found.day}: "${info.q}" is shown`,(await p.textContent('h2')).trim()===info.q);
+   ok('letter round: placeholder names the letter',(await p.getAttribute('#q','placeholder'))===info.L+'… brand or company');
+   const tryIn=async t=>{await p.fill('#q',t);await p.press('#q','Enter');return [await p.textContent('#msg'),await p.locator('#chips .row').count()]};
+   if(info.off){const [m,n]=await tryIn(info.off.toLowerCase());ok(`letter round: off-letter ticker ${info.off} rejected`,n===0&&m===`This round it has to start with ${info.L}`,m)}
+   if(info.brand){const [m,n]=await tryIn(info.brand[0]);ok(`letter round: brand "${info.brand[0]}" counts as ${info.brand[1]}`,n===1&&m==='',m)}
+   ok('letter round: big answer list (40+)',info.n>=40,String(info.n))}
+  await c.close()}
  ok('no console or page errors',errs.length===0,errs.join(' | '));
  ok('no external requests',reqs.length===0,reqs.join(', '));
 
