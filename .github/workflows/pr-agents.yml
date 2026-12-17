@@ -1,0 +1,173 @@
+# Runs the tester, designer and reviewer agents (.claude/agents/) on every PR.
+# Each one posts its verdict as a PR comment, and its check fails on FAIL / CHANGES.
+#
+# Needs one repo secret: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`)
+# or ANTHROPIC_API_KEY.
+
+name: PR agents
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: pr-agents-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  id-token: write
+
+jobs:
+  tester:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright outside the repo
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw
+          npm init -y >/dev/null
+          npm install playwright@1 >/dev/null
+          npx playwright install --with-deps chromium
+          pip install playwright
+          python -m playwright install chromium
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NODE_PATH: /tmp/pw/node_modules
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          claude_args: >-
+            --model sonnet
+            --max-turns 80
+            --allowedTools "Bash,Read,Write,Grep,Glob"
+          prompt: |
+            You are the `tester` agent. Read .claude/agents/tester.md and follow it exactly
+            for PR #${{ github.event.pull_request.number }} in ${{ github.repository }}
+            (branch ${{ github.head_ref }}, base origin/${{ github.base_ref }}).
+            Playwright is already installed in /tmp/pw (Node; NODE_PATH is set) and for Python.
+            Save screenshots under /tmp/shots.
+
+            When done:
+            1. Write the single word PASS or FAIL to /tmp/verdict.
+            2. Post your report as one PR comment with
+               `gh pr comment ${{ github.event.pull_request.number }} --body-file <file>`.
+               Start it with "## 🧪 Tester: PASS" or "## 🧪 Tester: FAIL".
+               Say screenshots are in this run's "tester-screenshots" artifact.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tester-screenshots
+          path: /tmp/shots
+          if-no-files-found: ignore
+      - name: Fail the check on FAIL
+        run: test "$(tr -d '[:space:]' < /tmp/verdict 2>/dev/null)" = PASS
+
+  designer:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright outside the repo
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw
+          npm init -y >/dev/null
+          npm install playwright@1 >/dev/null
+          npx playwright install --with-deps chromium
+          pip install playwright
+          python -m playwright install chromium
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NODE_PATH: /tmp/pw/node_modules
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          claude_args: >-
+            --model opus
+            --max-turns 60
+            --allowedTools "Bash,Read,Write,Grep,Glob"
+          prompt: |
+            You are the `designer` agent. Read .claude/agents/designer.md and docs/design.md.
+            Do a design review (work type 2) of PR #${{ github.event.pull_request.number }}
+            in ${{ github.repository }}. Review only: do not edit or commit anything in the repo.
+            The diff is `git diff origin/${{ github.base_ref }}...HEAD`.
+            Playwright is installed in /tmp/pw (Node; NODE_PATH is set) and for Python.
+            Save screenshots under /tmp/shots.
+
+            If the diff does not change anything players see (src/index.html markup, CSS
+            or copy, or dist/index.html), the verdict is N/A.
+
+            When done:
+            1. Write the single word PASS, FAIL or N/A to /tmp/verdict.
+            2. Post your review as one PR comment with
+               `gh pr comment ${{ github.event.pull_request.number }} --body-file <file>`.
+               Start it with "## 🎨 Designer: PASS", "## 🎨 Designer: FAIL" or "## 🎨 Designer: N/A".
+               List the AI tells you checked. Say screenshots are in this run's
+               "designer-screenshots" artifact.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: designer-screenshots
+          path: /tmp/shots
+          if-no-files-found: ignore
+      - name: Fail the check on FAIL
+        run: test "$(tr -d '[:space:]' < /tmp/verdict 2>/dev/null)" != FAIL && test -s /tmp/verdict
+
+  reviewer:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          claude_args: >-
+            --model opus
+            --max-turns 40
+            --allowedTools "Bash,Read,Write,Grep,Glob"
+          prompt: |
+            You are the `reviewer` agent. Read .claude/agents/reviewer.md and follow it for
+            PR #${{ github.event.pull_request.number }} in ${{ github.repository }}.
+            Read the diff with `git diff origin/${{ github.base_ref }}...HEAD`.
+            Do not edit any file in the repo.
+
+            When done:
+            1. Write the single word APPROVE or CHANGES to /tmp/verdict.
+            2. Post your review as one PR comment with
+               `gh pr comment ${{ github.event.pull_request.number }} --body-file <file>`
+               (write the body file under /tmp). Start it with "## 🔍 Reviewer: APPROVE"
+               or "## 🔍 Reviewer: CHANGES". Give each issue as file:line, marked blocking or nit.
+      - name: Fail the check on CHANGES
+        run: test "$(tr -d '[:space:]' < /tmp/verdict 2>/dev/null)" = APPROVE
