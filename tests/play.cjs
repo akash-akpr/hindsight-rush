@@ -138,6 +138,10 @@ const daySet=()=>{const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()
   await p.click('#go');
   for(const n of await p.evaluate(`RAW[(${daySet})().set[0]].items.slice(0,6).map(i=>i[1])`)){await p.fill('#q',n);await p.press('#q','Enter')}
   await chk('mid-round');await p.screenshot({path:`${SHOTS}/round_${w}.png`});
+  // Price line on each guess, typed back to back: only the newest row still traces, older ones are finished.
+  const sp=await p.$$eval('#chips .row',r=>r.map(x=>[!!x.querySelector('svg.spark polyline'),x.classList.contains('tr')]));
+  ok(`${w}px every guess draws a price line`,sp.length>0&&sp.every(x=>x[0]),JSON.stringify(sp));
+  ok(`${w}px fast typing: one trace at a time`,sp.length>0&&sp[0][1]&&sp.slice(1).every(x=>!x[1]),JSON.stringify(sp));
   await p.clock.fastForward(31000);await p.waitForSelector('#nx');
   await chk('round end');await p.screenshot({path:`${SHOTS}/board_${w}.png`});
   for(let r=0;r<4;r++){await p.click('#nx');await p.clock.fastForward(31000);await p.waitForSelector('#nx')}
@@ -146,6 +150,13 @@ const daySet=()=>{const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()
   await chk('end');await p.screenshot({path:`${SHOTS}/end_${w}.png`,fullPage:true});
   await c.close();
  }
+ // Reduced motion: lines and amounts show finished at once, with no trace.
+ {const c=await b.newContext({viewport:{width:375,height:800},reducedMotion:'reduce'});const p=await c.newPage();
+  await p.goto(URL);await p.click('#go');
+  for(const n of await p.evaluate(`RAW[(${daySet})().set[0]].items.slice(0,3).map(i=>i[1])`)){await p.fill('#q',n);await p.press('#q','Enter')}
+  const st=await p.$$eval('#chips .row',r=>r.map(x=>[getComputedStyle(x.querySelector('svg.spark')).clipPath,getComputedStyle(x.querySelector('em')).opacity]));
+  ok('reduced motion: price lines and amounts shown finished',st.length>0&&st.every(([cp,o])=>cp==='none'&&o==='1'),JSON.stringify(st));
+  await c.close()}
  await b.close();
  const fails=res.filter(r=>r[0]==='FAIL').length,warns=res.filter(r=>r[0]==='WARN').length;
  console.log(`FAILS ${fails} of ${res.length} checks, ${warns} warnings. Screenshots in ${SHOTS}`);
