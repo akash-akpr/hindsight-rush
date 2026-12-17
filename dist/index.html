@@ -400,7 +400,7 @@ async function realScores(bank){if(!DB||!UID)return null;const key='best_'+DAY+'
   const qs=await DB.collection('scores').get();return qs.docs.map(x=>x.data()[key]).filter(v=>Number.isFinite(v))}
 // Copy result: one line with no company names, since everyone plays the same set today,
 // ending with the published game's link so a friend can play.
-const GAME_URL='https://akash-akpr.github.io/stockpile/';
+const GAME_URL='https://stockpilegame.app/';
 const shareTxt=()=>{const y=PROMPTS[0].y;
   return S.broke>=0?`I lost all ${fmt(START)} on Stockpile today (${y}): out of money in round ${S.broke+1} of ${PROMPTS.length}. Your turn: ${GAME_URL}`
     :`I turned ${fmt(START)} into ${fmt(S.bank)} on Stockpile today (${y}). Beat ${CMP.beat}% of ${CMP.real?'players':'simulated players'}. Your turn: ${GAME_URL}`};
