@@ -1,6 +1,6 @@
 # Hindsight Rush
 
-A fast stock trivia game built on real returns. Each 30-second round names a category ("Restaurant chains", "Apps on your phone"). Every company you type puts $1,000 of a pretend $10,000 into that stock for the chosen period. Lesser-known stocks carry 2x or 3x leverage, and a loss is capped at $1,000 per name. After 5 rounds you get your total, every answer ranked, a shareable emoji grid and how you compare with other players.
+A fast stock trivia game built on real returns. Each 30-second round names a category ("Restaurant chains", "Apps on your phone"). Every company you type puts $2,500 of a pretend $10,000 into that stock for the chosen period. Lesser-known stocks carry 2x or 3x leverage, and a loss is capped at $2,500 per name. After 5 rounds you get your total, every answer ranked, a shareable emoji grid and how you compare with other players.
 
 ## Layout
 
@@ -29,12 +29,13 @@ To add a company, add it to `config/categories.json` and run `make prices && mak
 
 - **Return:** the adjusted close on the period's last trading day divided by the adjusted close just before it starts, minus 1. Splits and dividends are included.
 - **Leverage:** average daily dollar volume in the period, ranked across every company in the game: top 25% get 1x, the next 35% get 2x and the bottom 40% get 3x. This stands in for how famous a stock is until there are real answer counts, which would allow Krillion-style rarity scoring.
-- **Payout per name:** `$1,000 × return × leverage`, with a floor of −$1,000.
+- **Payout per name:** `$2,500 × return × leverage`, rounded to the dollar, with a floor of −$2,500.
+- **Going broke:** your money can't go below $0. A loss larger than what you have left takes only what is left, and hitting $0 ends the run and goes straight to the results. Simulated players follow the same rule.
 - **Name matching:** ticker, display name or alias, ignoring case, punctuation and "the". It also accepts a unique 4+ letter prefix or 1 to 2 typos on longer names.
 
 ## Player comparison
 
-Until 20 real scores exist for a period, players are compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round, and the page says so. When it runs as a Claude artifact, each player's best score per period is saved through the artifact database (`scores/<user id>`), and the comparison switches to real players at 20. On claude.ai only people with edit access can save scores, so a public launch needs its own small backend for scores.
+Until 20 real scores exist for a period, players are compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round, and the page says so. When it runs as a Claude artifact, each player's best score per period is saved through the artifact database (`scores/<user id>`, one best score per period and stake), and the comparison switches to real players at 20. On claude.ai only people with edit access can save scores, so a public launch needs its own small backend for scores.
 
 ## Known limits
 
