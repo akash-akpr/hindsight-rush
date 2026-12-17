@@ -26,4 +26,9 @@ Ask the user before republishing the live game or changing scoring rules.
 
 - `make` rebuilds data/prompts.json and dist/index.html. Never hand-edit those two.
 - The page stays one self-contained HTML file: no external scripts or network calls.
-- Git is local only. On the shared mount, git may need `-c safe.directory='*'`.
+- Git remote: private GitHub repo `origin` (akash-akpr/hindsight-rush). Work on a
+  branch and open a PR; never push to main directly. On the shared mount, git may
+  need `-c safe.directory='*'`.
+- Every PR runs `.github/workflows/pr-agents.yml`: the tester, designer and
+  reviewer agents each post a verdict comment, and their check fails on FAIL /
+  CHANGES. It needs the repo secret CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY.
