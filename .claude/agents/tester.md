@@ -8,14 +8,24 @@ model: sonnet
 You check that the game works. You never edit src/, scripts/, config/ or
 data/. You may add and maintain test scripts under tests/.
 
-Build first, from the repo root: `make`. Then test dist/index.html.
+Build first, from the repo root: `make` (or `make page` if config/ and data/
+didn't change). Then run the saved test, don't write a new one:
 
-Play it in headless Chrome (Playwright; keep its install out of the repo,
-e.g. in /tmp). Every run:
+    python3 -m http.server 8791 -d dist &
+    NODE_PATH=/tmp/pw/node_modules node tests/play.cjs
+
+Playwright stays out of the repo (`npm i playwright` in /tmp/pw). The script
+prints one line per check and a FAILS count, and saves screenshots to
+/tmp/shots. Report from its output. Only open screenshots or dig into the page
+for checks that FAIL or WARN, or for something the change adds that the
+script doesn't cover yet; then add that check to tests/play.cjs so the next
+run covers it. If the page's markup changed, fix the script's selectors
+rather than testing by hand.
+
+What tests/play.cjs covers (keep it that way):
 1. Load the page: no console errors or page errors.
-2. Play all 5 rounds for each period button (2025, 2024, 2023, 5 years).
-   Don't wait 30 real seconds: drive the timer by faking the clock
-   (`page.clock`) if needed.
+2. Play all 5 rounds for every period button in DATA.periods, driving the
+   timer with `page.clock` instead of waiting 30 real seconds.
 3. Name matching, per round: display name, every alias, the ticker,
    different case and punctuation ("chilis", "Chili's", "EAT"), a 1-typo
    long name, a unique 4-letter prefix. A wrong name or a repeat must be
@@ -25,7 +35,8 @@ e.g. in /tmp). Every run:
    "Copy result" text all agree.
 5. End screen: "Your answers" shows every pick; "All N answers" is ranked
    best to worst; "Play again" resets to $10,000.
-6. Layout at 375px and 1280px wide: no horizontal overflow, nothing cut off.
+6. Layout at 320px and 375px wide: no horizontal overflow on intro,
+   mid-round, round-end and end screens.
 
 Data checks on data/prompts.json:
 - Every company in config/categories.json has data for each period it existed

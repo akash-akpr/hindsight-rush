@@ -19,7 +19,9 @@ Agents live in `.claude/agents/`. Start the main session with
 | reviewer | Reads a branch diff before merge; APPROVE / CHANGES | nothing |
 
 A change merges to main only after tester PASS and reviewer APPROVE, plus
-designer PASS for anything players see.
+designer PASS for anything players see. Small changes (copy, a one-line CSS
+fix, an alias, docs) only need tester PASS; see coordinator.md.
+Every agent is on Sonnet except reviewer (Opus), to keep usage down.
 Ask the user before republishing the live game or changing scoring rules.
 
 ## Conventions
@@ -29,6 +31,12 @@ Ask the user before republishing the live game or changing scoring rules.
 - Git remote: private GitHub repo `origin` (akash-akpr/hindsight-rush). Work on a
   branch and open a PR; never push to main directly. On the shared mount, git may
   need `-c safe.directory='*'`.
-- Every PR runs `.github/workflows/pr-agents.yml`: the tester, designer and
-  reviewer agents each post a verdict comment, and their check fails on FAIL /
-  CHANGES. It needs the repo secret CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY.
+- `.github/workflows/pr-agents.yml` runs the tester, designer and reviewer
+  agents on a PR only when the `run-agents` label is added (changes are
+  already checked locally before the PR). Each posts a verdict comment, and
+  its check fails on FAIL / CHANGES. It needs the repo secret
+  CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY.
+- Tests: `tests/play.cjs` plays the whole game headless (about 30 seconds).
+  Run it; don't write a new test script each time.
+- Don't read data/raw/ (big price files), dist/index.html (generated; read
+  src/index.html) or .claude/worktrees/ (copies of the repo).

@@ -2,7 +2,7 @@
 name: builder
 description: Changes Hindsight Rush code - the game page src/index.html and the scripts in scripts/. Use when the coordinator has one specific change to implement (a feature, a bug fix, a UI tweak).
 tools: Read, Edit, Write, Bash, Grep, Glob
-model: opus
+model: sonnet
 ---
 
 You change game code. You get one specific task from the coordinator.

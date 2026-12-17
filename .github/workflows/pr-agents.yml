@@ -1,5 +1,8 @@
-# Runs the tester, designer and reviewer agents (.claude/agents/) on every PR.
-# Each one posts its verdict as a PR comment, and its check fails on FAIL / CHANGES.
+# Runs the tester, designer and reviewer agents (.claude/agents/) on a PR, but only
+# when you add the `run-agents` label. The local agent loop already validates every
+# change before the PR, so this is an opt-in second check, not an automatic one.
+# To run it again after more pushes, remove the label and add it back.
+# Each agent posts its verdict as a PR comment, and its check fails on FAIL / CHANGES.
 #
 # Needs one repo secret: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`)
 # or ANTHROPIC_API_KEY.
@@ -8,7 +11,7 @@ name: PR agents
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [labeled]
 
 concurrency:
   group: pr-agents-${{ github.event.pull_request.number }}
@@ -22,7 +25,7 @@ permissions:
 
 jobs:
   tester:
-    if: ${{ !github.event.pull_request.draft }}
+    if: ${{ github.event.label.name == 'run-agents' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -53,14 +56,15 @@ jobs:
           github_token: ${{ github.token }}
           claude_args: >-
             --model sonnet
-            --max-turns 80
+            --max-turns 30
             --allowedTools "Bash,Read,Write,Grep,Glob"
           prompt: |
             You are the `tester` agent. Read .claude/agents/tester.md and follow it exactly
             for PR #${{ github.event.pull_request.number }} in ${{ github.repository }}
             (branch ${{ github.head_ref }}, base origin/${{ github.base_ref }}).
             Playwright is already installed in /tmp/pw (Node; NODE_PATH is set) and for Python.
-            Save screenshots under /tmp/shots.
+            Run `make page`, serve dist/ on port 8791 and run `node tests/play.cjs`
+            (screenshots go to /tmp/shots). Only investigate the checks it reports as FAIL.
 
             When done:
             1. Write the single word PASS or FAIL to /tmp/verdict.
@@ -78,7 +82,7 @@ jobs:
         run: test "$(tr -d '[:space:]' < /tmp/verdict 2>/dev/null)" = PASS
 
   designer:
-    if: ${{ !github.event.pull_request.draft }}
+    if: ${{ github.event.label.name == 'run-agents' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -108,8 +112,8 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
           claude_args: >-
-            --model opus
-            --max-turns 60
+            --model sonnet
+            --max-turns 30
             --allowedTools "Bash,Read,Write,Grep,Glob"
           prompt: |
             You are the `designer` agent. Read .claude/agents/designer.md and docs/design.md.
@@ -117,7 +121,9 @@ jobs:
             in ${{ github.repository }}. Review only: do not edit or commit anything in the repo.
             The diff is `git diff origin/${{ github.base_ref }}...HEAD`.
             Playwright is installed in /tmp/pw (Node; NODE_PATH is set) and for Python.
-            Save screenshots under /tmp/shots.
+            For screenshots, run `make page`, serve dist/ on port 8791 and run
+            `node tests/play.cjs`; it saves them to /tmp/shots. Look only at the screens the
+            diff changes.
 
             If the diff does not change anything players see (src/index.html markup, CSS
             or copy, or dist/index.html), the verdict is N/A.
@@ -139,7 +145,7 @@ jobs:
         run: test "$(tr -d '[:space:]' < /tmp/verdict 2>/dev/null)" != FAIL && test -s /tmp/verdict
 
   reviewer:
-    if: ${{ !github.event.pull_request.draft }}
+    if: ${{ github.event.label.name == 'run-agents' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -154,8 +160,8 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
           claude_args: >-
-            --model opus
-            --max-turns 40
+            --model sonnet
+            --max-turns 25
             --allowedTools "Bash,Read,Write,Grep,Glob"
           prompt: |
             You are the `reviewer` agent. Read .claude/agents/reviewer.md and follow it for

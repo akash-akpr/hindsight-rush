@@ -1,0 +1,139 @@
+// Plays Hindsight Rush end to end in headless Chrome and checks scoring, name
+// matching, the end screen and layout. Prints one PASS/FAIL/WARN line per check
+// and a final "FAILS n of m" line; exits 1 if anything failed.
+//
+// Usage, from the repo root after `make`:
+//   python3 -m http.server 8791 -d dist &
+//   NODE_PATH=/tmp/pw/node_modules node tests/play.cjs [url]
+// Playwright must be installed outside the repo (e.g. npm i playwright in /tmp/pw).
+// Set CHROME=/path/to/chrome to use an installed Chrome instead of Playwright's;
+// on a Mac it uses /Applications/Google Chrome.app by default.
+// Screenshots go to $SHOTS (default /tmp/shots), never the repo.
+let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require('playwright-core'))}
+const fs=require('fs');
+const URL=process.argv[2]||'http://127.0.0.1:8791/';
+const MAC='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CH=process.env.CHROME||(process.platform==='darwin'&&fs.existsSync(MAC)?MAC:undefined);
+const SHOTS=process.env.SHOTS||'/tmp/shots';fs.mkdirSync(SHOTS,{recursive:true});
+const res=[];
+const ok=(n,c,d='')=>{res.push([c?'PASS':'FAIL',n,d]);if(!c)console.log('FAIL',n,d)};
+const warn=(n,c,d='')=>{res.push([c?'PASS':'WARN',n,d]);if(!c)console.log('WARN',n,d)};
+const money=s=>Number(String(s).replace('−','-').replace(/[$,+\s]/g,''));
+const pay=it=>Math.max(-1000,1000*it.r*it.l);
+const strip=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+
+(async()=>{
+ const b=await chromium.launch(CH?{executablePath:CH,headless:true}:{headless:true});
+ const ctx=await b.newContext({viewport:{width:1280,height:900},permissions:['clipboard-read','clipboard-write']});
+ const errs=[],reqs=[];
+ const page=await ctx.newPage();
+ page.on('console',m=>{if(m.type()==='error'&&!/favicon\.ico$/.test(m.location().url||''))errs.push(m.text()+' '+(m.location().url||''))});
+ page.on('pageerror',e=>errs.push(String(e)));
+ page.on('request',r=>{if(!r.url().startsWith(URL)&&!r.url().startsWith('data:'))reqs.push(r.url())});
+ await page.clock.install();
+ await page.goto(URL);
+ const periods=await page.evaluate(()=>DATA.periods.map(p=>[p.id,p.button]));
+ const icons=await page.evaluate(()=>RAW.map(p=>p.icon));
+ ok(`intro has ${periods.length} period radios`,await page.locator('.per button[role=radio]').count()===periods.length);
+
+ for(const [pid,btn] of periods){
+  await page.goto(URL);
+  await page.locator(`.per button[data-k="${pid}"]`).focus();await page.keyboard.press('Enter');
+  const sel=page.locator(`.per button[data-k="${pid}"]`);
+  ok(`${btn}: aria-checked after keyboard`,await sel.getAttribute('aria-checked')==='true'&&await page.locator('.per button[aria-checked=true]').count()===1);
+  warn(`${btn}: focus kept on selected period (keyboard users)`,await page.evaluate(()=>document.activeElement&&document.activeElement.dataset.k)===pid);
+  await page.click('#go');
+  const data=await page.evaluate(pid=>RAW.map(p=>({q:p.q,items:p.items.filter(i=>i[3][pid]).map(i=>({t:i[0],n:i[1],a:i[2],r:i[3][pid][0],l:i[3][pid][1]}))})),pid);
+  const exp=[];
+  for(let r=0;r<data.length;r++){
+   const items=data[r].items;
+   const other=data.filter((_,k)=>k!==r).flatMap(d=>d.items.filter(o=>!items.some(x=>x.n===o.n||x.t===o.t||x.a.includes(o.n))));
+   const picked=[];
+   const count=()=>page.locator('#chips .chip').count();
+   const tryIn=async txt=>{await page.fill('#q',txt);await page.keyboard.press('Enter');return page.textContent('#msg')};
+   const pick=async(it,txt,label)=>{const c0=await count();const m=await tryIn(txt);const c1=await count();
+    ok(`${btn} R${r+1} ${label} "${txt}" -> ${it.n}`,c1===c0+1&&m==='',m);if(c1===c0+1)picked.push(it)};
+   if(items[0])await pick(items[0],items[0].n.toUpperCase(),'name caps');
+   if(items[1])await pick(items[1],items[1].t.toLowerCase(),'ticker');
+   if(items[2]&&items[2].a[0])await pick(items[2],items[2].a[0],'alias');
+   else if(items[2])await pick(items[2],items[2].n.toLowerCase(),'name');
+   const ty=items.slice(3).find(i=>strip(i.n).length>=9);
+   if(ty){const s=ty.n.toLowerCase();await pick(ty,s.slice(0,4)+s.slice(5),'1-typo')}
+   if(picked[0]){const c0=await count();const m=await tryIn(picked[0].n);ok(`${btn} R${r+1} duplicate rejected`,!!m&&await count()===c0,m)}
+   {const c0=await count();const m=await tryIn('zzqx notacompany');ok(`${btn} R${r+1} unknown rejected`,!!m&&await count()===c0,m)}
+   let bad=0;
+   for(const o of other.slice(0,60)){await page.fill('#q',o.n);await page.keyboard.press('Enter');if(await count()!==picked.length){bad++;console.log('cross-round name matched:',o.n)}}
+   for(const o of other.slice(0,30)){await page.fill('#q',o.t);await page.keyboard.press('Enter');if(await count()!==picked.length){bad++;console.log('cross-round ticker matched:',o.t)}}
+   ok(`${btn} R${r+1} other-round names/tickers rejected`,bad===0);
+   const pf=items.find(it=>!picked.includes(it)&&strip(it.n).length>=6&&(()=>{const p=it.n.toLowerCase().replace(/[^a-z0-9 ]/g,'').slice(0,4);
+     return p.trim().length===4&&!p.includes(' ')&&items.filter(o=>o!==it&&[o.n,...o.a,o.t].some(x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,'').startsWith(p))).length===0})());
+   if(pf)await pick(pf,pf.n.toLowerCase().replace(/[^a-z0-9 ]/g,'').slice(0,4),'4-prefix');
+   const rt=picked.map(pay).reduce((a,b)=>a+b,0);
+   await page.clock.fastForward(31000);
+   await page.waitForSelector('#nx');
+   const sumTxt=await page.locator('.sum b').nth(1).textContent();
+   ok(`${btn} R${r+1} round total`,Math.abs(money(sumTxt)-rt)<=picked.length*0.5+0.5,`${sumTxt} vs ${rt}`);
+   const vals=await page.$$eval('.board > div',d=>d.map(x=>x.lastElementChild.textContent));
+   ok(`${btn} R${r+1} board ranked best to worst`,vals.map(money).every((x,i,v)=>i===0||v[i-1]>=x),JSON.stringify(vals));
+   ok(`${btn} R${r+1} board lists every answer`,vals.length===items.length,`${vals.length} vs ${items.length}`);
+   ok(`${btn} R${r+1} picks highlighted`,await page.locator('.board > div.mine').count()===picked.length);
+   if(r===0&&pid===periods[0][0])await page.screenshot({path:`${SHOTS}/board_1280.png`,fullPage:true});
+   exp.push(picked);
+   await page.click('#nx');
+  }
+  await page.waitForSelector('.big');
+  await page.clock.fastForward(2000);
+  const total=await page.textContent('.big');
+  const want=exp.flat().map(pay).reduce((a,b)=>a+b,10000);
+  ok(`${btn} end total`,Math.abs(money(total)-want)<=exp.flat().length*.5+1,`${total} vs ${want}`);
+  ok(`${btn} header bank matches end total`,(await page.textContent('#bank'))===total);
+  const rec=await page.$$eval('.recap .rh b',e=>e.map(x=>x.textContent));
+  ok(`${btn} round totals add up to end total`,Math.abs(rec.map(money).reduce((a,b)=>a+b,0)-(money(total)-10000))<=5,JSON.stringify(rec));
+  const sq=p=>p.map(it=>pay(it)<0?'🟥':it.l===3?'💎':'🟩').join('')||'—';
+  const expGrid=exp.map((p,k)=>icons[k]+' '+sq(p));
+  const grid=(await page.textContent('.grid')).split('\n');
+  ok(`${btn} on-page emoji grid`,JSON.stringify(grid)===JSON.stringify(expGrid),JSON.stringify(grid)+' vs '+JSON.stringify(expGrid));
+  const nAns=await page.$$eval('.recap section',s=>s.map(x=>x.querySelectorAll(':scope > div:not(.rh)').length));
+  ok(`${btn} "Your answers" shows every pick`,JSON.stringify(nAns)===JSON.stringify(exp.map(p=>p.length)),JSON.stringify(nAns));
+  await page.$$eval('details',d=>d.forEach(x=>x.open=true));
+  const allc=await page.$$eval('.recap details',d=>d.map(x=>[x.querySelector('summary').textContent,[...x.querySelectorAll('.board > div')].map(r=>r.lastElementChild.textContent)]));
+  ok(`${btn} "All N answers" lists all`,allc.every(([t,v],k)=>t===`All ${data[k].items.length} answers`&&v.length===data[k].items.length));
+  ok(`${btn} "All N answers" ranked`,allc.every(([,v])=>v.map(money).every((x,i,a)=>i===0||a[i-1]>=x)));
+  await page.click('#share');
+  const clip=await page.evaluate(()=>navigator.clipboard.readText());
+  const lines=clip.split('\n');
+  ok(`${btn} copy text matches page`,lines[0]==='Hindsight Rush 💸'&&lines[1].startsWith('$10,000 → '+total)&&JSON.stringify(lines.slice(2))===JSON.stringify(expGrid),clip);
+  ok(`${btn} toast shown`,await page.locator('#toast.on').count()===1);
+  if(pid===periods[0][0])await page.screenshot({path:`${SHOTS}/end_1280.png`,fullPage:true});
+  await page.click('#again');
+  await page.clock.fastForward(2000);
+  ok(`${btn} play again resets to $10,000`,(await page.textContent('#bank'))==='$10,000'&&await page.locator('#go').count()===1);
+ }
+ ok('no console or page errors',errs.length===0,errs.join(' | '));
+ ok('no external requests',reqs.length===0,reqs.join(', '));
+
+ // Layout: no horizontal overflow at 375 and 320 px on each screen.
+ for(const w of [375,320]){
+  const c=await b.newContext({viewport:{width:w,height:800}});const p=await c.newPage();
+  await p.clock.install();await p.goto(URL);
+  const chk=async tag=>{const o=await p.evaluate(()=>{const d=document.documentElement;
+    const bad=[...document.querySelectorAll('main *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>innerWidth+1||r.left<-1)}).map(e=>e.className||e.tagName).slice(0,5);
+    return {sw:d.scrollWidth,iw:innerWidth,bad}});
+   ok(`${w}px ${tag}: no horizontal overflow`,o.sw<=o.iw&&o.bad.length===0,JSON.stringify(o))};
+  await chk('intro');await p.screenshot({path:`${SHOTS}/intro_${w}.png`});
+  await p.click('#go');
+  for(const n of await p.evaluate(()=>RAW[0].items.slice(0,6).map(i=>i[1]))){await p.fill('#q',n);await p.press('#q','Enter')}
+  await chk('mid-round');await p.screenshot({path:`${SHOTS}/round_${w}.png`});
+  await p.clock.fastForward(31000);await p.waitForSelector('#nx');
+  await chk('round end');await p.screenshot({path:`${SHOTS}/board_${w}.png`});
+  for(let r=0;r<4;r++){await p.click('#nx');await p.clock.fastForward(31000);await p.waitForSelector('#nx')}
+  await p.click('#nx');await p.waitForSelector('.big');
+  await p.$$eval('details',d=>d.forEach(x=>x.open=true));
+  await chk('end');await p.screenshot({path:`${SHOTS}/end_${w}.png`,fullPage:true});
+  await c.close();
+ }
+ await b.close();
+ const fails=res.filter(r=>r[0]==='FAIL').length,warns=res.filter(r=>r[0]==='WARN').length;
+ console.log(`FAILS ${fails} of ${res.length} checks, ${warns} warnings. Screenshots in ${SHOTS}`);
+ process.exit(fails?1:0);
+})().catch(e=>{console.error(e);process.exit(2)});
