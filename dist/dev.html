@@ -98,7 +98,8 @@ input.bad{animation:shake .25s var(--out)}
 .big:focus{outline:none}
 /* end */
 .big{font:800 min(clamp(64px,min(27vw,calc(var(--vh)*30)),180px),calc((min(100vw,760px) - 40px)/(var(--n,7)*.6)))/.82 var(--cond);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:8px 0 22px -.03em}
-.dist{position:relative;display:flex;align-items:end;gap:2px;height:100px;margin:12px 0 0;box-shadow:inset 0 -2px 0 var(--fg)}
+/* the top margin is room for the "You" label when your bar is the tallest */
+.dist{position:relative;display:flex;align-items:end;gap:2px;height:100px;margin:42px 0 0;box-shadow:inset 0 -2px 0 var(--fg)}
 .dist .you{position:absolute;transform:translateX(-50%);margin-bottom:6px;background:var(--fg);color:var(--bg);font:800 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;padding:4px 6px;white-space:nowrap}
 .dist i{flex:1;background:color-mix(in srgb,var(--fg) 26%,transparent)}
 .dist i.me{background:var(--fg)}
@@ -440,17 +441,18 @@ function ledger(){
    <div class="lg lgf"><span class="k">You finished with</span><span></span><b>${fmt(S.bank)}</b></div>`}
 // Every answer for round k, best to worst, with your picks marked and pick i (if any) picked out.
 let SHEET_FROM=null;
-function closeSheet(quiet){const sh=$('sheet');if(!sh)return;sh.remove();$('scrim')?.remove();document.body.classList.remove('lock');if(!quiet&&SHEET_FROM&&SHEET_FROM.isConnected)SHEET_FROM.focus();SHEET_FROM=null}
+const sheetKey=e=>{if(e.key==='Escape')closeSheet()};
+function closeSheet(quiet){const sh=$('sheet');if(!sh)return;sh.remove();$('scrim')?.remove();document.body.classList.remove('lock');document.querySelector('main').inert=false;document.removeEventListener('keydown',sheetKey);if(!quiet&&SHEET_FROM&&SHEET_FROM.isConnected)SHEET_FROM.focus();SHEET_FROM=null}
 function sheet(k,i,from){
   closeSheet(true);SHEET_FROM=from||null;
   const p=PROMPTS[k],mine=S.picks[k]||[],all=p.items.map((it,j)=>[it,j,pnl(it)]).sort((a,b)=>b[2]-a[2]),n=all.length,best=all[0];
   const sub=(i>=0?`${esc(p.items[i][1])} ranked #${all.findIndex(x=>x[1]===i)+1} of ${n}.`:`You named ${mine.length} of ${n}.`)+` ${esc(best[0][1])} was the best answer at ${sfmt(best[2])}.`;
   document.body.insertAdjacentHTML('beforeend',`<div class="scrim" id="scrim"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shq" tabindex="-1">
-   <div class="shh"><button class="back" id="shx">← Your result</button><p class="k">Round ${k+1} of ${PROMPTS.length} · every answer, best to worst</p>
-   <h3 id="shq">${esc(p.q)}</h3><p class="note">${sub} A bar on the left marks your picks.</p></div>
+   <div class="shh"><button class="back" id="shx">← Your result</button><p class="k">Round ${k+1} of ${PROMPTS.length} · every answer</p>
+   <h3 id="shq">${esc(p.q)}</h3><p class="note">${sub} Best to worst; a bar on the left marks your picks.</p></div>
    <div class="board">${all.map(([it,j,v])=>{const r=row(it,v,mine.includes(j));return j===i?r.replace('class="row','class="row foc'):r}).join('')}</div></div>`);
-  document.body.classList.add('lock');
-  const sh=$('sheet');sh.onkeydown=e=>{if(e.key==='Escape')closeSheet()};$('shx').onclick=()=>closeSheet();$('scrim').onclick=()=>closeSheet();
+  document.body.classList.add('lock');document.querySelector('main').inert=true;document.addEventListener('keydown',sheetKey);
+  const sh=$('sheet');$('shx').onclick=()=>closeSheet();$('scrim').onclick=()=>closeSheet();
   $('shx').focus();const f=sh.querySelector('.row.foc');if(f)sh.scrollTop=f.offsetTop-sh.clientHeight/2;
 }
 let CMP=null;

@@ -148,6 +148,7 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
     const foc=await page.$$eval('#sheet .row.foc .tk',e=>e.map(x=>x.textContent));
     ok(`${btn} tapping a pick opens its round with that pick picked out`,JSON.stringify(foc)===JSON.stringify([tk])&&/ranked #\d+ of \d+/.test(await page.textContent('#sheet')),JSON.stringify(foc));
     if(pid===periods[0][0]){await page.waitForTimeout(400);await page.screenshot({path:`${SHOTS}/sheet_1280.png`})}
+    ok(`${btn} page behind is inert while the answers are open`,await page.evaluate(()=>document.querySelector('main').inert));
     await page.click('#shx');
     ok(`${btn} back closes the page and returns focus`,await page.locator('#sheet').count()===0&&await page.evaluate(()=>document.activeElement.classList.contains('pk')));
     await page.locator('.curve .gd').last().click();
@@ -188,6 +189,8 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   for(let r=0;r<4;r++){await p.click('#nx');await p.clock.fastForward(31000);await p.waitForSelector('#nx')}
   await p.click('#nx');await p.waitForSelector('.big');
   await chk('end');await p.screenshot({path:`${SHOTS}/end_${w}.png`,fullPage:true});
+  const lab=await p.evaluate(()=>{const y=document.querySelector('.dist .you').getBoundingClientRect(),h=[...document.querySelectorAll('#stage h3')].find(x=>x.textContent==='Where you landed').getBoundingClientRect();const d=document.querySelector('.dist').getBoundingClientRect();return {labelTop:Math.round(Math.min(y.top,d.top-6-y.height)),headingBottom:Math.round(h.bottom),l:Math.round(y.left),r:Math.round(y.right),iw:innerWidth}});
+  ok(`${w}px "You" label clear of the heading (even on the tallest bar) and on screen`,lab.labelTop>=lab.headingBottom&&lab.l>=0&&lab.r<=lab.iw,JSON.stringify(lab));
   await p.locator('.lgr .all').first().click();await p.waitForTimeout(400);
   const so=await p.evaluate(()=>{const s=document.getElementById('sheet').getBoundingClientRect();return {l:Math.round(s.left),r:Math.round(s.right),sw:document.getElementById('sheet').scrollWidth,cw:document.getElementById('sheet').clientWidth,iw:innerWidth}});
   ok(`${w}px every-answer page fills the screen without sideways scroll`,so.l===0&&so.r===so.iw&&so.sw<=so.cw,JSON.stringify(so));
