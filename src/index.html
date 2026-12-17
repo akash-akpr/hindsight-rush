@@ -397,10 +397,12 @@ async function realScores(bank){if(!DB||!UID)return null;const key='best_'+DAY+'
   const ref=DB.doc('scores/'+UID),snap=await ref.get(),d=snap.exists?{...snap.data()}:{};
   if(!(d[key]>=bank))d[key]=Math.round(bank);d.runs=(d.runs||0)+1;await ref.set(d);
   const qs=await DB.collection('scores').get();return qs.docs.map(x=>x.data()[key]).filter(v=>Number.isFinite(v))}
-// Copy result: one line with no company names, since everyone plays the same set today.
+// Copy result: one line with no company names, since everyone plays the same set today,
+// ending with the published game's link so a friend can play.
+const GAME_URL='https://claude.ai/artifact/8seHd9owSoeqR6fYXp8ppM';
 const shareTxt=()=>{const y=PROMPTS[0].y;
-  return S.broke>=0?`I lost all ${fmt(START)} on Hindsight Rush today (${y}): out of money in round ${S.broke+1} of ${PROMPTS.length}. Your turn.`
-    :`I turned ${fmt(START)} into ${fmt(S.bank)} on Hindsight Rush today (${y}). Beat ${CMP.beat}% of ${CMP.real?'players':'simulated players'}. Your turn.`};
+  return S.broke>=0?`I lost all ${fmt(START)} on Hindsight Rush today (${y}): out of money in round ${S.broke+1} of ${PROMPTS.length}. Your turn: ${GAME_URL}`
+    :`I turned ${fmt(START)} into ${fmt(S.bank)} on Hindsight Rush today (${y}). Beat ${CMP.beat}% of ${CMP.real?'players':'simulated players'}. Your turn: ${GAME_URL}`};
 function cmp(pool,real){
   const beat=Math.round(100*pool.filter(v=>v<S.bank).length/pool.length);
   const so=pool.slice().sort((a,b)=>a-b),lo=Math.min(so[0],S.bank),hi=Math.max(so[so.length-1],S.bank)+1,N=30,bins=Array(N).fill(0);
