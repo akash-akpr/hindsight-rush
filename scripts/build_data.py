@@ -1,20 +1,55 @@
 """Turn raw prices into data/prompts.json, the answer key the game ships with.
 
-For each company and each period in config/periods.json:
+For each ticker and each period in config/periods.json:
   return   = adjusted close at the period's last trading day / adjusted close
              just before the period starts, minus 1 (dividends and splits included)
   leverage = 1x, 2x or 3x by average daily dollar volume in that period,
-             ranked across every company in the game: top 25% -> 1x,
-             next 35% -> 2x, bottom 40% -> 3x. Dollar volume stands in
-             for "how famous is this stock" until real answer counts exist.
-A company missing data for a period is left out of that period.
+             ranked across every distinct ticker in the game (a ticker listed
+             in several categories counts once): top 25% -> 1x, next 35% -> 2x,
+             bottom 40% -> 3x. Dollar volume stands in for "how famous is this
+             stock" until real answer counts exist.
+Return and leverage are per ticker per period, so they are the same in every
+category that lists the ticker.
 
-Output row per company: [ticker, name, aliases, {period_id: [return, leverage]}]
+A company missing data for a period is left out of that period's map but kept
+in its category, so the page can still recognise the name and explain why it
+doesn't count (for example, it wasn't public yet). A company with no data for
+any period is dropped.
+
+Output:
+  {"periods": [...], "prompts": [{"id", "q", "icon", "rule", "no_stock", "items"}]}
+  item = [ticker, name, aliases, {period_id: [return, leverage]}, stretch (0/1), first trading day,
+          relisted (0/1)]
+  relisted marks a ticker whose price history starts after the company was
+  first public (e.g. a re-listing), so the first trading day isn't its IPO.
+  no_stock entries are display-cased brand names, passed through as written
+  (trimmed, duplicates by normalised form dropped); the page normalises them
+  for matching.
 """
-import json, datetime, pathlib
+import json, datetime, pathlib, re, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEV_CUTS = (0.40, 0.75)  # quantiles of dollar volume for the 2x and 1x tiers
+
+
+def norm(s):
+    """Rough Python twin of the page's norm(), used only to drop duplicate no_stock entries."""
+    s = unicodedata.normalize("NFD", s.lower())
+    s = "".join(ch for ch in s if not unicodedata.combining(ch)).replace("&", " and ")
+    s = re.sub(r"['\u2019.!]", "", s)
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return re.sub(r"^the ", "", s)
+
+
+def no_stock(cat):
+    out, seen = [], set()
+    for b in cat.get("no_stock", []):
+        b = str(b).strip()
+        k = norm(b)
+        if k and k not in seen:
+            seen.add(k)
+            out.append(b)
+    return out
 
 
 def load(t):
@@ -43,30 +78,44 @@ def period_stats(d, start, end):
 def main():
     cats = json.loads((ROOT / "config/categories.json").read_text())
     periods = json.loads((ROOT / "config/periods.json").read_text())
-    rows = []  # (cat index, company, {period: (ret, dv)})
-    for k, cat in enumerate(cats):
-        for c in cat["companies"]:
-            d = load(c["ticker"])
-            stats = {}
-            if d:
-                for p in periods:
-                    s = period_stats(d, p["start"], p["end"])
-                    if s:
-                        stats[p["id"]] = s
-            if not stats:
-                print("no data:", c["ticker"])
-            rows.append((k, c, stats))
+    # Stats per distinct ticker, so a ticker in several categories is ranked once.
+    tickers = sorted({c["ticker"] for cat in cats for c in cat["companies"]})
+    stats, first_day = {}, {}  # ticker -> {period: (ret, dv)}, ticker -> first trading day
+    for t in tickers:
+        d = load(t)
+        st = {}
+        if d:
+            first_day[t] = d[0][0] if d[0] else ""
+            for p in periods:
+                s = period_stats(d, p["start"], p["end"])
+                if s:
+                    st[p["id"]] = s
+        if not st:
+            print("no data:", t)
+        stats[t] = st
+    out_stats = {t: {} for t in tickers}
     for p in periods:
-        dv = sorted(st[p["id"]][1] for _, _, st in rows if p["id"] in st)
+        dv = sorted(st[p["id"]][1] for st in stats.values() if p["id"] in st)
+        if not dv:
+            continue
         lo, hi = dv[int(len(dv) * LEV_CUTS[0])], dv[int(len(dv) * LEV_CUTS[1])]
-        for _, _, st in rows:
+        for t, st in stats.items():
             if p["id"] in st:
                 r, v = st[p["id"]]
-                st[p["id"]] = [round(r, 4), 1 if v >= hi else 2 if v >= lo else 3]
-    out = [{"q": cat["title"], "icon": cat["icon"], "items": [[c["ticker"], c["name"], c["aliases"], st] for kk, c, st in rows if kk == k]} for k, cat in enumerate(cats)]
+                out_stats[t][p["id"]] = [round(r, 4), 1 if v >= hi else 2 if v >= lo else 3]
+    out = []
+    for cat in cats:
+        items = [[c["ticker"], c["name"], c.get("aliases", []), out_stats[c["ticker"]], 1 if c.get("stretch") else 0, first_day.get(c["ticker"], ""), 1 if c.get("relisted") else 0]
+                 for c in cat["companies"] if out_stats[c["ticker"]]]
+        out.append({"id": cat["id"], "q": cat["title"], "icon": cat["icon"], "rule": cat.get("rule", ""),
+                    "no_stock": no_stock(cat), "items": items})
     (ROOT / "data/prompts.json").write_text(json.dumps({"periods": periods, "prompts": out}, ensure_ascii=False, separators=(",", ":")))
-    print("wrote data/prompts.json:", sum(len(p["items"]) for p in out), "companies,", len(periods), "periods")
-
+    n = sum(len(p["items"]) for p in out)
+    print("wrote data/prompts.json:", len(out), "categories,", n, "companies,", len(tickers), "tickers,", len(periods), "periods")
+    for p in periods:
+        short = [c["id"] for c in out if sum(1 for it in c["items"] if p["id"] in it[3]) < 8]
+        if short:
+            print(f"warning: under 8 playable companies in {p['id']}:", ", ".join(short))
 
 if __name__ == "__main__":
     main()
