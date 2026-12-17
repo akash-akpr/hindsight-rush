@@ -1,0 +1,134 @@
+"""Check config/categories.json against the downloaded prices in data/raw/.
+
+Run after `make prices`, from the repo root:
+  python3 scripts/validate_categories.py            # problems only; exit 1 if any FAIL
+  python3 scripts/validate_categories.py --names    # also list every ticker with Yahoo's name for it
+
+FAIL (must fix before merging):
+  - no price file, or Yahoo returned no data (wrong or dead ticker)
+  - prices stop more than 10 days before the last period ends (delisted or acquired)
+  - a name, alias or ticker that means two companies in one category, or matches a no_stock brand there
+  - no stats in any period, so the build would drop it (e.g. history starts after every period)
+  - a no_stock brand that is a company name or alias in any category (it has a stock)
+  - a ticker whose relisted or listed value differs between categories
+  - duplicate category ids, or a ticker listed twice in one category
+WARN (look at it):
+  - a category with fewer than 8 playable core answers in some period (thin round)
+--names prints ticker, Yahoo long name and our display names, so a person can confirm
+each ticker is the company we mean.
+"""
+import json, re, sys, datetime, pathlib, unicodedata
+from collections import defaultdict
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from build_data import load, period_stats  # same price rules as the build
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+STALE_DAYS = 10
+# Brands that share a name with a different listed company or brand elsewhere. Matching only
+# looks at the current round, so these are fine: Prime drink vs Amazon Prime, Pandora jewelry vs
+# Pandora radio, Stanley cups vs Stanley tools, The Atlantic magazine vs Atlantic Records,
+# Madden NFL vs Steve Madden, Tencent vs Tencent Music.
+HOMONYMS = {"prime", "pandora", "stanley", "atlantic", "madden", "tencent"}
+THIN = 8
+
+
+def norm(s):
+    """Python twin of the page's norm()."""
+    s = unicodedata.normalize("NFD", s.lower())
+    s = "".join(ch for ch in s if not unicodedata.combining(ch)).replace("&", " and ")
+    s = re.sub(r"['\u2019.!]", "", s)
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return re.sub(r"^the ", "", s)
+
+
+def meta(t):
+    f = ROOT / "data/raw" / f"{t}.json"
+    if not f.exists():
+        return None
+    res = (json.loads(f.read_text()).get("chart") or {}).get("result")
+    if not res or not res[0].get("timestamp"):
+        return None
+    r = res[0]
+    day = lambda x: datetime.datetime.fromtimestamp(x - 5 * 3600, datetime.timezone.utc).strftime("%Y-%m-%d")
+    m = r.get("meta", {})
+    return {"name": m.get("longName") or m.get("shortName") or "?", "first": day(r["timestamp"][0]), "last": day(r["timestamp"][-1])}
+
+
+def main():
+    cats = json.loads((ROOT / "config/categories.json").read_text())
+    periods = json.loads((ROOT / "config/periods.json").read_text())
+    end = max(p["end"] for p in periods)
+    stale = (datetime.date.fromisoformat(end) - datetime.timedelta(days=STALE_DAYS)).isoformat()
+    fails, warns = [], []
+    ids = [c["id"] for c in cats]
+    for i in {i for i in ids if ids.count(i) > 1}:
+        fails.append(f"duplicate category id {i}")
+    info, names = {}, defaultdict(set)
+    for c in cats:
+        for co in c["companies"]:
+            names[co["ticker"]].add(co["name"])
+    for t in sorted(names):
+        m = info[t] = meta(t)
+        if m is None:
+            fails.append(f"{t}: no price data (wrong or dead ticker?) used as {sorted(names[t])}")
+        elif m["last"] < stale:
+            fails.append(f"{t}: prices stop {m['last']} (delisted or acquired?) Yahoo: {m['name']}")
+        else:
+            d = load(t)
+            lst = {co.get("listed", "") for c in cats for co in c["companies"] if co["ticker"] == t}
+            if len(lst) == 1 and d and not any(period_stats(d, p["start"], p["end"]) and max(lst) < p["start"] for p in periods):
+                fails.append(f"{t}: no stats in any period, the build drops it (first price {m['first']}) used as {sorted(names[t])}")
+    for t in sorted(names):
+        for key in ("relisted", "listed"):
+            vals = {co.get(key) or None for c in cats for co in c["companies"] if co["ticker"] == t}
+            if len(vals) > 1:
+                fails.append(f"{t}: '{key}' differs between categories {sorted(map(str, vals))}")
+    everywhere = defaultdict(set)
+    for c in cats:
+        for co in c["companies"]:
+            for k in [co["name"], *co["aliases"]]:
+                everywhere[norm(k)].add(f"{c['id']}:{co['ticker']}")
+    for c in cats:
+        for b in c.get("no_stock", []):
+            if norm(b) in everywhere and norm(b) not in HOMONYMS:
+                fails.append(f"{c['id']}: no_stock '{b}' is a listed company elsewhere ({', '.join(sorted(everywhere[norm(b)])[:3])})")
+    for c in cats:
+        owner, seen = {}, set()
+        for b in c.get("no_stock", []):
+            owner[norm(b)] = "no_stock"
+        for co in c["companies"]:
+            t = co["ticker"]
+            if t in seen:
+                fails.append(f"{c['id']}: {t} listed twice")
+            seen.add(t)
+            keys = {norm(co["name"])} | {norm(a) for a in co["aliases"]}
+            if len(t) > 1:
+                keys.add(t.lower())
+            for k in keys:
+                if k in owner and owner[k] != t:
+                    fails.append(f"{c['id']}: '{k}' means both {t} and {owner[k]}")
+                owner.setdefault(k, t)
+        for p in periods:
+            n = 0
+            for co in c["companies"]:
+                m = info.get(co["ticker"])
+                if not co.get("stretch") and m and m["first"] < p["start"] and co.get("listed", "") < p["start"]:
+                    n += 1
+            if n < THIN:
+                warns.append(f"{c['id']}: only {n} core answers playable in {p['id']}")
+    if "--names" in sys.argv:
+        for t in sorted(names):
+            m = info[t]
+            print(f"{t:7} {(m or {}).get('name', '-'):45.45} {' / '.join(sorted(names[t]))}")
+        print()
+    for w in warns:
+        print("WARN", w)
+    for f in fails:
+        print("FAIL", f)
+    print(f"{len(cats)} categories, {len(names)} tickers: {len(fails)} FAIL, {len(warns)} WARN")
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main()

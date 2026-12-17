@@ -22,13 +22,23 @@ const warn=(n,c,d='')=>{res.push([c?'PASS':'WARN',n,d]);if(!c)console.log('WARN'
 const money=s=>Number(String(s).replace('−','-').replace(/[$,+\s]/g,''));
 const pay=it=>Math.max(-2500,Math.round(2500*it.r*it.l));
 const strip=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-// Today's daily set (category indexes into RAW, in play order), mirroring dailySet() in src/index.html.
-const daySet=()=>{const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+// Today's daily set (category indexes into RAW, in play order), mirroring dailySet() in src/index.html:
+// walk days from EPOCH, skip categories played in the previous GAP days, draw weighted by idle days.
+const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
  const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const EPOCH='2026-12-01',GAP=7,cap=8*GAP;
+ const num=s=>{const [y,m,dd]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,dd)/864e5)};
+ const str=n=>new Date(n*864e5).toISOString().slice(0,10);
  const ids=RAW.map((p,k)=>[p.id||String(k),k]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(x=>x[1]);
- const g=rng(hash('hindsight-rush|'+day));for(let i=ids.length-1;i>0;i--){const j=Math.floor(g()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
- return {day,set:ids.slice(0,Math.min(5,ids.length))}};
+ const n=Math.min(5,ids.length),t=num(day),last=new Map();let set=[];
+ for(let x=Math.min(num(EPOCH),t);x<=t;x++){const g=rng(hash('hindsight-rush|'+str(x))),idle=k=>last.has(k)?x-last.get(k):cap;
+  let pool=ids.filter(k=>idle(k)>GAP);set=[];
+  while(set.length<n&&pool.length){const w=pool.map(k=>Math.min(idle(k),cap)),tot=w.reduce((a,v)=>a+v,0);
+   let r=g()*tot,j=0;while(j<pool.length-1&&(r-=w[j])>=0)j++;set.push(pool[j]);pool.splice(j,1)}
+  if(set.length<n)set.push(...ids.filter(k=>!set.includes(k)).sort((a,b)=>idle(b)-idle(a)).slice(0,n-set.length));
+  set.forEach(k=>last.set(k,x))}
+ return {day,set}};
 
 (async()=>{
  const b=await chromium.launch(CH?{executablePath:CH,headless:true}:{headless:true});
@@ -44,6 +54,16 @@ const daySet=()=>{const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()
  const {day,set}=await page.evaluate(`(${daySet})()`);
  const icons=await page.evaluate(set=>set.map(k=>RAW[k].icon),set);
  ok(`intro shows today's date ${day}`,(await page.textContent('#stage')).includes(`Today's set · ${day}`));
+ // Rotation over the next 120 days: page matches the mirror, 5 distinct categories a day,
+// and (when the pool has room) no category again within 7 days.
+ const rot=await page.evaluate(`(()=>{const ds=${daySet};const out=[];const t0=Date.UTC(...'${day}'.split('-').map((v,i)=>i==1?v-1:+v));
+  for(let i=0;i<120;i++){const d=new Date(t0+i*864e5).toISOString().slice(0,10);out.push([d,dailySet(d),ds(d).set])}return [out,RAW.length]})()`);
+ const [days,poolN]=rot;
+ ok('rotation: page dailySet matches test mirror for 120 days',days.every(([,a,b])=>a.join()===b.join()),days.find(([,a,b])=>a.join()!==b.join())?.[0]||'');
+ ok('rotation: 5 distinct categories every day',days.every(([,a])=>new Set(a).size===Math.min(5,poolN)));
+ if(poolN>=40){const bad=[];days.forEach(([d,a],i)=>{for(let j=Math.max(0,i-7);j<i;j++)a.forEach(k=>{if(days[j][1].includes(k))bad.push(d+' '+RAW[k].id)})});
+  ok('rotation: no category repeats within 7 days',!bad.length,bad.slice(0,5).join(', '));
+  const seen=new Set(days.flatMap(x=>x[1]));ok(`rotation: every category plays within 120 days (${seen.size}/${poolN})`,seen.size===poolN)}
  ok(`intro has ${periods.length} period radios`,await page.locator('.per button[role=radio]').count()===periods.length);
 
  for(const [pid,btn,label] of periods){

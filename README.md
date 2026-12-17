@@ -7,12 +7,13 @@ A fast stock trivia game built on real returns. Each 30-second round names a cat
 | Path | What it is |
 | --- | --- |
 | `src/index.html` | The game: one HTML file with all CSS and JS. The data goes in at the `/*__DATA__*/null` marker. |
-| `config/categories.json` | The category pool. Each has a `rule` shown under the round title, a `no_stock` list of brands with no US-listed stock (private or listed abroad), written as players should see them ("M&M's", "OpenAI"), and companies with display names (brands people know), typing aliases, an optional `stretch` flag and an optional `relisted` flag (the ticker's price history starts later than the company was actually public, so its first trading day isn't an IPO date). The same ticker can appear in several categories with its own name and aliases there. |
+| `config/categories.json` | The category pool. Each has a `rule` shown under the round title, a `no_stock` list of brands with no US-listed stock (private or listed abroad), written as players should see them ("M&M's", "OpenAI"), and companies with display names (brands people know), typing aliases, an optional `stretch` flag and an optional `relisted` flag (the ticker's price history starts later than the company was actually public, so its first trading day isn't an IPO date), and an optional `listed` date (the day a company that went public through a SPAC merger started trading as itself; periods starting before it are left out, since the ticker's earlier prices belong to the shell company). Both apply to the ticker in every category. The same ticker can appear in several categories with its own name and aliases there. |
 | `config/periods.json` | Selectable time periods. The first one is the default. |
 | `scripts/fetch_prices.py` | Downloads daily prices from Yahoo Finance into `data/raw/` (git-ignored). |
 | `scripts/build_data.py` | Computes each ticker's return and leverage per period into `data/prompts.json`, plus a 32-point price path per ticker and period for the chart drawn on each guess. |
 | `src/dev.js` | Dev tools, pasted into `dist/dev.html` only (see [Dev build](#dev-build)). |
 | `scripts/build_page.py` | Inlines the data into the page and writes `dist/index.html` and `dist/dev.html`. |
+| `scripts/validate_categories.py` | Checks the category config against downloaded prices: dead or delisted tickers, names or aliases that mean two companies in one round, and thin rounds. `--names` lists every ticker with Yahoo's name for it. Run after `make prices`; exits 1 on any FAIL. |
 | `scripts/analysis/balance.py` | Flags thin or lopsided rounds per category and period in `data/prompts.json` and compares returns and leverage with an older build. Run from the repo root after `make` (see below). |
 | `reports/balance/` | Saved balance reports. |
 | `dist/index.html` | The built, self-contained game. Open it in a browser or host it anywhere. |
@@ -28,7 +29,7 @@ make          # build data/prompts.json and dist/index.html (and dist/dev.html)
 make dev      # rebuild the page, serve it locally and open dist/dev.html
 ```
 
-To add a company, add it to `config/categories.json` and run `make prices && make`. To add a period, add it to `config/periods.json` (widen `--start`/`--end` in `fetch_prices.py` if needed) and run `make`.
+To add a company or category, add it to `config/categories.json`, run `make prices`, then `python3 scripts/validate_categories.py --names` (fix every FAIL and check the names), then `make`. To add a period, add it to `config/periods.json` (widen `--start`/`--end` in `fetch_prices.py` if needed) and run `make`.
 
 To check balance against the previous build, save the old answer key and compare:
 
@@ -55,7 +56,7 @@ Dev runs never save scores.
 
 ## Daily set
 
-The page ships every category. Each day it picks 5 of them, with no repeats and in a shuffled order, seeded from the player's local calendar date (`YYYY-MM-DD`). Everyone playing on the same date gets the same 5, and replaying that day gives the same 5. The period the player picks still decides the returns. The date shows on the start and result screens and in the share text. Adding, removing or renaming category ids changes the set for every date.
+The page ships every category (about 100). Each day it picks 5 of them, seeded from the player's local calendar date (`YYYY-MM-DD`), so everyone playing on the same date gets the same 5, and replaying that day gives the same 5. The pick is a rotation: starting from 2026-12-01 the page replays the schedule one day at a time, never picks a category that was played in the previous 7 days, and draws the rest weighted by how long each has been idle, so every category comes round regularly. It needs no server or saved state. The period the player picks still decides the returns. The date shows on the start and result screens and in the share text. Adding, removing or renaming category ids changes the schedule for every date.
 
 ## How scoring works
 

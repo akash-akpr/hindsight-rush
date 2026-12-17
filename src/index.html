@@ -217,9 +217,23 @@ function keys(it){const k=new Set([norm(it[1]),...it[2].map(norm)]);if(it[0].len
 // Daily set: everyone gets the same ROUNDS categories on the same local calendar date.
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+// Rotation: walk forward one day at a time from EPOCH. A category played in the previous GAP days
+// can't come back; the rest are drawn without replacement, weighted by how long they've been idle,
+// so nothing waits forever. Stateless, so every player computes the same schedule.
+// If the pool is too small to honour GAP, the least recently played fill the gap.
+const EPOCH='2026-12-01',GAP=7;
+const dayNum=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+const dayStr=n=>new Date(n*864e5).toISOString().slice(0,10);
 function dailySet(day){const ids=RAW.map((p,k)=>[p.id||String(k),k]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(x=>x[1]);
-  const g=rng(hash('hindsight-rush|'+day));for(let i=ids.length-1;i>0;i--){const j=Math.floor(g()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
-  return ids.slice(0,Math.min(ROUNDS,ids.length))}
+  const n=Math.min(ROUNDS,ids.length),t=dayNum(day),last=new Map(),cap=8*GAP;let set=[];
+  for(let d=Math.min(dayNum(EPOCH),t);d<=t;d++){
+    const g=rng(hash('hindsight-rush|'+dayStr(d))),idle=k=>last.has(k)?d-last.get(k):cap;
+    let pool=ids.filter(k=>idle(k)>GAP);set=[];
+    while(set.length<n&&pool.length){const w=pool.map(k=>Math.min(idle(k),cap)),tot=w.reduce((a,v)=>a+v,0);
+      let r=g()*tot,j=0;while(j<pool.length-1&&(r-=w[j])>=0)j++;set.push(pool[j]);pool.splice(j,1)}
+    if(set.length<n)set.push(...ids.filter(k=>!set.includes(k)).sort((a,b)=>idle(b)-idle(a)).slice(0,n-set.length));
+    set.forEach(k=>last.set(k,d))}
+  return set}
 // items: playable this period; gone: in the category but no prices for this period (kept so the name is recognised)
 function setPeriod(k){PER=k;const lab=PERIODS.find(x=>x[0]===k)[1],pd=DATA.periods.find(x=>x.id===k);
   PROMPTS=SET.map(n=>{const p=RAW[n];return {q:p.q,icon:p.icon,rule:p.rule||'',y:lab,
