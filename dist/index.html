@@ -113,13 +113,13 @@ summary{cursor:pointer;font-weight:800;font-size:15px;text-transform:uppercase;m
 @media (max-width:420px){.cx .lv{display:none}.cx .sv{display:inline}.curve,.cx{margin-left:22px;margin-right:22px}.cx span:first-child,.cx span:last-child{transform:translateX(-50%);text-align:center}.row{grid-template-columns:3em minmax(0,1fr) auto;gap:0 8px}.row em{font-size:26px}.btns{grid-template-columns:1fr}}
 /* desktop: wider page, two columns per screen (stacked on phones) */
 @media (min-width:1000px){
-main{max-width:1320px;min-height:100dvh;padding:28px 56px 72px}
+main{max-width:none;min-height:100dvh;padding:28px clamp(32px,4vw,96px) 72px}
 .top{margin-bottom:40px;padding-bottom:18px;box-shadow:inset 0 -3px 0 var(--fg)}
 .top h1{font-size:24px}
-.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 72px;align-items:start}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(48px,5vw,120px);align-items:start}
 .split>.side{position:sticky;top:28px}
 .end>.side{position:static}
-h2{font-size:clamp(72px,7.4vw,128px)}
+h2{font-size:clamp(72px,7.4vw,200px)}
 .tag{font-size:22px;margin-top:22px}
 .intro .rules{margin-top:0}
 .intro .split{align-items:center;min-height:calc(100dvh - 220px)}
@@ -129,7 +129,8 @@ h2{font-size:clamp(72px,7.4vw,128px)}
 .board{max-height:calc(100dvh - 200px)}
 .rh{font-size:30px}
 .sum b{font-size:clamp(72px,7vw,104px)}
-.big{font-size:min(220px,calc((min(52vw,680px) - 40px)/(var(--n,7)*.6)))}
+.big{font-size:min(260px,calc((48vw - 80px)/(var(--n,7)*.6)));margin-top:.14em}
+.rules span{max-width:44em}
 .curve{height:200px}
 .dist{height:130px}
 .end .side h3:first-of-type{margin-top:24px}
