@@ -6,102 +6,99 @@
 <title>Hindsight Rush</title>
 <meta name="claude:search" content="Hindsight Rush is a fast stock trivia game built on real returns. Each 30-second round names a category, like restaurant chains, for 2026 year to date or another period you pick; brands, company names or tickers all count, and every company you type gets $1,000 of your pretend money at its real return, and lesser-known stocks carry 2x or 3x leverage. Five rounds end with every answer ranked, your total, a shareable emoji grid and how you compare with other players, like Krillion or a daily trivia game.">
 <style>
-:root{color-scheme:light dark;
---paper:light-dark(#f4efe4,#14120e);--ink:light-dark(#1a1814,#ece5d6);--mute:light-dark(#5b5447,#a69e8d);
---hair:light-dark(#d3c9b5,#3a352b);--hi:light-dark(#f6e08a,#3e3416);
---up:light-dark(#0d6a38,#5cc98d);--dn:light-dark(#b0241c,#ff7a6b);
---serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
---mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+:root{color-scheme:light dark;--c:#ffd23f;--ink:#111;
+--bg:light-dark(var(--c),var(--ink));--fg:light-dark(var(--ink),var(--c));
+--cond:"Avenir Next Condensed","HelveticaNeue-CondensedBlack","Helvetica Neue Condensed Black","Arial Narrow",Impact,"Roboto Condensed",sans-serif-condensed,sans-serif;
+--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
 --out:cubic-bezier(.2,.7,.2,1)}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:var(--c);--fg:var(--ink)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
-main{max-width:720px;margin:0 auto;padding:20px max(18px,env(safe-area-inset-left,0px)) 40px}
-h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(30px,7vw,46px);line-height:.95}
-h2{font-size:clamp(30px,7.5vw,52px);line-height:1}
-h3{font-size:19px;line-height:1.2;margin:26px 0 8px}
-.mono,.k,.bank,.tk,.lev,em,.per button,.big,.axis,.sq{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
-.top{display:flex;justify-content:space-between;align-items:end;gap:6px 16px;flex-wrap:wrap;padding-bottom:12px;border-bottom:4px double var(--ink);margin-bottom:22px}
-.top p{margin:6px 0 0;color:var(--mute);font-style:italic}
-.bank{text-align:right;margin-left:auto}
-.bank .k{display:block}
-.bank b{font-size:30px;line-height:1;font-weight:700}
-.w{color:var(--up)}.l{color:var(--dn)}
-strong{font-weight:700}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 17px/1.4 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:16px max(18px,env(safe-area-inset-left,0px)) 48px}
+h1,h2,h3,.cond{font-family:var(--cond);font-weight:800;text-transform:uppercase;margin:0}
+h2{font-size:clamp(46px,13vw,104px);line-height:.88;letter-spacing:-.01em;overflow-wrap:anywhere}
+h3{font-size:clamp(24px,6vw,32px);line-height:1;margin:34px 0 10px}
+p{margin:0}
+.k{font:700 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* header */
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+.top h1{font-size:19px;letter-spacing:.01em}
+.bank{text-align:right}
+.bank b{display:block;font:800 clamp(30px,8vw,40px)/.9 var(--cond);font-variant-numeric:tabular-nums}
 /* intro */
-.rules{margin:18px 0 26px;padding:0;list-style:none;border-top:1px solid var(--ink)}
-.rules li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--hair)}
-.rules b{font:700 15px/1.6 var(--mono);color:var(--mute)}
-.per{display:flex;flex-wrap:wrap;border:1px solid var(--ink);margin:6px 0 14px}
-.per button{flex:1 1 0;min-width:max-content;white-space:nowrap;font-variant-numeric:tabular-nums;min-height:46px;border:0;border-left:1px solid var(--ink);font-size:14px;font-weight:400;padding:0 4px;background:none}
-.per button:first-child{border-left:0}
-.per button.on{background:var(--ink);color:var(--paper);font-weight:700}
+.tag{font-weight:700;font-size:18px;margin:12px 0 4px}
+.rules{list-style:none;padding:0;margin:18px 0 28px;display:grid;gap:14px}
+.rules li{display:grid;grid-template-columns:1.1em minmax(0,1fr);gap:14px;align-items:start}
+.rules b{font:800 52px/.8 var(--cond)}
+.per{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.per button{flex:1 1 0;min-width:max-content;white-space:nowrap;font-variant-numeric:tabular-nums;min-height:48px;padding:0 4px;font-size:15px;box-shadow:inset 0 0 0 3px var(--fg)}
+.per button.on{background:var(--fg);color:var(--bg)}
 /* buttons */
-button{font:700 17px var(--serif);min-height:54px;border:1px solid var(--ink);border-radius:0;background:none;color:var(--ink);cursor:pointer;padding:0 18px;transition:transform .12s var(--out)}
-button:hover{background:var(--hi)}
-button:active{transform:translateY(1px)}
-button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-button.p{background:var(--ink);color:var(--paper);width:100%}
-button.p:hover{background:var(--ink);text-decoration:underline;text-underline-offset:4px}
+button{font:800 17px var(--sans);text-transform:uppercase;letter-spacing:.03em;min-height:58px;border:0;border-radius:0;background:none;color:var(--fg);cursor:pointer;padding:0 18px;box-shadow:inset 0 -5px 0 var(--fg);transition:transform .1s var(--out)}
+button:active{transform:translateY(2px)}
+button:focus-visible,summary:focus-visible,.board:focus-visible,input:focus-visible{outline:4px solid var(--fg);outline-offset:3px}
+button.p{background:var(--fg);color:var(--bg);box-shadow:none;width:100%}
+button.p:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
 /* round */
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
-#secs{font:700 28px/1 var(--mono)}
-#secs.low{color:var(--dn)}
-.clock{height:3px;background:var(--hair);margin:16px 0 22px}
-.clock i{display:block;height:100%;background:var(--ink);transform-origin:left;transition:transform .1s linear}
-.clock i.low{background:var(--dn)}
-input{width:100%;font:400 24px var(--serif);min-height:56px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);padding:4px 0}
-input::placeholder{color:var(--mute);font-style:italic;opacity:1}
-input:focus{outline:none;border-bottom-width:4px;padding-bottom:2px}
+.head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.secs{font:800 clamp(120px,36vw,210px)/.78 var(--cond);font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:6px 0 14px -.04em}
+.secs.low{background:var(--fg);color:var(--bg);display:inline-block;padding:0 .06em}
+.clock{height:10px;background:color-mix(in srgb,var(--fg) 22%,transparent);margin:16px 0 14px}
+.clock i{display:block;height:100%;background:var(--fg);transform-origin:left;transition:transform .1s linear}
+input{width:100%;font:700 24px var(--sans);min-height:62px;border:0;border-radius:0;background:var(--fg);color:var(--bg);padding:0 16px}
+input::placeholder{color:var(--bg);opacity:.72}
+input:focus{outline:none}
 input.bad{animation:shake .25s var(--out)}
-@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.msg{min-height:24px;font-size:15px;font-style:italic;color:var(--dn);margin:8px 0 10px}
-/* ledger rows: chips, boards, recap */
-.chips{border-top:1px solid var(--ink)}
-.row{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:0 12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--hair)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.msg{min-height:26px;font-weight:700;font-size:15px;margin:8px 0 6px}
+/* rows */
+.row{display:grid;grid-template-columns:3.6em minmax(0,1fr) auto;gap:0 12px;align-items:baseline;padding:8px 0}
 .chips .row{animation:in .2s var(--out)}
-@keyframes in{from{opacity:0;transform:translateY(-6px)}}
-.tk{font-size:13px;color:var(--mute);letter-spacing:.02em}
-.row small{display:block;color:var(--mute);font-size:14px}
-.row em{font-style:normal;font-weight:700;font-size:17px;text-align:right}
-.row.mine{background:var(--hi)}
-.board .row{padding:9px 6px}
-.lev{display:inline-block;white-space:nowrap;font-size:11px;font-weight:700;line-height:1;padding:3px 4px;margin-left:7px;border:1px solid var(--ink);vertical-align:3px}
-.lev.l3{background:var(--ink);color:var(--paper)}
-.sum{display:flex;gap:8px 32px;flex-wrap:wrap;align-items:baseline;margin:14px 0 4px;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.sum b{font:700 30px/1 var(--mono)}
-.sum .k{margin-bottom:4px}
-.board{max-height:46vh;overflow:auto;border-top:1px solid var(--ink);margin:0 0 20px}
-.note{color:var(--mute);font-size:14px;font-style:italic;margin:0 0 12px}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.tk{font:700 13px var(--sans);letter-spacing:.02em}
+.row strong{font-size:18px;font-weight:700}
+.row small{display:block;font-size:14px;font-weight:500}
+.nw{white-space:nowrap}
+.row em{font:800 30px/1 var(--cond);font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.row em.l,.rh em.l,.sum b.l{background:var(--fg);color:var(--bg);padding:2px 6px}
+.row em.say{font:800 14px var(--sans);text-transform:uppercase}
+.row.mine{box-shadow:inset 6px 0 0 var(--fg);padding-left:14px;background:color-mix(in srgb,var(--fg) 9%,transparent)}
+.lev{display:inline-block;white-space:nowrap;font:800 11px/1 var(--sans);padding:3px 4px;margin-left:7px;vertical-align:3px;box-shadow:inset 0 0 0 2px var(--fg)}
+.lev.l3{background:var(--fg);color:var(--bg)}
+.note .lev{margin-left:0;vertical-align:1px}
+.sum{display:flex;gap:10px 36px;flex-wrap:wrap;align-items:end;margin:18px 0 4px}
+.sum b{display:inline-block;font:800 clamp(52px,15vw,80px)/.9 var(--cond);font-variant-numeric:tabular-nums}
+.board{max-height:48vh;overflow:auto;margin:0 0 22px}
+.note{font-size:14px;font-weight:500;margin:0 0 12px}
 /* end */
-.big{font-size:clamp(52px,15vw,96px);font-weight:700;line-height:1;letter-spacing:-.04em;margin:4px 0 18px}
-.grid{display:grid;gap:4px;margin:0 0 8px}
-.grid div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px;padding:3px 0;border-bottom:1px solid var(--hair)}
-.grid span{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sq{font-size:19px;letter-spacing:.12em;line-height:1.2}
-.dist{display:flex;align-items:end;gap:2px;height:96px;margin:14px 0 0;border-bottom:1px solid var(--ink)}
-.dist i{flex:1;background:var(--hair)}
-.dist i.me{background:var(--ink)}
-.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:4px 0 10px}
-.recap section{border-top:1px solid var(--ink);padding:10px 0 2px;margin-top:6px}
-.rh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:18px;margin-bottom:2px}
-.rh em{font:700 17px var(--mono);font-style:normal}
-details{margin:4px 0 10px}
-summary{cursor:pointer;font-size:15px;font-style:italic;min-height:36px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
-details .board{margin-top:4px}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--paper);font:15px var(--mono);padding:10px 16px;opacity:0;transition:opacity .18s var(--out),transform .18s var(--out);pointer-events:none}
+.big{font:800 clamp(84px,27vw,180px)/.82 var(--cond);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:8px 0 22px -.03em}
+.grid{display:grid;margin:0 0 8px;padding:0;list-style:none}
+.grid li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:700;padding:4px 0}
+.grid li>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sq{font-size:22px;letter-spacing:.1em;line-height:1}
+.dist{display:flex;align-items:end;gap:2px;height:100px;margin:12px 0 0}
+.dist i{flex:1;background:color-mix(in srgb,var(--fg) 26%,transparent)}
+.dist i.me{background:var(--fg)}
+.axis{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin:6px 0 12px}
+.recap section{margin-top:22px}
+.rh{display:flex;justify-content:space-between;align-items:end;gap:10px;font:800 26px/1 var(--cond);text-transform:uppercase;margin-bottom:6px}
+.rh em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+.rh span{min-width:0}
+details{margin:4px 0 8px}
+summary{cursor:pointer;font-weight:800;font-size:15px;text-transform:uppercase;min-height:40px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--fg);color:var(--bg);font:800 15px var(--sans);text-transform:uppercase;padding:12px 18px;opacity:0;transition:opacity .18s var(--out),transform .18s var(--out);pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:420px){.row{grid-template-columns:3.4em minmax(0,1fr) auto;gap:0 8px}.btns{grid-template-columns:1fr}}
+@media (max-width:420px){.row{grid-template-columns:3em minmax(0,1fr) auto;gap:0 8px}.row em{font-size:26px}.btns{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<header class="top"><div><h1>Hindsight Rush</h1><p>Name stocks fast. Get paid in real returns.</p></div>
+<header class="top"><h1>Hindsight Rush</h1>
 <div class="bank"><span class="k">Your money</span><b id="bank">$10,000</b></div></header>
 <div id="stage"></div>
 </main>
@@ -118,7 +115,7 @@ let PER=DATA.periods[0].id,PROMPTS=[],KEYS=[],CROWD=[];
 const $=s=>document.getElementById(s);
 const fmt=v=>(v<0?'−':'')+'$'+Math.round(Math.abs(v)).toLocaleString('en-US');
 const sfmt=v=>(v>=0?'+':'−')+'$'+Math.round(Math.abs(v)).toLocaleString('en-US');
-const pct=v=>(v>=0?'+':'')+Math.round(v*100)+'%';
+const pct=v=>(v>=0?'+':'−')+Math.abs(Math.round(v*100))+'%';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/['’.!]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^the /,'');
 const pnl=(it)=>Math.max(-STAKE,STAKE*it[3]*it[4]);
@@ -136,20 +133,25 @@ function match(raw){
   if(q.length>=5){let best=-1,bd=9;K.forEach((ks,j)=>ks.forEach(k=>{if(k.length<4)return;const d=lev(q,k);if(d<bd){bd=d;best=j}}));if(bd<=(q.length>=9?2:1))return best}
   return -1}
 
-function tick(){const to=S.bank;cancelAnimationFrame(raf);const from=shown,t0=performance.now();
-  const st=t=>{const k=Math.min(1,Math.max(0,(t-t0)/500));shown=from+(to-from)*k;$('bank').textContent=fmt(shown);if(k<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)}
+const CALM=matchMedia('(prefers-reduced-motion: reduce)');
+function tick(){const to=S.bank;cancelAnimationFrame(raf);if(CALM.matches){shown=to;$('bank').textContent=fmt(to);return}const from=shown,t0=performance.now();
+  const st=t=>{const k=Math.min(1,Math.max(0,(t-t0)/300)),e=1-(1-k)**3;shown=from+(to-from)*e;$('bank').textContent=fmt(shown);if(k<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)}
 
+const COL=['#ff5a1f','#4cc3ff','#ff8fc7','#b9a6ff','#3fd6b6'],HOME='#ffd23f';
+const scene=c=>document.documentElement.style.setProperty('--c',c);
 const arr=v=>v>=0?'▲':'▼';
-const chg=v=>`<span style="white-space:nowrap">${arr(v)} ${pct(v)}</span>`;
+const chg=v=>`<span class="nw">${arr(v)} ${pct(v)}</span>`;
 const levTag=x=>x>1?`<span class="lev l${x}">${x}×</span>`:'';
-const nm=it=>{const w=esc(it[1]).split(' '),z=w.pop();return `<strong>${w.length?w.join(' ')+' ':''}<span style="white-space:nowrap">${z}${levTag(it[4])}</span></strong>`};
-const row=(it,v,mine,y)=>`<div class="row${mine?' mine':''}"><span class="tk">${esc(it[0])}</span><span>${nm(it)}<small>${chg(it[3])}${y?' in '+esc(y):''}</small></span><em class="${v>=0?'w':'l'}">${sfmt(v)}</em></div>`;
+const nm=it=>{const w=esc(it[1]).split(' '),z=w.pop();return `<strong>${w.length?w.join(' ')+' ':''}<span class="nw">${z}${levTag(it[4])}</span></strong>`};
+const row=(it,v,mine,y)=>`<div class="row${mine?' mine':''}">${mine?'<span class="vh">Your pick: </span>':''}<span class="tk">${esc(it[0])}</span><span>${nm(it)}<small>${chg(it[3])}${y?' in '+esc(y):''}</small></span><em class="${v>=0?'w':'l'}">${sfmt(v)}</em></div>`;
 function intro(){
-  $('stage').innerHTML=`<h2>Five rounds. Thirty seconds each.</h2>
+  scene(HOME);
+  $('stage').innerHTML=`<h2>5 rounds.<br>30 seconds.</h2>
+  <p class="tag">Name stocks fast. Get paid in real returns.</p>
   <ol class="rules">
-   <li><b>01</b><span>Each round names a category, like <strong>Restaurant chains</strong>. Returns are for the period you pick below.</span></li>
-   <li><b>02</b><span>Type as many companies as you can. Brands, company names and tickers all count: <strong>Chili's</strong>, <strong>Brinker</strong> or <strong>EAT</strong>. Each one puts <strong>$1,000</strong> of your money in that stock.</span></li>
-   <li><b>03</b><span>Lesser-known stocks get <strong>2× or 3×</strong> leverage. Big wins, bigger risks. You can lose at most $1,000 per name.</span></li></ol>
+   <li><b>1</b><span>Each round names a category, like <strong>Restaurant chains</strong>. Returns are for the period you pick below.</span></li>
+   <li><b>2</b><span>Type as many companies as you can. Brands, company names and tickers all count: <strong>Chili's</strong>, <strong>Brinker</strong> or <strong>EAT</strong>. Each one puts <strong>$1,000</strong> of your money in that stock.</span></li>
+   <li><b>3</b><span>Lesser-known stocks get <strong>2× or 3×</strong> leverage. Big wins, bigger risks. You can lose at most $1,000 per name.</span></li></ol>
   <p class="k" id="perl">Returns for</p>
   <div class="per" role="radiogroup" aria-labelledby="perl">${PERIODS.map(([k,l,btn])=>`<button role="radio" aria-checked="${k===PER}" data-k="${k}" class="${k===PER?'on':''}">${esc(btn)}</button>`).join('')}</div>
   <button class="p" id="go">Start with $10,000</button>`;
@@ -157,8 +159,9 @@ function intro(){
   $('go').onclick=()=>{setPeriod(PER);S.phase='play';play()};}
 
 function play(){
-  const p=PROMPTS[S.i];S.picks[S.i]=S.picks[S.i]||[];left=SECS;
-  $('stage').innerHTML=`<div class="head"><p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)}</p><span id="secs" aria-label="seconds left">${SECS}</span></div>
+  const p=PROMPTS[S.i];S.picks[S.i]=S.picks[S.i]||[];left=SECS;scene(COL[S.i%COL.length]);
+  $('stage').innerHTML=`<p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)}</p>
+   <p class="secs"><span id="secs">${SECS}</span><span class="vh"> seconds left</span></p>
    <h2>${esc(p.q)}</h2>
    <div class="clock"><i id="bar"></i></div>
    <form id="f" autocomplete="off"><input id="q" placeholder="Brand, company or ticker" enterkeyhint="send" autocapitalize="off" spellcheck="false" aria-label="Company name"></form>
@@ -167,7 +170,7 @@ function play(){
   $('q').focus();
   $('f').onsubmit=e=>{e.preventDefault();submit()};
   const t0=performance.now();clearInterval(timer);
-  timer=setInterval(()=>{left=Math.max(0,SECS-(performance.now()-t0)/1000);const lo=left<6;$('bar').style.transform=`scaleX(${left/SECS})`;$('bar').className=lo?'low':'';$('secs').className=lo?'low':'';$('secs').textContent=Math.ceil(left);if(left<=0){clearInterval(timer);roundEnd()}},100);
+  timer=setInterval(()=>{left=Math.max(0,SECS-(performance.now()-t0)/1000);const lo=left<6;$('bar').style.transform=`scaleX(${left/SECS})`;$('secs').parentNode.className='secs'+(lo?' low':'');$('secs').textContent=Math.ceil(left);if(left<=0){clearInterval(timer);roundEnd()}},100);
 }
 function submit(){
   const inp=$('q'),raw=inp.value;if(!raw.trim())return;
@@ -185,11 +188,11 @@ function roundEnd(){
   const last=S.i===PROMPTS.length-1;
   const board=p.items.map((it,i)=>[it,i,pnl(it)]).sort((a,b)=>b[2]-a[2]);
   $('stage').innerHTML=`<p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)} · time's up</p>
-   <h2>${esc(p.q)}</h2>
+   <h2 style="margin-top:10px">${esc(p.q)}</h2>
    <div class="sum"><div><p class="k">Names</p><b>${mine.length}</b></div><div><p class="k">This round</p><b class="${g>=0?'w':'l'}">${sfmt(g)}</b></div></div>
    <h3>Every answer, best to worst</h3>
-   <p class="note">Your picks are highlighted. <span class="lev l3">3×</span> marks the deep cuts.</p>
-   <div class="board">${board.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div>
+   <p class="note">A bar on the left marks your picks. <span class="lev l3">3×</span> marks the deep cuts.</p>
+   <div class="board" tabindex="0" role="region" aria-label="Every answer">${board.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div>
    <button class="p" id="nx">${last?'See your result':'Next round →'}</button>`;
   $('nx').onclick=()=>{if(last){S.phase='end';end()}else{S.i++;play()}};$('nx').focus();
 }
@@ -204,7 +207,9 @@ async function realScores(){if(!DB||!UID)return null;const key='best_'+PER;
   const qs=await DB.collection('scores').get();return qs.docs.map(x=>x.data()[key]).filter(v=>Number.isFinite(v))}
 const ICON=RAW.map(p=>p.icon);
 const gridTxt=()=>PROMPTS.map((p,k)=>ICON[k]+' '+((S.picks[k]||[]).map(i=>{const it=p.items[i],v=pnl(it);return v<0?'🟥':it[4]===3?'💎':'🟩'}).join('')||'—')).join('\n');
-const gridHtml=()=>PROMPTS.map((p,k)=>`<div><span>${esc(p.q)}</span><span class="sq">${(S.picks[k]||[]).map(i=>{const it=p.items[i],v=pnl(it);return v<0?'<b class="l">×</b>':it[4]===3?'<b class="w">◆</b>':'<b class="w">■</b>'}).join('')||'<b>–</b>'}</span></div>`).join('');
+const gridHtml=()=>PROMPTS.map((p,k)=>{const ks=(S.picks[k]||[]).map(i=>{const it=p.items[i];return pnl(it)<0?'l':it[4]===3?'d':'w'}),n=t=>ks.filter(x=>x===t).length;
+  const say=ks.length?[[n('w'),'gain'],[n('d'),'deep cut'],[n('l'),'loss']].filter(x=>x[0]).map(([c,w])=>c+' '+w+(c>1?(w==='loss'?'es':'s'):'')).join(', '):'no picks';
+  return `<li><span>${esc(p.q)}</span><span class="sq" role="img" aria-label="${say}">${ks.map(x=>x==='l'?'×':x==='d'?'◆':'■').join('')||'–'}</span></li>`}).join('');
 function cmp(pool,real){
   const beat=Math.round(100*pool.filter(v=>v<S.bank).length/pool.length);
   const so=pool.slice().sort((a,b)=>a-b),lo=Math.min(so[0],S.bank),hi=Math.max(so[so.length-1],S.bank)+1,N=30,bins=Array(N).fill(0);
@@ -212,23 +217,24 @@ function cmp(pool,real){
   const mb=Math.min(N-1,Math.max(0,Math.floor((S.bank-lo)/(hi-lo)*N))),mx=Math.max(...bins);
   return {beat,html:`<h3>Better than ${beat}% of ${real?pool.length.toLocaleString('en-US')+' players':'simulated players'}</h3>
    <div class="dist" aria-hidden="true">${bins.map((v,k)=>`<i class="${k===mb?'me':''}" style="height:${Math.max(3,v/mx*100)}%"></i>`).join('')}</div>
-   <div class="axis" aria-hidden="true"><span>${fmt(lo)}</span><span>${fmt(hi)}</span></div>
+   <div class="axis" aria-hidden="true"><span>${fmt(lo)}</span><span>${fmt(hi-1)}</span></div>
    <p class="note">${real?`Best scores from every player for ${esc(PROMPTS[0].y)}.`:`Compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round. Real players replace them once ${REAL_MIN} people have played this period.`}</p>`}}
 let BEAT=0;
 function end(){
+  scene(HOME);
   const c=cmp(CROWD,false);BEAT=c.beat;
   $('stage').innerHTML=`<p class="k">Your $10,000 became</p>
-   <p class="big ${S.bank>=START?'w':'l'}">${fmt(S.bank)}</p>
-   <div class="grid" aria-label="Your picks by round">${gridHtml()}</div>
+   <p class="big">${fmt(S.bank)}</p>
+   <ul class="grid" aria-label="Your picks by round">${gridHtml()}</ul>
    <p class="note">■ gain · ◆ 3× deep cut that paid · × loss</p>
    <div id="cmp">${c.html}</div>
    <h3>Best answer each round</h3>
-   <div class="board" style="max-height:none">${PROMPTS.map((p,k)=>{const b=p.items.map((it,i)=>[it,i,pnl(it)]).sort((x,y)=>y[2]-x[2])[0],got=(S.picks[k]||[]).includes(b[1]);return `<div class="row${got?' mine':''}"><span class="tk">${esc(b[0][0])}</span><span>${nm(b[0])}<small>${esc(p.q)} · ${chg(b[0][3])}</small></span><em class="${got?'w':''}" style="font-family:var(--serif);font-weight:400;font-style:italic">${got?'You got it':'Missed'}</em></div>`}).join('')}</div>
+   <div>${PROMPTS.map((p,k)=>{const b=p.items.map((it,i)=>[it,i,pnl(it)]).sort((x,y)=>y[2]-x[2])[0],got=(S.picks[k]||[]).includes(b[1]);return `<div class="row${got?' mine':''}"><span class="tk">${esc(b[0][0])}</span><span>${nm(b[0])}<small>${esc(p.q)} · ${chg(b[0][3])}</small></span><em class="say">${got?'You got it':'Missed'}</em></div>`}).join('')}</div>
    <h3>Your answers</h3>
    <div class="recap">${PROMPTS.map((p,k)=>{const mine=S.picks[k]||[],tot=mine.reduce((x,i)=>x+pnl(p.items[i]),0),all=p.items.map((it,i)=>[it,i,pnl(it)]).sort((x,y)=>y[2]-x[2]);
      return `<section><div class="rh"><span>${esc(p.q)}</span><em class="${tot>=0?'w':'l'}">${sfmt(tot)}</em></div>
      ${mine.length?mine.map(i=>row(p.items[i],pnl(p.items[i]),false)).join(''):'<p class="note">No answers this round.</p>'}
-     <details><summary>All ${p.items.length} answers</summary><div class="board">${all.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div></details></section>`}).join('')}</div>
+     <details><summary>All ${p.items.length} answers</summary><div class="board" tabindex="0" role="region" aria-label="All ${p.items.length} answers for ${esc(p.q)}">${all.map(([it,i,v])=>row(it,v,mine.includes(i))).join('')}</div></details></section>`}).join('')}</div>
    <div class="btns"><button class="p" id="share">Copy result</button><button id="again">Play again</button></div>`;
   $('share').onclick=async()=>{try{await navigator.clipboard.writeText(`Hindsight Rush 💸\n$10,000 → ${fmt(S.bank)} (better than ${BEAT}%)\n${gridTxt()}`);toast('Copied. Paste it anywhere.')}catch{toast('Copy blocked here')}};
   $('again').onclick=()=>{S={i:0,bank:START,picks:[],phase:'intro'};shown=START;$('bank').textContent=fmt(START);intro()};

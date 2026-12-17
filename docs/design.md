@@ -50,17 +50,30 @@ The subject gives us an identity: markets, tickers, the financial pages.
 - **Bold poster.** One flat colour per round, huge condensed numerals for the
   bank, black type, no borders at all.
 
-**Newsprint and tape is built as a candidate** on branch `worktree-ui-newsprint`
-(not yet chosen). Its tokens: paper `#f4efe4` / ink `#1a1814` (dark: `#14120e` /
-`#ece5d6`), gain `#0d6a38` / loss `#b0241c`, highlighter `#f6e08a` for the
-player's own picks. Serif stack (Iowan Old Style, Palatino, Georgia) for
-headlines and body, `ui-monospace` for tickers, dollars and kickers. Hairline
-and double rules instead of cards, square corners, gains and losses also
-marked by sign and ▲/▼. One motion moment: the bank count-up.
+**Chosen (2026-12-16): Bold poster.** Akash picked it from the five mocks in
+`docs/mocks/styles.html` because it catches the eye and is the easiest to
+build on. It is less on-theme than Newsprint, which stays on branch
+`worktree-ui-newsprint` if we go back.
 
-The designer mocks all three on the real game screens so Akash can pick one.
-After that, this section records the choice and its tokens (colours, type
-scale, spacing, radius, motion).
+Tokens:
+
+- **Colour:** one flat colour per screen, set through `--c`. Intro and results
+  `#ffd23f`, rounds `#ff5a1f`, `#4cc3ff`, `#ff8fc7`, `#b9a6ff`, `#3fd6b6`. Ink
+  `#111`. Light mode is ink on colour, dark mode is colour on ink. Ink on every
+  colour is at least 6:1.
+- **Gain and loss:** no red or green. A gain is plain ink with `+` and ▲; a
+  loss is an inverted ink block with `−` and ▼. Your own picks get a 6 px bar
+  on the left, a light tint and hidden "Your pick" text.
+- **Type:** condensed heavy display (`Avenir Next Condensed` 800, fallbacks
+  Arial Narrow, Impact, Roboto Condensed) for the clock, categories, totals and
+  headings, uppercase. Helvetica Neue / Arial for body. Tabular figures on
+  every number. To do: inline a subset woff2 of an OFL condensed face so it
+  looks the same off Apple devices.
+- **Scale:** clock 120–210 px, category 46–104 px, result 84–180 px.
+- **Shape:** no borders, cards or radius. Buttons are ink blocks or a 5 px
+  underline.
+- **Motion:** the bank counts up over 300 ms, ease-out, and jumps straight to
+  the value under reduced motion. New rows slide in 200 ms.
 
 ## Constraints
 
