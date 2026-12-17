@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hindsight Rush</title>
-<meta name="claude:search" content="Hindsight Rush is a fast stock trivia game built on real returns. Each 30-second round names a category, like restaurant chains, for 2025 or another year you pick; brands, company names or tickers all count, and every company you type gets $1,000 of your pretend money at its real return, and lesser-known stocks carry 2x or 3x leverage. Five rounds end with every answer ranked, your total, a shareable emoji grid and how you compare with other players, like Krillion or a daily trivia game.">
+<meta name="claude:search" content="Hindsight Rush is a fast stock trivia game built on real returns. Each 30-second round names a category, like restaurant chains, for 2026 so far or another period you pick; brands, company names or tickers all count, and every company you type gets $1,000 of your pretend money at its real return, and lesser-known stocks carry 2x or 3x leverage. Five rounds end with every answer ranked, your total, a shareable emoji grid and how you compare with other players, like Krillion or a daily trivia game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -125,7 +125,7 @@ function tick(){const to=S.bank;cancelAnimationFrame(raf);const from=shown,t0=pe
 function intro(){
   $('stage').innerHTML=`<div class="card"><h2>5 rounds. 30 seconds each.</h2>
   <ul class="rules">
-   <li><b>1</b><span>Each round names a category, like <strong>Restaurant chains</strong>. Returns are for the year you pick below.</span></li>
+   <li><b>1</b><span>Each round names a category, like <strong>Restaurant chains</strong>. Returns are for the period you pick below.</span></li>
    <li><b>2</b><span>Type as many companies as you can. Brands, company names and tickers all count: <strong>Chili's</strong>, <strong>Brinker</strong> or <strong>EAT</strong>. Each one puts <strong>$1,000</strong> of your money in that stock.</span></li>
    <li><b>3</b><span>Lesser-known stocks get <strong>2x or 3x</strong> leverage. Big wins, bigger risks. You can lose at most $1,000 per name.</span></li></ul>
   <div class="per" role="radiogroup" aria-label="Time period">${PERIODS.map(([k,l,btn])=>`<button role="radio" aria-checked="${k===PER}" data-k="${k}" class="${k===PER?'on':''}">${esc(btn)}</button>`).join('')}</div>
@@ -137,7 +137,7 @@ function play(){
   const p=PROMPTS[S.i];S.picks[S.i]=S.picks[S.i]||[];left=SECS;
   $('stage').innerHTML=`<div class="card">
    <div class="meta"><span>Round ${S.i+1} of ${PROMPTS.length}</span><span id="secs">${SECS}s</span></div>
-   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2>${esc(p.q)}</h2><span class="yr">${p.y}</span></div>
+   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2>${esc(p.q)}</h2><span class="yr">${esc(p.y)}</span></div>
    <div class="clock"><i id="bar"></i></div>
    <form id="f" autocomplete="off"><input id="q" placeholder="Brand, company or ticker" enterkeyhint="send" autocapitalize="off" spellcheck="false" aria-label="Company name"></form>
    <div class="msg" id="msg" aria-live="polite"></div>
@@ -157,7 +157,7 @@ function submit(){
   if(S.bank<=0)return bad('You are out of money');
   S.picks[S.i].push(i);const g=pnl(it);S.bank+=g;m.textContent='';tick();
   const c=document.createElement('div');c.className='chip '+(g>=0?'w':'l');
-  c.innerHTML=`<b>${esc(it[1])}${it[4]>1?`<span class="lev">${it[4]}x</span>`:''}</b><small>${esc(it[0])} · ${pct(it[3])} in ${PROMPTS[S.i].y}</small><em>${sfmt(g)}</em>`;
+  c.innerHTML=`<b>${esc(it[1])}${it[4]>1?`<span class="lev">${it[4]}x</span>`:''}</b><small>${esc(it[0])} · ${pct(it[3])} in ${esc(PROMPTS[S.i].y)}</small><em>${sfmt(g)}</em>`;
   $('chips').prepend(c);
 }
 function roundEnd(){
@@ -165,7 +165,7 @@ function roundEnd(){
   const last=S.i===PROMPTS.length-1;
   const board=p.items.map((it,i)=>[it,i,pnl(it)]).sort((a,b)=>b[2]-a[2]);
   $('stage').innerHTML=`<div class="card">
-   <div class="meta"><span>Round ${S.i+1} of ${PROMPTS.length} · time's up</span><span class="yr">${p.y}</span></div>
+   <div class="meta"><span>Round ${S.i+1} of ${PROMPTS.length} · time's up</span><span class="yr">${esc(p.y)}</span></div>
    <h2>${esc(p.q)}</h2>
    <div class="sum"><div><span>Names</span><b>${mine.length}</b></div><div><span>This round</span><b class="${g>=0?'w':'l'}">${sfmt(g)}</b></div></div>
    <h3>Every answer, best to worst</h3>
@@ -192,7 +192,7 @@ function cmp(pool,real){
   const mb=Math.min(N-1,Math.max(0,Math.floor((S.bank-lo)/(hi-lo)*N))),mx=Math.max(...bins);
   return {beat,html:`<h3>Better than ${beat}% of ${real?pool.length.toLocaleString('en-US')+' players':'simulated players'}</h3>
    <div class="dist" aria-hidden="true">${bins.map((v,k)=>`<i class="${k===mb?'me':''}" style="height:${Math.max(3,v/mx*100)}%"></i>`).join('')}</div>
-   <p class="note">${real?`Everyone's best score for ${esc(PROMPTS[0].y)} so far.`:`Compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round. Real players replace them once ${REAL_MIN} people have played this year.`}</p>`}}
+   <p class="note">${real?`Best scores from every player for ${esc(PROMPTS[0].y)}.`:`Compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round. Real players replace them once ${REAL_MIN} people have played this period.`}</p>`}}
 let BEAT=0;
 function end(){
   const c=cmp(CROWD,false);BEAT=c.beat;
