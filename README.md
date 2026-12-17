@@ -1,6 +1,6 @@
 # Hindsight Rush
 
-A fast stock trivia game built on real returns. Each 30-second round names a category ("Restaurant chains", "Apps on your phone") with a one-line rule for what counts. Everyone gets the same 5 categories each day, picked from the full pool. Every company you type puts $2,500 of a pretend $10,000 into that stock for the chosen period. Lesser-known stocks carry 2x or 3x leverage, and a loss is capped at $2,500 per name. Each correct guess draws that stock's price line over the period before its result lands. After 5 rounds you get your total, every answer ranked, a shareable emoji grid and how you compare with other players.
+A fast stock trivia game built on real returns. Each 30-second round names a category ("Restaurant chains", "Apps on your phone") with a one-line rule for what counts. Everyone gets the same 5 categories each day, picked from the full pool. Every company you type puts $2,500 of a pretend $10,000 into that stock for the chosen period. Lesser-known stocks carry 2x or 3x leverage, and a loss is capped at $2,500 per name. Each correct guess draws that stock's price line over the period before its result lands. After 5 rounds you get your total, how you compare with other players, your money over the run, every answer ranked and a one-line result to share.
 
 ## Layout
 
@@ -56,7 +56,7 @@ Dev runs never save scores.
 
 ## Daily set
 
-The page ships every category (about 100). Each day it picks 5 of them, seeded from the player's local calendar date (`YYYY-MM-DD`), so everyone playing on the same date gets the same 5, and replaying that day gives the same 5. The pick is a rotation: starting from 2026-12-01 the page replays the schedule one day at a time, never picks a category that was played in the previous 7 days, and draws the rest weighted by how long each has been idle, so every category comes round regularly. It needs no server or saved state. The period the player picks still decides the returns. The date shows on the start and result screens and in the share text. Adding, removing or renaming category ids changes the schedule for every date.
+The page ships every category (about 100). Each day it picks 5 of them, seeded from the player's local calendar date (`YYYY-MM-DD`), so everyone playing on the same date gets the same 5, and replaying that day gives the same 5. The pick is a rotation: starting from 2026-12-01 the page replays the schedule one day at a time, never picks a category that was played in the previous 7 days, and draws the rest weighted by how long each has been idle, so every category comes round regularly. It needs no server or saved state. The period the player picks still decides the returns. The date shows on the start and result screens. Adding, removing or renaming category ids changes the schedule for every date.
 
 ## How scoring works
 
@@ -71,7 +71,7 @@ The page ships every category (about 100). Each day it picks 5 of them, seeded f
 
 ## Player comparison
 
-Until 20 real scores exist for a day's set, period and stake, players are compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round, and the page says so. The end screen and the share text lead with "Beat X% of … today". The simulated crowd plays today's 5 categories and is seeded by date and period, so a replay gets the same percentage. When it runs as a Claude artifact, each player's best score is saved through the artifact database (`scores/<user id>`, field `best_<date>_<period>_s<stake>`), and the comparison switches to real players at 20. On claude.ai only people with edit access can save scores, so a public launch needs its own small backend for scores.
+Until 20 real scores exist for a day's set, period and stake, players are compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round, and the page says so. The end screen leads with "Beat X% of … today", and the share text says "Beat X% of players" (or "simulated players"). The simulated crowd plays today's 5 categories and is seeded by date and period, so a replay gets the same percentage. When it runs as a Claude artifact, each player's best score is saved through the artifact database (`scores/<user id>`, field `best_<date>_<period>_s<stake>`), and the comparison switches to real players at 20. On claude.ai only people with edit access can save scores, so a public launch needs its own small backend for scores.
 
 ## Known limits
 
