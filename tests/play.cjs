@@ -158,9 +158,9 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   await page.click('#share');
   const clip=await page.evaluate(()=>navigator.clipboard.readText());
   const lead=(await page.textContent('#lead')).trim(),beat=(lead.match(/^Beat (\d+)%/)||[])[1],who=/simulated/.test(lead)?'simulated players':'players';
-  const wantClip=money(total)>0?`I turned $10,000 into ${total} on Stockpile today (${label}). Beat ${beat}% of ${who}. Your turn.`:null;
-  ok(`${btn} copy text is the one-line result`,wantClip?clip===wantClip:/^I lost all \$10,000 on Stockpile today \(.+\): out of money in round \d of \d\. Your turn\.$/.test(clip),clip);
-  ok(`${btn} copy text names no company`,!data.some(d=>d.items.some(it=>clip.includes(it.n)||new RegExp('\\b'+it.t+'\\b').test(clip.replace(/Stockpile/,'')))),clip);
+  const wantClip=money(total)>0?`I turned $10,000 into ${total} on Hindsight Rush today (${label}). Beat ${beat}% of ${who}. Your turn: https://akash-akpr.github.io/hindsight-rush/`:null;
+  ok(`${btn} copy text is the one-line result`,wantClip?clip===wantClip:/^I lost all \$10,000 on Hindsight Rush today \(.+\): out of money in round \d of \d\. Your turn: https:\/\/akash-akpr\.github\.io\/hindsight-rush\/$/.test(clip),clip);
+  ok(`${btn} copy text names no company`,!data.some(d=>d.items.some(it=>clip.includes(it.n)||new RegExp('\\b'+it.t+'\\b').test(clip.replace(/Hindsight Rush/,'').replace(/https:\S+/,'')))),clip);
   ok(`${btn} end screen leads with today's comparison`,/^Beat \d+% of .* today$/.test((await page.textContent('#lead')).trim()));
   ok(`${btn} toast shown`,await page.locator('#toast.on').count()===1);
   if(pid===periods[0][0])await page.screenshot({path:`${SHOTS}/end_1280.png`,fullPage:true});
