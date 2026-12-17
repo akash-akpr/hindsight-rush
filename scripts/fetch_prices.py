@@ -1,7 +1,7 @@
 """Download daily price history for every ticker in config/categories.json.
 
 Saves Yahoo Finance chart JSON to data/raw/<TICKER>.json (git-ignored).
-Usage: python scripts/fetch_prices.py [--start 2020-01-01] [--end 2026-01-01] [--force]
+Usage: python scripts/fetch_prices.py [--start 2020-01-01] [--end 2026-12-16] [--force]
 """
 import argparse, json, time, urllib.request, datetime, pathlib
 
@@ -16,7 +16,7 @@ def epoch(day):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", default="2020-01-01")
-    ap.add_argument("--end", default="2026-01-01")
+    ap.add_argument("--end", default="2026-12-16")  # exclusive; last full day is 2026-12-15
     ap.add_argument("--force", action="store_true", help="re-download files that already exist")
     args = ap.parse_args()
     cats = json.loads((ROOT / "config/categories.json").read_text())
