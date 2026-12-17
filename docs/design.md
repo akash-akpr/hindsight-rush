@@ -50,6 +50,14 @@ The subject gives us an identity: markets, tickers, the financial pages.
 - **Bold poster.** One flat colour per round, huge condensed numerals for the
   bank, black type, no borders at all.
 
+**Newsprint and tape is built as a candidate** on branch `worktree-ui-newsprint`
+(not yet chosen). Its tokens: paper `#f4efe4` / ink `#1a1814` (dark: `#14120e` /
+`#ece5d6`), gain `#0d6a38` / loss `#b0241c`, highlighter `#f6e08a` for the
+player's own picks. Serif stack (Iowan Old Style, Palatino, Georgia) for
+headlines and body, `ui-monospace` for tickers, dollars and kickers. Hairline
+and double rules instead of cards, square corners, gains and losses also
+marked by sign and ▲/▼. One motion moment: the bank count-up.
+
 The designer mocks all three on the real game screens so Akash can pick one.
 After that, this section records the choice and its tokens (colours, type
 scale, spacing, radius, motion).
