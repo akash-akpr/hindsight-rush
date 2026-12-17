@@ -395,7 +395,10 @@ async function realScores(bank){if(!DB||!UID)return null;const key='best_'+DAY+'
   const ref=DB.doc('scores/'+UID),snap=await ref.get(),d=snap.exists?{...snap.data()}:{};
   if(!(d[key]>=bank))d[key]=Math.round(bank);d.runs=(d.runs||0)+1;await ref.set(d);
   const qs=await DB.collection('scores').get();return qs.docs.map(x=>x.data()[key]).filter(v=>Number.isFinite(v))}
-const gridTxt=()=>PROMPTS.map((p,k)=>p.icon+' '+(skipped(k)?'💸':(S.picks[k]||[]).map(i=>{const it=p.items[i],v=paid(k,i);return v<0?'🟥':it[4]===3?'💎':'🟩'}).join('')||'—')).join('\n');
+// Copy result: one line with no company names, since everyone plays the same set today.
+const shareTxt=()=>{const y=PROMPTS[0].y;
+  return S.broke>=0?`I lost all ${fmt(START)} on Hindsight Rush today (${y}): out of money in round ${S.broke+1} of ${PROMPTS.length}. Your turn.`
+    :`I turned ${fmt(START)} into ${fmt(S.bank)} on Hindsight Rush today (${y}). Beat ${CMP.beat}% of ${CMP.real?'players':'simulated players'}. Your turn.`};
 function cmp(pool,real){
   const beat=Math.round(100*pool.filter(v=>v<S.bank).length/pool.length);
   const so=pool.slice().sort((a,b)=>a-b),lo=Math.min(so[0],S.bank),hi=Math.max(so[so.length-1],S.bank)+1,N=30,bins=Array(N).fill(0);
@@ -470,7 +473,7 @@ function end(){
    <h3>Round by round</h3><p class="note">Tap a pick to see every answer for that round.</p>
    <div class="ledger">${ledger()}</div></div></div>`;
   document.querySelectorAll('#stage [data-r]').forEach(e=>e.onclick=()=>sheet(+e.dataset.r,+e.dataset.i,e));
-  $('share').onclick=async()=>{try{await navigator.clipboard.writeText(`Hindsight Rush 💸 ${DAY} · ${PROMPTS[0].y}\n${CMP.lead} · ${fmt(S.bank)}${S.broke>=0?`\n${brokeTxt()}`:''}\n${gridTxt()}`);toast('Copied. Paste it anywhere.')}catch{toast('Copy blocked here')}};
+  $('share').onclick=async()=>{try{await navigator.clipboard.writeText(shareTxt());toast('Copied. Paste it anywhere.')}catch{toast('Copy blocked here')}};
   $('again').onclick=()=>{closeSheet(true);clearTimeout(tickT);cancelAnimationFrame(raf);S=fresh();shown=START;$('bank').textContent=fmt(START);intro()};
   const to=new Promise(r=>setTimeout(()=>r(null),10000));
   $('total').focus();

@@ -52,7 +52,6 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
  await page.goto(URL);
  const periods=await page.evaluate(()=>DATA.periods.map(p=>[p.id,p.button,p.label]));
  const {day,set}=await page.evaluate(`(${daySet})()`);
- const icons=await page.evaluate(set=>set.map(k=>RAW[k].icon),set);
  ok(`intro shows today's date ${day}`,(await page.textContent('#stage')).includes(`Today's set · ${day}`));
  // Rotation over the next 120 days: page matches the mirror, 5 distinct categories a day,
 // and (when the pool has room) no category again within 7 days.
@@ -121,8 +120,6 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   ok(`${btn} header bank matches end total`,(await page.textContent('#bank'))===total);
   const rec=await page.$$eval('.lgr .lgv em',e=>e.map(x=>x.textContent));
   ok(`${btn} round totals add up to end total`,Math.abs(rec.map(money).reduce((a,b)=>a+b,0)-(money(total)-10000))<=5,JSON.stringify(rec));
-  const sq=p=>p.map(it=>pay(it)<0?'🟥':it.l===3?'💎':'🟩').join('')||'—';
-  const expGrid=exp.map((p,k)=>icons[k]+' '+sq(p));
   ok(`${btn} old picks grid is gone`,await page.locator('.grid, .recap, #stage details').count()===0);
   const nAns=await page.$$eval('.lgr',s=>s.map(x=>x.querySelectorAll('.pk').length));
   ok(`${btn} round by round shows every pick`,JSON.stringify(nAns)===JSON.stringify(exp.map(p=>p.length)),JSON.stringify(nAns));
@@ -156,8 +153,10 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
     await page.click('#shx')}}
   await page.click('#share');
   const clip=await page.evaluate(()=>navigator.clipboard.readText());
-  const lines=clip.split('\n');
-  ok(`${btn} copy text matches page`,lines[0]===`Hindsight Rush 💸 ${day} · ${label}`&&/^Beat \d+% of ([\d,]+ )?(simulated )?players? today · /.test(lines[1])&&lines[1].endsWith(' · '+total)&&JSON.stringify(lines.slice(2))===JSON.stringify(expGrid),clip);
+  const lead=(await page.textContent('#lead')).trim(),beat=(lead.match(/^Beat (\d+)%/)||[])[1],who=/simulated/.test(lead)?'simulated players':'players';
+  const wantClip=money(total)>0?`I turned $10,000 into ${total} on Hindsight Rush today (${label}). Beat ${beat}% of ${who}. Your turn.`:null;
+  ok(`${btn} copy text is the one-line result`,wantClip?clip===wantClip:/^I lost all \$10,000 on Hindsight Rush today \(.+\): out of money in round \d of \d\. Your turn\.$/.test(clip),clip);
+  ok(`${btn} copy text names no company`,!data.some(d=>d.items.some(it=>clip.includes(it.n)||new RegExp('\\b'+it.t+'\\b').test(clip.replace(/Hindsight Rush/,'')))),clip);
   ok(`${btn} end screen leads with today's comparison`,/^Beat \d+% of .* today$/.test((await page.textContent('#lead')).trim()));
   ok(`${btn} toast shown`,await page.locator('#toast.on').count()===1);
   if(pid===periods[0][0])await page.screenshot({path:`${SHOTS}/end_1280.png`,fullPage:true});
