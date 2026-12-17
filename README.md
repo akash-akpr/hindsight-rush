@@ -1,4 +1,4 @@
-# Hindsight Rush
+# Stockpile
 
 A fast stock trivia game built on real returns. Each 30-second round names a category ("Restaurant chains", "Apps on your phone") with a one-line rule for what counts. Everyone gets the same 5 categories each day, picked from the full pool. Every company you type puts $2,500 of a pretend $10,000 into that stock for the chosen period. Lesser-known stocks carry 2x or 3x leverage, and a loss is capped at $2,500 per name. Each correct guess draws that stock's price line over the period before its result lands. After 5 rounds you get your total, how you compare with other players, your money over the run, every answer ranked and a one-line result to share.
 

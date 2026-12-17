@@ -1,6 +1,6 @@
 # Roadmap
 
-What Hindsight Rush should do next. Each item lists why it matters, the
+What Stockpile should do next. Each item lists why it matters, the
 evidence, rough effort, who does it, and how we'll measure it.
 Status: **Later** = agreed but not started. **In review** = PR open.
 

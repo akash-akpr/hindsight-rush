@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Hindsight Rush</title>
-<meta name="claude:search" content="Hindsight Rush is a fast stock trivia game built on real returns. Each 30-second round names a category, like restaurant chains, for 2026 year to date or another period you pick; brands, company names or tickers all count, and every company you type gets $2,500 of your pretend money at its real return, and lesser-known stocks carry 2x or 3x leverage. Five rounds end with every answer ranked, your total, a shareable emoji grid and how you compare with other players, like Krillion or a daily trivia game.">
+<title>Stockpile</title>
+<meta name="claude:search" content="Stockpile is a fast stock trivia game built on real returns. Each 30-second round names a category, like restaurant chains, for 2026 year to date or another period you pick; brands, company names or tickers all count, and every company you type gets $2,500 of your pretend money at its real return, and lesser-known stocks carry 2x or 3x leverage. Five rounds end with every answer ranked, your total, a shareable emoji grid and how you compare with other players, like Krillion or a daily trivia game.">
 <style>
 :root{color-scheme:light dark;--c:#ffd23f;--ink:#111;
 --bg:light-dark(var(--c),var(--ink));--fg:light-dark(var(--ink),var(--c));
@@ -202,7 +202,7 @@ h2,h2.q{font-size:clamp(72px,7.4vw,200px)}
 </head>
 <body>
 <main>
-<header class="top"><div><h1>Hindsight Rush</h1><button class="snd" id="snd" aria-pressed="true">Sound on</button></div>
+<header class="top"><div><h1>Stockpile</h1><button class="snd" id="snd" aria-pressed="true">Sound on</button></div>
 <div class="bank"><span class="k">Your money</span><b id="bank">$10,000</b></div></header>
 <div id="stage"></div>
 </main>
@@ -261,6 +261,7 @@ const dayStr=n=>new Date(n*864e5).toISOString().slice(0,10);
 function dailySet(day){const ids=RAW.map((p,k)=>[p.id||String(k),k]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(x=>x[1]);
   const n=Math.min(ROUNDS,ids.length),t=dayNum(day),last=new Map(),cap=8*GAP;let set=[];
   for(let d=Math.min(dayNum(EPOCH),t);d<=t;d++){
+    // Seed keeps the game's old name on purpose: changing it would reshuffle every day's categories.
     const g=rng(hash('hindsight-rush|'+dayStr(d))),idle=k=>last.has(k)?d-last.get(k):cap;
     let pool=ids.filter(k=>idle(k)>GAP);set=[];
     while(set.length<n&&pool.length){const w=pool.map(k=>Math.min(idle(k),cap)),tot=w.reduce((a,v)=>a+v,0);
@@ -399,10 +400,10 @@ async function realScores(bank){if(!DB||!UID)return null;const key='best_'+DAY+'
   const qs=await DB.collection('scores').get();return qs.docs.map(x=>x.data()[key]).filter(v=>Number.isFinite(v))}
 // Copy result: one line with no company names, since everyone plays the same set today,
 // ending with the published game's link so a friend can play.
-const GAME_URL='https://akash-akpr.github.io/hindsight-rush/';
+const GAME_URL='https://akash-akpr.github.io/stockpile/';
 const shareTxt=()=>{const y=PROMPTS[0].y;
-  return S.broke>=0?`I lost all ${fmt(START)} on Hindsight Rush today (${y}): out of money in round ${S.broke+1} of ${PROMPTS.length}. Your turn: ${GAME_URL}`
-    :`I turned ${fmt(START)} into ${fmt(S.bank)} on Hindsight Rush today (${y}). Beat ${CMP.beat}% of ${CMP.real?'players':'simulated players'}. Your turn: ${GAME_URL}`};
+  return S.broke>=0?`I lost all ${fmt(START)} on Stockpile today (${y}): out of money in round ${S.broke+1} of ${PROMPTS.length}. Your turn: ${GAME_URL}`
+    :`I turned ${fmt(START)} into ${fmt(S.bank)} on Stockpile today (${y}). Beat ${CMP.beat}% of ${CMP.real?'players':'simulated players'}. Your turn: ${GAME_URL}`};
 function cmp(pool,real){
   const beat=Math.round(100*pool.filter(v=>v<S.bank).length/pool.length);
   const so=pool.slice().sort((a,b)=>a-b),lo=Math.min(so[0],S.bank),hi=Math.max(so[so.length-1],S.bank)+1,N=30,bins=Array(N).fill(0);
@@ -484,7 +485,7 @@ function end(){
   const run=S;Promise.race([realScores(S.bank),to]).then(v=>{if(run!==S)return;if(v&&v.length>=REAL_MIN&&$('cmp')){const r=cmp(v,true);CMP=r;$('cmp').innerHTML=r.html;$('lead').textContent=r.lead}else if(v&&$('cmp')){const n=$('cmp').querySelector('.note');if(n)n.textContent+=` ${v.length} so far.`}}).catch(()=>{});
 }
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
-// Dev tools for Hindsight Rush. scripts/build_page.py pastes this file at the
+// Dev tools for Stockpile. scripts/build_page.py pastes this file at the
 // /*__DEV__*/ marker in src/index.html to make dist/dev.html, so it runs inside
 // the game's block scope and drives the real game functions (play, roundEnd,
 // end, submit). dist/index.html never contains it.

@@ -1,4 +1,4 @@
-// Dev tools for Hindsight Rush. scripts/build_page.py pastes this file at the
+// Dev tools for Stockpile. scripts/build_page.py pastes this file at the
 // /*__DEV__*/ marker in src/index.html to make dist/dev.html, so it runs inside
 // the game's block scope and drives the real game functions (play, roundEnd,
 // end, submit). dist/index.html never contains it.

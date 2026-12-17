@@ -1,4 +1,4 @@
-# Hindsight Rush
+# Stockpile
 
 A 5-round stock trivia game built on real returns. See README.md for the
 layout, build commands and scoring rules.
@@ -28,7 +28,7 @@ Ask the user before republishing the live game or changing scoring rules.
 
 - `make` rebuilds data/prompts.json and dist/index.html. Never hand-edit those two.
 - The page stays one self-contained HTML file: no external scripts or network calls.
-- Git remote: GitHub repo `origin` (akash-akpr/hindsight-rush). Work on a
+- Git remote: GitHub repo `origin` (akash-akpr/stockpile). Work on a
   branch and open a PR; never push to main directly. On the shared mount, git may
   need `-c safe.directory='*'`.
 - `.github/workflows/pr-agents.yml` runs the tester, designer and reviewer

@@ -100,7 +100,7 @@ def row(it):
 def screens():
     play = f"""
 <section class="scr play">
-  <header class="mast"><span class="brand">Hindsight Rush</span>
+  <header class="mast"><span class="brand">Stockpile</span>
     <span class="bank"><span class="lbl">Your money</span><b class="flap">{digits(money(bank_mid))}</b></span></header>
   {guilloche()}
   <div class="kickrow"><p class="kick">Round 1 of 5 · {PER}</p><span class="secs">22</span></div>
@@ -116,7 +116,7 @@ def screens():
     gain = (total - 10000) / 10000
     end = f"""
 <section class="scr end">
-  <header class="mast"><span class="brand">Hindsight Rush</span>
+  <header class="mast"><span class="brand">Stockpile</span>
     <span class="bank"><span class="lbl">Your money</span><b class="flap">{digits(money(total))}</b></span></header>
   {guilloche()}
   <p class="kick">Your $10,000 became</p>
@@ -339,8 +339,8 @@ body = "".join(
 nav = "".join(f'<a href="#{k}">{esc(t)}</a>' for k, t, _, _ in STYLES)
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hindsight Rush · five style directions</title><style>{CSS}</style></head><body>
-<div class="intro"><h1>Hindsight Rush: five style directions</h1>
+<title>Stockpile · five style directions</title><style>{CSS}</style></head><body>
+<div class="intro"><h1>Stockpile: five style directions</h1>
 <p>The same two screens in each style: mid-round in Restaurant chains, and the results. Real {PER} returns, the same picks every time; only the look changes. Fonts are the ones that ship with macOS; the chosen style gets an inlined font subset before it goes into the game.</p></div>
 <nav><div>{nav}</div></nav>{body}
 <script>function only(){{const h=location.hash.match(/^#only-(\\w+)/);document.querySelectorAll('.style').forEach(e=>e.hidden=!!h&&e.id!==h[1]);document.querySelector('.intro').hidden=document.querySelector('nav').hidden=!!h}}addEventListener('hashchange',only);only()</script></body></html>"""
