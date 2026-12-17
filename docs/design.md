@@ -18,7 +18,8 @@ Every visual change is checked against it.
   reveal) beats animation on everything. Animate transform and opacity only,
   ease-out under ~250 ms, and respect reduced motion.
 - **Real content.** Real company names, real percentages and the player's own
-  picks are the decoration. The share grid is part of the design.
+  picks are the decoration. The share text is one plain line that names no
+  companies, so it can't spoil the day's set.
 
 ## AI tells to avoid
 
