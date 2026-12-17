@@ -13,11 +13,13 @@ Agents live in `.claude/agents/`. Start the main session with
 | product-manager | Roadmap: what to build next, sharing and replay | docs/roadmap.md |
 | market-data | Categories, tickers, aliases, periods, prices | config/, data/ |
 | game-balance | Fairness and score spread; proposes tuning | scripts/analysis/, reports/balance/ |
-| builder | Game page and scripts | src/, scripts/ |
+| builder | Game page logic and scripts | src/, scripts/ |
+| designer | Look and feel, design review against docs/design.md | docs/design.md, CSS and copy in src/ |
 | tester | Builds and plays the page headless; PASS / FAIL | tests/ |
 | reviewer | Reads a branch diff before merge; APPROVE / CHANGES | nothing |
 
-A change merges to main only after tester PASS and reviewer APPROVE.
+A change merges to main only after tester PASS and reviewer APPROVE, plus
+designer PASS for anything players see.
 Ask the user before republishing the live game or changing scoring rules.
 
 ## Conventions
