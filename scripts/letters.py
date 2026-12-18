@@ -113,7 +113,7 @@ def fill(cat, pool, names, aliases, flags, company):
         for n in names[t]:
             if starts(base(n)):
                 ks.setdefault(norm(base(n)), base(n))
-        for a in aliases[t]:
+        for a in sorted(aliases[t]):  # sorted: a set's order changes run to run
             if starts(a):
                 ks.setdefault(norm(a), a)
         if ks:

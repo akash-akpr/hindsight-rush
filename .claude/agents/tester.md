@@ -30,11 +30,13 @@ What tests/play.cjs covers (keep it that way):
    different case and punctuation ("chilis", "Chili's", "EAT"), a 1-typo
    long name, a unique 4-letter prefix. A wrong name or a repeat must be
    rejected with a message. No input may match a company in another round.
-4. Scoring: each pick changes the bank by $1,000 x return x leverage, never
-   below -$1,000. Round totals, the end total, the emoji grid and the
-   "Copy result" text all agree.
-5. End screen: "Your answers" shows every pick; "All N answers" is ranked
-   best to worst; "Play again" resets to $10,000.
+4. Scoring: each pick changes the bank by $2,500 x return x leverage
+   (STAKE in src/index.html), never below -$2,500. Round totals, the end
+   total, the money graph and the one-line "Copy result" text all agree.
+   The copy text names no company and ends with the page's GAME_URL.
+5. End screen: "Round by round" shows every pick; "All N answers" is ranked
+   best to worst; the public page never promises a real-player ranking;
+   "Play again" resets to $10,000.
 6. Layout at 320px and 375px wide: no horizontal overflow on intro,
    mid-round, round-end and end screens.
 

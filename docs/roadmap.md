@@ -3,7 +3,7 @@
 What Stockpile should do next. Each item lists why it matters, the
 evidence, rough effort, who does it, and how we'll measure it.
 
-Status: **Now** = small, do first. **Next** = after Now. **Then** = before
+Status: **Now** = small, do first (none left). **Next** = after Now. **Then** = before
 any new features. **Later** = agreed but not started. **In review** = PR
 open. **Done** = merged.
 
@@ -12,70 +12,33 @@ the game is well made, but the release process around it is fragile. Fix
 pipeline safety and scoring honesty first, then split up the game file.
 Items marked *(checked)* were confirmed in the code on 2026-12-17.
 
-## Now: pipeline safety and honest copy
+## In review: pipeline safety and honest copy (PR #PRNUM)
 
-### Build fails when the answer key shrinks *(checked)*
+All five "Now" items from the 2026-12-17 review, in one PR.
 
-- **Why:** `data/raw/` is git-ignored. On a fresh clone, `make` skips every
-  ticker, writes 0 answers (down from 3,311) and still exits 0. If that
-  gets committed and merged, Pages deploys an empty game.
-- **Scope:** `scripts/build_data.py` exits non-zero when answer coverage
-  drops sharply against the committed `data/prompts.json` (for example
-  below 95%, and always on 0), unless `--allow-shrink` is passed. Print
-  which categories lost answers.
-- **Effort:** small. **Who:** builder.
-- **Measure:** running `make` with an empty `data/raw/` fails with a clear
-  message, and a normal rebuild still matches byte for byte.
-
-### Tests on every PR and before every deploy *(checked)*
-
-- **Why:** `pages.yml` publishes without running tests. `pr-agents.yml`
-  runs only when someone adds the `run-agents` label. Only the monthly
-  refresh workflow runs `tests/play.cjs`.
-- **Scope:** a new PR workflow that runs the build guard,
-  `scripts/validate_categories.py` and `tests/play.cjs` on every push. In
-  `pages.yml`, run the play test before publishing. Make the check
-  required on `main`. The label-triggered agent reviews stay optional.
-- **Effort:** small. **Who:** builder.
-- **Measure:** a PR that breaks the play test shows a failed check, and the
-  deploy job stops before publishing.
-
-### Fix the stale link in the going-broke test *(checked)*
-
-- **Why:** the going-broke case in `tests/play.cjs:167` still expects the
-  old `akash-akpr.github.io/stockpile/` link. The first test run that goes
-  broke will fail.
-- **Scope:** expect `https://stockpilegame.app/`. Better: read the link
-  from the page's `GAME_URL` so it can't drift again.
-- **Effort:** tiny. **Who:** tester.
-
-### Remove the "real players" promise from the public site *(checked)*
-
-- **Why:** the end screen says real players replace the simulated crowd
-  once 20 people have played (`src/index.html:431`). Scores are saved only
-  inside a Claude artifact, so this never happens on stockpilegame.app.
-- **Scope:** on the public build, say only that the comparison is with
-  simulated players. Keep the real-player path for the artifact build,
-  or remove it until a score service exists (see Later).
-- **Effort:** tiny (copy). **Who:** designer (copy), builder.
-
-### Bring agent docs and the balance script up to date *(checked)*
-
-- **Why:** agents act on what their docs say.
-  - `.claude/agents/tester.md` still describes $1,000 stakes and an emoji
-    grid. The game uses $2,500 and a one-line share text.
-  - `reviewer.md` says Opus, but `pr-agents.yml` runs it on Sonnet. Pick
-    one and make both match.
-  - `scripts/analysis/balance.py` uses a $1,000 stake. It also builds
-    about 111 million combinations in memory (about 11.6 GB), and it
-    crashes when a category has been renamed.
-- **Scope:** fix the docs. Read the stake from one shared place. Sample
-  combinations instead of building them all. Skip renamed categories
-  with a warning instead of crashing.
-- **Effort:** small. **Who:** game-balance (script), coordinator (agent
-  docs).
-- **Measure:** `balance.py` runs in under 1 GB of memory and matches the
-  game's stake.
+- **Build fails when the answer key shrinks.** `build_data.py` writes
+  nothing and exits 1 if answers fall below 95% of the committed key (or to
+  0), and lists the categories that lost answers. `--allow-shrink` writes
+  anyway; `--check OLD NEW` runs the guard alone. Also fixed: letter
+  categories picked alias spellings in random order (`letters.py` looped
+  over a set), so two rebuilds never matched. Rebuilds are now byte for byte.
+- **Tests on every PR and before every deploy.** New `checks.yml` runs on
+  every PR and push to main: shrink guard against the base branch,
+  `validate_categories.py --no-prices` (new: the config checks that don't
+  need prices), a `dist/` up-to-date check, and `tests/play.cjs`.
+  `pages.yml` runs it first and doesn't deploy on a failure.
+  **Still to do (user):** make the `checks` job a required check on `main`
+  (Settings > Branches).
+- **Stale link in the going-broke test.** `tests/play.cjs` reads `GAME_URL`
+  from the page (now a global next to `DATA`).
+- **No "real players" promise on the public site.** The sentence shows only
+  in the Claude artifact build, where scores are saved. The play test
+  checks the public page never mentions real players.
+- **Agent docs and balance script.** `tester.md` has the $2,500 stake and
+  one-line share text. The reviewer runs on Opus in `pr-agents.yml`, as
+  `reviewer.md` and CLAUDE.md say. `balance.py` reads START, STAKE and the
+  crowd weights from `src/index.html`, samples daily sets (52 MB peak, about
+  20 s, was ~11.6 GB) and skips renamed categories with a warning.
 
 ## Next: fair days and fair scoring
 

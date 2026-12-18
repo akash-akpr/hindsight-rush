@@ -1,0 +1,87 @@
+# Automatic checks on every PR and every push to main. No secrets or AI agents:
+#   1. shrink guard: the answer key didn't lose 5%+ of its answers against the base
+#      (add the `allow-shrink` label to a PR that removes categories on purpose)
+#   2. category validator, config checks only (data/raw/ prices aren't in git)
+#   3. dist/index.html and dist/dev.html are what `make page` builds from src/ and
+#      data/prompts.json (nobody hand-edited them or forgot to rebuild)
+#   4. the headless play test, tests/play.cjs
+# Make the "checks" job a required status check on main (Settings > Branches).
+# Note: PRs opened by the monthly refresh use GITHUB_TOKEN, which doesn't start
+# other workflows; that workflow runs the play test itself.
+
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # github.workflow is the caller's name when pages.yml runs this, so the two never cancel each other.
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Shrink guard
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'allow-shrink') }}
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE:data/prompts.json" 2>/dev/null; then
+            echo "No base answer key to compare with; skipping."
+            exit 0
+          fi
+          git show "$BASE:data/prompts.json" > /tmp/base-prompts.json
+          python3 scripts/build_data.py --check /tmp/base-prompts.json data/prompts.json
+
+      - name: Validate categories (config only)
+        run: python3 scripts/validate_categories.py --no-prices
+
+      - name: Built page matches the source
+        run: |
+          python3 scripts/build_page.py
+          git diff --stat --exit-code -- dist/ || {
+            echo "::error::dist/ is out of date. Run \`make page\` (or \`make\`) and commit dist/."
+            exit 1
+          }
+
+      - name: Install Playwright outside the repo
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw
+          npm init -y >/dev/null
+          npm install playwright@1 >/dev/null
+          npx playwright install --with-deps chromium
+
+      - name: Play the page headless
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          SHOTS: /tmp/shots
+        run: |
+          python3 -m http.server 8791 -d dist >/dev/null 2>&1 &
+          sleep 1
+          node tests/play.cjs
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: play-screenshots
+          path: /tmp/shots
+          if-no-files-found: ignore

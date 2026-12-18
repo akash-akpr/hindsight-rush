@@ -1,6 +1,8 @@
 # Publishes the game to GitHub Pages whenever dist/index.html changes on main
 # (and on demand from the Actions tab). Only the player page goes up: dist/dev.html
 # shows every answer, so it stays off the site.
+# It runs the same checks as every PR first (checks.yml: shrink guard, validator,
+# page build, headless play test) and publishes nothing if any fail.
 #
 # One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 # On the free plan Pages needs a public repo.
@@ -23,7 +25,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
   deploy:
+    needs: checks
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -3,6 +3,7 @@
 Run after `make prices`, from the repo root:
   python3 scripts/validate_categories.py            # problems only; exit 1 if any FAIL
   python3 scripts/validate_categories.py --names    # also list every ticker with Yahoo's name for it
+  python3 scripts/validate_categories.py --no-prices  # config checks only, no data/raw/ needed (CI)
 
 FAIL (must fix before merging):
   - no price file, or Yahoo returned no data (wrong or dead ticker)
@@ -14,6 +15,8 @@ FAIL (must fix before merging):
   - duplicate category ids, or a ticker listed twice in one category
 WARN (look at it):
   - a category with fewer than 8 playable core answers in some period (thin round)
+--no-prices skips every check that reads prices (no price data, stale prices, no stats,
+thin rounds) and runs the rest.
 --names prints ticker, Yahoo long name and our display names, so a person can confirm
 each ticker is the company we mean.
 """
@@ -69,7 +72,8 @@ def main():
     for c in cats:
         for co in c["companies"]:
             names[co["ticker"]].add(co["name"])
-    for t in sorted(names):
+    prices = "--no-prices" not in sys.argv
+    for t in sorted(names) if prices else []:
         m = info[t] = meta(t)
         if m is None:
             fails.append(f"{t}: no price data (wrong or dead ticker?) used as {sorted(names[t])}")
@@ -110,7 +114,7 @@ def main():
                 if k in owner and owner[k] != t:
                     fails.append(f"{c['id']}: '{k}' means both {t} and {owner[k]}")
                 owner.setdefault(k, t)
-        for p in periods:
+        for p in periods if prices else []:
             n = 0
             for co in c["companies"]:
                 m = info.get(co["ticker"])
@@ -118,7 +122,7 @@ def main():
                     n += 1
             if n < THIN:
                 warns.append(f"{c['id']}: only {n} core answers playable in {p['id']}")
-    if "--names" in sys.argv:
+    if "--names" in sys.argv and prices:
         for t in sorted(names):
             m = info[t]
             print(f"{t:7} {(m or {}).get('name', '-'):45.45} {' / '.join(sorted(names[t]))}")
@@ -127,7 +131,7 @@ def main():
         print("WARN", w)
     for f in fails:
         print("FAIL", f)
-    print(f"{len(cats)} categories, {len(names)} tickers: {len(fails)} FAIL, {len(warns)} WARN")
+    print(("" if prices else "config only (--no-prices): ") + f"{len(cats)} categories, {len(names)} tickers: {len(fails)} FAIL, {len(warns)} WARN")
     sys.exit(1 if fails else 0)
 
 
