@@ -53,6 +53,11 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
  await page.clock.install();
  await page.goto(URL);
  const periods=await page.evaluate(()=>DATA.periods.map(p=>[p.id,p.button,p.label]));
+ // Every name, alias, ticker and no-stock brand in the pool, normalised like the page (from dev.html's devNorm).
+ // A prefix or typo the test types must not be one of these: that is another company's exact name, so a miss.
+ const POOL=await (async()=>{const c=await b.newContext(),p=await c.newPage();await p.goto(URL.replace(/[^/]*$/,'')+'dev.html');
+  const k=await p.evaluate(()=>{const s=new Set();RAW.forEach(c=>{c.items.forEach(it=>{[it[1],...it[2]].forEach(n=>s.add(devNorm(n)));s.add(it[0].toLowerCase())});(c.no_stock||[]).forEach(n=>s.add(devNorm(n)))});return [...s]});
+  await c.close();return new Set(k)})();
  // The share link, read from the page so the test can't drift from it.
  const GAME_URL=await page.evaluate('GAME_URL'),reURL=GAME_URL.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&');
  ok(`share link is the live site (${GAME_URL})`,/^https:\/\/[^/]+\/$/.test(GAME_URL));
@@ -98,7 +103,7 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
    if(tk)await pick(tk,tk.t.toLowerCase(),'ticker');
    if(items[2]&&items[2].a[0])await pick(items[2],items[2].a[0],'alias');
    else if(items[2])await pick(items[2],items[2].n.toLowerCase(),'name');
-   const ty=items.slice(3).find(i=>!picked.includes(i)&&strip(i.n).length>=9);
+   const ty=items.slice(3).find(i=>{const s=i.n.toLowerCase();return !picked.includes(i)&&strip(i.n).length>=9&&!POOL.has(s.slice(0,4)+s.slice(5))});
    // A typo asks "Did you mean…?" and scores only on confirm: Enter on the empty box, or (every other round) a tap.
    if(ty){const s=ty.n.toLowerCase(),txt=s.slice(0,4)+s.slice(5),c0=await count(),m=await tryIn(txt),tap=r%2===1;
     ok(`${btn} R${r+1} 1-typo "${txt}" asks before scoring`,await count()===c0&&/^Did you mean .+\? Tap it or press Enter to count it\.$/.test(m),m);
@@ -115,7 +120,7 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
    for(const o of other.slice(0,30)){await page.fill('#q',o.t);await page.keyboard.press('Enter');if(await count()!==picked.length){bad++;console.log('cross-round ticker matched:',o.t)}}
    ok(`${btn} R${r+1} other-round names/tickers rejected`,bad===0);
    const pf=items.find(it=>!picked.includes(it)&&strip(it.n).length>=6&&(()=>{const p=it.n.toLowerCase().replace(/[^a-z0-9 ]/g,'').slice(0,4);
-     return p.trim().length===4&&!p.includes(' ')&&items.filter(o=>o!==it&&[o.n,...o.a,o.t].some(x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,'').startsWith(p))).length===0})());
+     return p.trim().length===4&&!p.includes(' ')&&!POOL.has(p)&&items.filter(o=>o!==it&&[o.n,...o.a,o.t].some(x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,'').startsWith(p))).length===0})());
    if(pf)await pick(pf,pf.n.toLowerCase().replace(/[^a-z0-9 ]/g,'').slice(0,4),'4-prefix');
    const rt=picked.map(pay).reduce((a,b)=>a+b,0);
    await page.clock.fastForward(31000);
