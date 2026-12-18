@@ -53,6 +53,9 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
  await page.clock.install();
  await page.goto(URL);
  const periods=await page.evaluate(()=>DATA.periods.map(p=>[p.id,p.button,p.label]));
+ // The share link, read from the page so the test can't drift from it.
+ const GAME_URL=await page.evaluate('GAME_URL'),reURL=GAME_URL.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&');
+ ok(`share link is the live site (${GAME_URL})`,/^https:\/\/[^/]+\/$/.test(GAME_URL));
  const {day,set}=await page.evaluate(`(${daySet})()`);
  ok(`intro shows today's date ${day}`,(await page.textContent('#stage')).includes(`Today's set · ${day}`));
  // Rotation over the next 120 days: page matches the mirror, 5 distinct categories a day,
@@ -163,10 +166,11 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   await page.click('#share');
   const clip=await page.evaluate(()=>navigator.clipboard.readText());
   const lead=(await page.textContent('#lead')).trim(),beat=(lead.match(/^Beat (\d+)%/)||[])[1],who=/simulated/.test(lead)?'simulated players':'players';
-  const wantClip=money(total)>0?`I turned $10,000 into ${total} on Stockpile today (${label}). Beat ${beat}% of ${who}. Your turn: https://stockpilegame.app/`:null;
-  ok(`${btn} copy text is the one-line result`,wantClip?clip===wantClip:/^I lost all \$10,000 on Stockpile today \(.+\): out of money in round \d of \d\. Your turn: https:\/\/akash-akpr\.github\.io\/stockpile\/$/.test(clip),clip);
+  const wantClip=money(total)>0?`I turned $10,000 into ${total} on Stockpile today (${label}). Beat ${beat}% of ${who}. Your turn: ${GAME_URL}`:null;
+  ok(`${btn} copy text is the one-line result`,wantClip?clip===wantClip:new RegExp('^I lost all \\$10,000 on Stockpile today \\(.+\\): out of money in round \\d of \\d\\. Your turn: '+reURL+'$').test(clip),clip);
   ok(`${btn} copy text names no company`,!data.some(d=>d.items.some(it=>clip.includes(it.n)||new RegExp('\\b'+it.t+'\\b').test(clip.replace(/Stockpile/,'').replace(/https:\S+/,'')))),clip);
   ok(`${btn} end screen leads with today's comparison`,/^Beat \d+% of .* today$/.test((await page.textContent('#lead')).trim()));
+  ok(`${btn} public page promises no real-player ranking`,!/real players/i.test(await page.textContent('#cmp')));
   ok(`${btn} toast shown`,await page.locator('#toast.on').count()===1);
   if(pid===periods[0][0])await page.screenshot({path:`${SHOTS}/end_1280.png`,fullPage:true});
   await page.click('#again');

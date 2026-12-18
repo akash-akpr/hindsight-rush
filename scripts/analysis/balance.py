@@ -1,5 +1,20 @@
-import json,random,sys,itertools,statistics as st
-STAKE=1000;START=10000;W={1:8,2:3,3:1}
+"""Balance report: flagged rounds, tier shifts against an older answer key, and a
+simulated crowd and strategies on random daily sets.
+  python3 scripts/analysis/balance.py OLD_PROMPTS.json   (from the repo root)
+START, STAKE and the crowd weights W are read from src/index.html, so this always
+matches the game. Daily sets are sampled at random (not all 5-category combinations,
+which no longer fit in memory). Categories in OLD that are gone or renamed are
+skipped with a warning.
+"""
+import json,random,re,sys,statistics as st
+_src=open('src/index.html').read()
+def _const(name):
+    m=re.search(r'\b'+name+r'=(\d+)',_src)
+    if not m: sys.exit(f"balance.py: can't find {name}= in src/index.html")
+    return int(m.group(1))
+STAKE=_const('STAKE');START=_const('START')
+W={int(k):int(v) for k,v in re.findall(r'(\d):(\d+)',re.search(r'const W=\{([^}]*)\}',_src).group(1))}
+print(f"stake ${STAKE:,}, start ${START:,}, crowd weights {W}")
 new=json.load(open('data/prompts.json'));old=json.load(open(sys.argv[1]))
 PER=[p['id'] for p in new['periods']]
 pnl=lambda r,l:max(-STAKE,STAKE*r*l)
@@ -96,34 +111,43 @@ def dist(v):return f"p10 {q(v,.1):.0f} p50 {q(v,.5):.0f} p90 {q(v,.9):.0f} sd {s
 g=random.Random(7)
 newd_={c['id']:c for c in new['prompts']}
 qmap={c['q']:c['id'] for c in new['prompts']}
-for c in old['prompts']:c['id']=qmap[c['q']]
-oldids=[c['id'] for c in old['prompts']];print('old cats',oldids)
+# Match old categories to new ones by title (old files may predate ids); skip any that are gone or renamed.
+keep=[]
+for c in old['prompts']:
+    cid=qmap.get(c['q']) or (c.get('id') if c.get('id') in newd_ else None)
+    if cid is None:print(f"warning: old category {c['q']!r} not in the new data (renamed or removed); skipped",file=sys.stderr);continue
+    c['id']=cid;keep.append(c)
+old['prompts']=keep
+oldids=[c['id'] for c in old['prompts']][:5];print('old cats (first 5 used as the fixed set)',oldids)
 newd={c['id']:c for c in new['prompts']}
 oldset=[newd[i] for i in oldids if i in newd]
 oldraw={c['id']:c for c in old['prompts']}
 print("== focus rounds")
 for cid,p in [('ai','5y'),('pay-monthly','5y'),('ballpark','5y'),('drinks','5y'),('ai','2023'),('ai','2024')]:
+    if cid not in newd_ or p not in PER:print('skip focus round',cid,p,'(not in the data)');continue
     c=newd_[cid];its=sorted(items(c,p),key=lambda i:-pnl(i[2],i[3]))
     print(cid,p,len(its),'top6:',[(i[0],round(i[2],2),i[3],round(pnl(i[2],i[3]))) for i in its[:6]],'bottom3:',[(i[0],round(i[2],2),i[3]) for i in its[-3:]],'best4 sum',sum(round(pnl(i[2],i[3])) for i in its[:4]),'max share of best4 %.0f%%'%(100*pnl(its[0][2],its[0][3])/sum(pnl(i[2],i[3]) for i in its[:4])))
 print("== sim crowd: fixed old-5 (old data) / fixed old-5 (new data) / daily random 5 (new data, all days)")
-combos=list(itertools.combinations(sorted(newd),5))
+IDS=sorted(newd)
+def pick5(g):return random.Random(g.random()).sample(IDS,min(5,len(IDS)))  # one random daily set
 for p in PER:
     o=[game([oldraw[i] for i in oldids],p,g) for _ in range(4000)]
     n5=[game(oldset,p,g) for _ in range(4000)]
-    dl=[game([newd[i] for i in random.Random(g.random()).choice(combos)],p,g) for _ in range(6000)]
+    dl=[game([newd[i] for i in pick5(g)],p,g) for _ in range(6000)]
     print(p,"| old5/old data:",dist(o));print("  old5/new data:",dist(n5));print("  daily:",dist(dl))
 print("== strategies, daily sets")
 for p in PER:
     out=[]
     for kind in('crowd','famous','everything','deep','skilled','best'):
-        v=[game([newd[i] for i in random.Random(g.random()).choice(combos)],p,g,None if kind=='crowd' else kind) for _ in range(4000)]
+        v=[game([newd[i] for i in pick5(g)],p,g,None if kind=='crowd' else kind) for _ in range(4000)]
         out.append(f"{kind}: {q(v,.1):.0f}/{q(v,.5):.0f}/{q(v,.9):.0f}")
     print(p,' | '.join(out))
 # per-day-set extremes: mean sim by set
 print("== per-set mean crowd score (analytic via mc) extremes")
 for p in PER:
     res=[]
-    for cs in random.Random(1).sample(combos,500):
+    r1=random.Random(1)
+    for cs in (tuple(sorted(r1.sample(IDS,min(5,len(IDS))))) for _ in range(500)):
         v=[game([newd[i] for i in cs],p,g) for _ in range(40)];res.append((st.mean(v),cs))
     res.sort();ms=[r[0] for r in res]
     print(p,"set-mean p5 %.0f p50 %.0f p95 %.0f min %.0f max %.0f"%(q(ms,.05),q(ms,.5),q(ms,.95),ms[0],ms[-1]),"worst",res[0][1],"best",res[-1][1])
