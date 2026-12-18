@@ -210,13 +210,19 @@ const vaultMirror=(k,seed)=>{const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.
   const clip=await page.evaluate(()=>navigator.clipboard.readText());
   const lead=(await page.textContent('#lead')).trim(),beat=(lead.match(/^Beat (\d+)%/)||[])[1],who=/simulated/.test(lead)?'simulated players':'players';
   const where=V?`in the Stockpile Vault (${label})`:'on Stockpile today';
-  const wantClip=money(total)>0?`I turned $10,000 into ${total} ${where}. Beat ${beat}% of ${who}. Your turn: ${GAME_URL}`:null;
-  ok(`${btn} copy text is the one-line result`,wantClip?clip===wantClip:clip.startsWith(`I lost all $10,000 ${where}: out of money in round `)&&clip.endsWith(`. Your turn: ${GAME_URL}`),clip);
+  // The line ends with a share link that carries the result as numbers: /r/<d|v>/<period>/<day>/<total>/<beat><s|r>/<rounds>.
+  const link=(clip.match(/ Your turn: (\S+)$/)||[])[1]||'',lm=link.match(new RegExp('^'+reURL+'r/([dv])/([a-z0-9]+)/(\\d{8})/(\\d+)/(\\d+)([sr])/(-?\\d+(?:_-?\\d+)*)$'))||[];
+  const wantClip=money(total)>0?`I turned $10,000 into ${total} ${where}. Beat ${beat}% of ${who}. Your turn: ${link}`:null;
+  ok(`${btn} copy text is the one-line result`,wantClip?clip===wantClip:clip.startsWith(`I lost all $10,000 ${where}: out of money in round `)&&clip.endsWith(`. Your turn: ${link}`),clip);
+  const rs=(lm[7]||'').split('_').map(Number);
+  ok(`${btn} share link carries this result and nothing else`,lm.length===8&&lm[1]===(V?'v':'d')&&lm[2]===pid&&lm[3]===day.replace(/-/g,'')&&+lm[4]===money(total)
+    &&(money(total)>0?+lm[5]===+beat&&lm[6]===(who==='players'?'r':'s')&&rs.length===5&&Math.abs(10000+rs.reduce((a,v)=>a+v,0)-money(total))<=5:true),link);
   ok(`${btn} copy text names no company`,!data.some(d=>d.items.some(it=>clip.includes(it.n)||new RegExp('\\b'+it.t+'\\b').test(clip.replace(/Stockpile/,'').replace(/https:\S+/,'')))),clip);
   ok(`${btn} end screen leads with the comparison`,(V?/^Beat \d+% of .* on this set$/:/^Beat \d+% of .* today$/).test((await page.textContent('#lead')).trim()));
   ok(`${btn} end screen names the mode and period`,(await page.textContent('.end .side .k')).startsWith(`${V?'Vault':day} · ${label} · `));
   ok(`${btn} public page promises no real-player ranking`,!/real players/i.test(await page.textContent('#cmp')));
   ok(`${btn} toast shown`,await page.locator('#toast.on').count()===1);
+  ok(`${btn} no share bar on a wide screen`,await page.evaluate(()=>getComputedStyle(document.querySelector('.sbar')).display==='none'));
   if(pid===periods[0][0])await page.screenshot({path:`${SHOTS}/end_1280.png`,fullPage:true});
   await page.click('#again');
   await page.clock.fastForward(2000);
@@ -281,6 +287,15 @@ const vaultMirror=(k,seed)=>{const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.
   for(let r=0;r<4;r++){await p.click('#nx');await p.clock.fastForward(31000);await p.waitForSelector('#nx')}
   await p.click('#nx');await p.waitForSelector('.big');
   await chk('end');await p.screenshot({path:`${SHOTS}/end_${w}.png`,fullPage:true});
+  // Share bar: pinned on screen with the total, the side Share button hidden, and the
+  // end of the ledger still reachable above the bar.
+  {const sb=await p.evaluate(()=>{const b=document.querySelector('.sbar');b.getAnimations().forEach(a=>a.finish());const r=b.getBoundingClientRect();
+    return b&&{shown:getComputedStyle(b).display!=='none',top:Math.round(r.top),bottom:Math.round(r.bottom),h:innerHeight,txt:b.textContent,side:getComputedStyle(document.getElementById('share')).display}});
+   ok(`${w}px share bar pinned to the bottom with the total`,sb&&sb.shown&&sb.bottom===sb.h&&sb.top>sb.h-140&&sb.txt.includes((await p.textContent('#total')).trim())&&sb.side==='none',JSON.stringify(sb));
+   await p.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+   const cl=await p.evaluate(()=>({last:Math.round(document.querySelector('.lgf').getBoundingClientRect().bottom),again:Math.round(document.getElementById('again').getBoundingClientRect().bottom),bar:Math.round(document.querySelector('.sbar').getBoundingClientRect().top)}));
+   ok(`${w}px scrolled to the end, the ledger and Play again clear the share bar`,cl.last<=cl.bar&&cl.again<=cl.bar,JSON.stringify(cl));
+   await p.screenshot({path:`${SHOTS}/end_bar_${w}.png`})}
   const lab=await p.evaluate(()=>{const y=document.querySelector('.dist .you').getBoundingClientRect(),h=[...document.querySelectorAll('#stage h3')].find(x=>x.textContent==='Where you landed').getBoundingClientRect();const d=document.querySelector('.dist').getBoundingClientRect();return {labelTop:Math.round(Math.min(y.top,d.top-6-y.height)),headingBottom:Math.round(h.bottom),l:Math.round(y.left),r:Math.round(y.right),iw:innerWidth}});
   ok(`${w}px "You" label clear of the heading (even on the tallest bar) and on screen`,lab.labelTop>=lab.headingBottom&&lab.l>=0&&lab.r<=lab.iw,JSON.stringify(lab));
   await p.locator('.lgr .all').first().click();await p.waitForTimeout(400);

@@ -32,8 +32,9 @@ What tests/play.cjs covers (keep it that way):
    rejected with a message. No input may match a company in another round.
 4. Scoring: each pick changes the bank by $2,500 x return x leverage
    (STAKE in src/index.html), never below -$2,500. Round totals, the end
-   total, the money graph and the one-line "Copy result" text all agree.
-   The copy text names no company and ends with the page's GAME_URL.
+   total, the money graph and the one-line Share text all agree.
+   The share text names no company and ends with a share link under the
+   page's GAME_URL (`r/...`) that carries only this result as numbers.
 5. End screen: "Round by round" shows every pick; "All N answers" is ranked
    best to worst; the public page never promises a real-player ranking;
    "Play again" resets to $10,000.

@@ -1,7 +1,11 @@
-// Stockpile usage events. The page sends small JSON beacons to /api/event on
+// Stockpile's Worker: usage events on /api/event, and share-link previews on /r/ (share.js).
+//
+// Usage events. The page sends small JSON beacons to /api/event on
 // stockpilegame.app (see CLAUDE.md). Each event becomes one row in Workers
 // Analytics Engine. Nothing identifies a player: no cookies, no IP, no user ID,
 // and only the fields below are kept. Anything else is dropped.
+import { handle as share } from './share.js';
+
 const TYPES = new Set(['start', 'round', 'finish', 'share', 'again']);
 const ORIGIN = 'https://stockpilegame.app';
 const MAX_BYTES = 512;
@@ -28,8 +32,9 @@ export function parse(body) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    if (url.pathname.startsWith('/r/')) return share(req, ctx);
     if (url.pathname !== '/api/event') return new Response('Not found', { status: 404 });
     if (req.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
     const origin = req.headers.get('Origin');
