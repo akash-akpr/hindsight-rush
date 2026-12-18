@@ -9,6 +9,8 @@ const WIDE=matchMedia('(min-width:1100px)');
 const D={day:'',open:WIDE.matches};
 // Dev runs never save scores: the real-player comparison stays clean.
 realScores=async()=>null;
+// Dev runs don't save or reopen today's Daily run, so you can hop dates and replay freely.
+saveRun=()=>{};loadRun=()=>false;
 // Date override: a different date gives that day's 5 categories.
 const realToday=today;today=()=>D.day||realToday();
 try{const q=new URLSearchParams(location.search).get('day');if(/^\d{4}-\d{2}-\d{2}$/.test(q||''))D.day=q}catch(e){}
