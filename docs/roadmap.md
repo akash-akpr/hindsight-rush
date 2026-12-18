@@ -57,21 +57,17 @@ All five "Now" items from the 2026-12-17 review, in one PR.
 - **Measure:** adding a category leaves today and all already-scheduled
   days unchanged (a test checks this).
 
-### Name matching: exact match first, then "Did you mean…?"
+### Name matching: exact match first, then "Did you mean…?" *(In review, PR #27)*
 
-- **Why:** fuzzy matching accepts one company's name as another's and
-  costs players money. Examples: "apple" counted as Applebee's (+$632),
-  "vicks" as Dick's (−$1,686), "Lodge" as Dodge (−$2,500). The review
-  found 261 such cases. PR #21 loosened matching, which may have added
-  some.
-- **Scope:** check the typed name against every company in the whole pool
-  first. If it exactly matches a company that isn't in this round, treat
-  it as a miss, not a fuzzy hit. Ask "Did you mean…?" for near misses
-  instead of scoring them right away. Add the 261 cases as a regression
-  list.
-- **Effort:** medium. **Who:** builder, market-data (aliases), tester.
-- **Measure:** none of the 261 cross-pool cases are accepted silently, and
-  the play test still passes.
+- A guess that exactly names another company, alias, ticker or no-stock
+  brand anywhere in the pool is a miss instead of a fuzzy hit, unless the
+  near match is the same ticker. Re-measured on 2026-12-17: 1,182
+  category-and-guess pairs (535 distinct guesses) used to score a different
+  company. That's more than the review's 261, probably from PR #21's looser
+  matching. Now 0.
+- Typo matches ask "Did you mean …?" and score on Enter or a tap.
+- `tests/play.cjs` checks the whole pool every run, rather than a frozen
+  list of 261, so new categories are covered too.
 
 ### Honest "Beat X%" comparison (scoring change: ask the user first)
 
