@@ -2,13 +2,15 @@
 
 How the game is built, hosted and scored. For what the game is, see the [README](../README.md); play it at [stockpilegame.app](https://stockpilegame.app).
 
+There are two modes. **Daily**: everyone gets the same 5 categories each day, with returns over the last 12 months. **Vault**: the player picks a past year (or the last 5 full years) and gets 5 random categories, new every run.
+
 ## Layout
 
 | Path | What it is |
 | --- | --- |
 | `src/index.html` | The game: one HTML file with all CSS and JS. The data goes in at the `/*__DATA__*/null` marker. |
 | `config/categories.json` | The category pool. Each has a `rule`, an optional `group` for the daily set (see [Daily set](#daily-set)) shown under the round title, a `no_stock` list of brands with no US-listed stock (private or listed abroad), written as players should see them ("M&M's", "OpenAI"), and companies with display names (brands people know), typing aliases, an optional `stretch` flag and an optional `relisted` flag (the ticker's price history starts later than the company was actually public, so its first trading day isn't an IPO date), and an optional `listed` date (the day a company that went public through a SPAC merger started trading as itself; periods starting before it are left out, since the ticker's earlier prices belong to the shell company). Both apply to the ticker in every category. The same ticker can appear in several categories with its own name and aliases there. |
-| `config/periods.json` | Selectable time periods. The first one is the default. |
+| `config/periods.json` | The periods, written by `scripts/roll_periods.py`: one with `"mode": "daily"` ("Last 12 months", id `12m`, the daily game's only period) and the Vault's full years and 5-year span (`"mode": "vault"`). An optional `phrase` names a period inside a sentence ("the last 12 months"). |
 | `scripts/letters.py` | Fills letter categories ("Starts with C"): a category with a `letter` field lists no companies; the build adds every ticker in the pool whose company name or one of its brands starts with that letter, named like "Cheetos (PepsiCo)", plus the pool's no-stock brands with that letter. Used by `build_data.py` and `validate_categories.py`. Parent names come from the display names, with a short override list (`PARENT`) where that picks a brand. |
 | `scripts/fetch_prices.py` | Downloads daily prices from Yahoo Finance into `data/raw/` (git-ignored). |
 | `scripts/build_data.py` | Computes each ticker's return and leverage per period into `data/prompts.json`, plus a 32-point price path per ticker and period for the chart drawn on each guess. |
@@ -48,7 +50,7 @@ python3 scripts/analysis/balance.py /tmp/old.json
 
 The live game is `dist/index.html` on GitHub Pages. `pages.yml` deploys it whenever a merge to main changes it (or from the Actions tab: "Deploy to GitHub Pages" > Run workflow). `dist/dev.html` is never deployed.
 
-Prices are baked into the page, so `monthly-refresh.yml` runs at 14:00 UTC on the 1st of every month. It runs `scripts/roll_periods.py` (YTD ends yesterday; each January the finished year becomes a full-year period and the 5-year window moves on), downloads every ticker, runs the validator, `make`, `tests/play.cjs` and the balance comparison, then opens a PR "Monthly price refresh: prices through …". Merging it updates the site. If the validator or the play test fails, the PR is still opened with the output, and the run is marked failed: fix the PR branch (often a delisted ticker to remove from `config/categories.json`) or close it. Run it early from the Actions tab: "Monthly price refresh" > Run workflow.
+Prices are baked into the page, so `monthly-refresh.yml` runs at 14:00 UTC on the 1st of every month. It runs `scripts/roll_periods.py` ("Last 12 months" ends yesterday; each January the finished year joins the Vault, the oldest Vault year drops off and the 5-year window moves on), downloads every ticker, runs the validator, `make`, `tests/play.cjs` and the balance comparison, then opens a PR "Monthly price refresh: prices through …". Merging it updates the site. If the validator or the play test fails, the PR is still opened with the output, and the run is marked failed: fix the PR branch (often a delisted ticker to remove from `config/categories.json`) or close it. Run it early from the Actions tab: "Monthly price refresh" > Run workflow.
 
 One-time setup: Settings > Pages > Source "GitHub Actions"; Settings > Actions > General > tick "Allow GitHub Actions to create and approve pull requests". GitHub turns off scheduled workflows after 60 days with no commits, so merge the monthly PRs.
 
@@ -70,7 +72,11 @@ Dev runs never save scores.
 
 ## Daily set
 
-The page ships every category (108). Each day it picks 5 of them, seeded from the player's local calendar date (`YYYY-MM-DD`), so everyone playing on the same date gets the same 5, and replaying that day gives the same 5. The pick is a rotation: starting from 2026-12-01 the page replays the schedule one day at a time, never picks a category that was played in the previous 7 days (14 days from 2026-12-18), and draws the rest weighted by how long each has been idle, so every category comes round regularly. From 2026-12-18 a day also takes at most one category from each `group` in `config/categories.json`: `hard` (niche categories such as Landlords or Tickers that spell words), `food` (food categories that share most of their answers), `apps`, `screen` and `sports`. Days before 2026-12-18 keep the original rules, so dates already played don't change. It needs no server or saved state. The period the player picks still decides the returns. The date shows on the start and result screens. Adding, removing or renaming category ids changes the schedule for every date.
+The page ships every category (108). Each day it picks 5 of them, seeded from the player's local calendar date (`YYYY-MM-DD`), so everyone playing on the same date gets the same 5, and replaying that day gives the same 5. The pick is a rotation: starting from 2026-12-01 the page replays the schedule one day at a time, never picks a category that was played in the previous 7 days (14 days from 2026-12-18), and draws the rest weighted by how long each has been idle, so every category comes round regularly. From 2026-12-18 a day also takes at most one category from each `group` in `config/categories.json`: `hard` (niche categories such as Landlords or Tickers that spell words), `food` (food categories that share most of their answers), `apps`, `screen` and `sports`. Days before 2026-12-18 keep the original rules, so dates already played don't change. It needs no server or saved state. Daily returns are always over the last 12 months. The date shows on the start and result screens. Adding, removing or renaming category ids changes the schedule for every date.
+
+## Vault
+
+The Vault plays the 5 most recent full calendar years one at a time, or all 5 together ("5 years"). The player picks one on the start screen, and each run draws 5 categories at random (a fresh random seed every run) from those with at least 8 priced answers in that period, at most one per `group`. Vault runs compare against simulated players on the same 5 categories, never save scores, and share as "I turned $10,000 into … in the Stockpile Vault (2023)". Prices are downloaded from 2020-01-01 and a period needs a close before it starts, so 2021 is the oldest year possible without fetching older prices.
 
 ## How scoring works
 
@@ -90,7 +96,7 @@ The page ships every category (108). Each day it picks 5 of them, seeded from th
 
 ## Player comparison
 
-On the public site, and in an artifact until 20 real scores exist for a day's set, period and stake, players are compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round, and the page says so. The end screen leads with "Beat X% of … today", and the share text says "Beat X% of players" (or "simulated players"). The simulated crowd plays today's 5 categories and is seeded by date and period, so a replay gets the same percentage. When it runs as a Claude artifact, each player's best score is saved through the artifact database (`scores/<user id>`, field `best_<date>_<period>_s<stake>`), and the comparison switches to real players at 20. Only the artifact build mentions real players; the public site always says the comparison is with simulated players. On claude.ai only people with edit access can save scores, so a public launch needs its own small backend for scores.
+On the public site, and in an artifact until 20 real scores exist for a day's set, period and stake, players are compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round, and the page says so. The end screen leads with "Beat X% of … today" ("… on this set" in the Vault), and the share text says "Beat X% of players" (or "simulated players"). The simulated crowd plays the run's 5 categories; daily it is seeded by date and period, so a replay gets the same percentage, and in the Vault by the run's seed. When it runs as a Claude artifact, each player's best score is saved through the artifact database (`scores/<user id>`, field `best_<date>_<period>_s<stake>`), and the comparison switches to real players at 20. Only the artifact build mentions real players; the public site always says the comparison is with simulated players. On claude.ai only people with edit access can save scores, so a public launch needs its own small backend for scores.
 
 ## Known limits
 
