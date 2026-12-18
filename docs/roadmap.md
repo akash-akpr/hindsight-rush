@@ -126,7 +126,7 @@ All five "Now" items from the 2026-12-17 review, in one PR.
 
 ## Later
 
-### Share link with a chat preview, and a pinned Share bar *(In review)*
+### Share link with a chat preview, and a pinned Share bar *(In review, PR #32)*
 
 - **Why:** sharing was one plain line behind a button at the very bottom of
   the phone end screen, under the whole ledger. A shared link showed nothing
