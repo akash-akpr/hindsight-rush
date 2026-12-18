@@ -30,7 +30,7 @@ STALE_DAYS = 10
 # looks at the current round, so these are fine: Prime drink vs Amazon Prime, Pandora jewelry vs
 # Pandora radio, Stanley cups vs Stanley tools, The Atlantic magazine vs Atlantic Records,
 # Madden NFL vs Steve Madden, Tencent vs Tencent Music.
-HOMONYMS = {"prime", "pandora", "stanley", "atlantic", "madden", "tencent"}
+HOMONYMS = {"prime", "pandora", "stanley", "atlantic", "madden", "tencent", "cirrus", "pilot", "monster", "blackstone", "uno", "horizon", "edwards", "bell"}
 THIN = 8
 
 
