@@ -212,7 +212,7 @@ All five "Now" items from the 2026-12-17 review, in one PR.
 - **Why:** the repo has no license, and Yahoo's terms on redistributing its
   price data haven't been checked. The page ships returns derived from it.
 - **Scope:** pick a license for the code. Check whether shipping returns
-  (not raw prices) is allowed, and note the answer in README.
+  (not raw prices) is allowed, and note the answer in docs/development.md.
 - **Effort:** small (mostly reading). **Who:** product-manager.
 
 ### Small fixes

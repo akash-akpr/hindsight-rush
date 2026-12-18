@@ -1,6 +1,6 @@
 # Stockpile
 
-A 5-round stock trivia game built on real returns. See README.md for the
+A 5-round stock trivia game built on real returns. See docs/development.md for the
 layout, build commands and scoring rules.
 
 ## Agent team
@@ -46,7 +46,7 @@ Ask the user before republishing the live game or changing scoring rules.
   CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY.
 - `.github/workflows/pages.yml` publishes dist/index.html to GitHub Pages on merge;
   `.github/workflows/monthly-refresh.yml` opens a price-refresh PR on the 1st of each
-  month (see README "Hosting and monthly refresh"). Merging either kind of PR that
+  month (see docs/development.md "Hosting and monthly refresh"). Merging either kind of PR that
   changes dist/index.html republishes the live game.
 - Tests: `tests/play.cjs` plays the whole game headless (about 30 seconds).
   Run it; don't write a new test script each time.

@@ -15,7 +15,7 @@ Check:
 - Correctness: does it do what the task asked, with no new bugs? Look hard at
   scoring (bank, round totals, loss floor, leverage), name matching, the
   timer and period switching.
-- Data and scripts: the return and leverage formulas match README.md; the
+- Data and scripts: the return and leverage formulas match docs/development.md; the
   `/*__DATA__*/null` marker is still there exactly once; generated files
   (data/prompts.json, dist/index.html) were rebuilt, not hand-edited.
 - Page safety: text from data or input goes through esc(); no innerHTML with
@@ -27,7 +27,7 @@ Check:
 - Honesty: the page never presents simulated players as real ones, never
   reads as investment advice, and "better than X%" says who X% is.
 - Scope: no unrelated changes, no new dependency the coordinator didn't approve,
-  README.md updated if rules or commands changed.
+  docs/development.md updated if rules or commands changed (README.md if what players see changed).
 
 Return APPROVE or CHANGES. For each issue: file:line, what's wrong, why it
 matters, and a suggested fix. Mark each one blocking or nit. Don't block on
