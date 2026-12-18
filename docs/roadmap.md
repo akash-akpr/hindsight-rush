@@ -12,7 +12,7 @@ the game is well made, but the release process around it is fragile. Fix
 pipeline safety and scoring honesty first, then split up the game file.
 Items marked *(checked)* were confirmed in the code on 2026-12-17.
 
-## In review: pipeline safety and honest copy (PR #PRNUM)
+## In review: pipeline safety and honest copy (PR #24)
 
 All five "Now" items from the 2026-12-17 review, in one PR.
 
