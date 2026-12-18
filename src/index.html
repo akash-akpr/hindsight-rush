@@ -237,6 +237,13 @@ let S=fresh(),timer=null,left=SECS,shown=START,raf=null,tickT=null;
 let AC=null,SND=true;try{SND=localStorage.getItem('hr_sound')!=='off'}catch(e){}
 function snd(){const b=$('snd');b.textContent='Sound '+(SND?'on':'off');b.setAttribute('aria-pressed',SND)}
 $('snd').onclick=()=>{SND=!SND;try{localStorage.setItem('hr_sound',SND?'on':'off')}catch(e){}snd();if(SND)sfx('info')};snd();
+// Usage events (see CLAUDE.md): anonymous counts sent to our own /api/event, from the live site only.
+// No cookies, no ID, nothing typed. A failed send is ignored. dev.html and local copies send nothing.
+const LIVE=location.hostname==='stockpilegame.app';
+function ev(t,o){if(!LIVE)return;try{navigator.sendBeacon('/api/event',JSON.stringify({t,day:DAY,per:PER,...o}))}catch(e){}}
+// Days played in the last 7, counted on this device only, so returns can be measured without an ID.
+function d7(){try{const t=dayNum(DAY),ds=(JSON.parse(localStorage.getItem('hr_days')||'[]')).filter(d=>typeof d==='string'&&t-dayNum(d)<7&&t>=dayNum(d));
+  if(!ds.includes(DAY))ds.push(DAY);localStorage.setItem('hr_days',JSON.stringify(ds));return ds.length}catch(e){return 0}}
 function sfx(kind){if(!SND)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
   try{if(!AC){AC=new C();AC.out=AC.createGain();AC.out.gain.value=.55;AC.out.connect(AC.destination)}if(AC.state==='suspended')AC.resume();
   const t=AC.currentTime+.01,n=(f,at,d,v,type,f2)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t+at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+at+d);
@@ -279,7 +286,7 @@ function dailySet(day){const ids=RAW.map((p,k)=>[p.id||String(k),k]).sort((a,b)=
   return set}
 // items: playable this period; gone: in the category but no prices for this period (kept so the name is recognised)
 function setPeriod(k){PER=k;const lab=PERIODS.find(x=>x[0]===k)[1],pd=DATA.periods.find(x=>x.id===k);
-  PROMPTS=SET.map(n=>{const p=RAW[n];return {q:p.q,icon:p.icon,rule:p.rule||'',letter:p.letter||'',y:lab,
+  PROMPTS=SET.map(n=>{const p=RAW[n];return {id:p.id||String(n),q:p.q,icon:p.icon,rule:p.rule||'',letter:p.letter||'',y:lab,
     items:p.items.filter(it=>it[3][k]).map(it=>[it[0],it[1],it[2],it[3][k][0],it[3][k][1],it[4],(DATA.paths&&DATA.paths[it[0]]||{})[k]]),
     gone:p.items.filter(it=>!it[3][k]).map(it=>[it[0],it[1],it[2],it[5]||'',it[6]||0]),
     no_stock:p.no_stock||[]}});
@@ -345,7 +352,7 @@ function intro(){
   <p class="k day">Today's set · ${esc(DAY)}</p>
   <button class="p" id="go">Start with $10,000</button></div></div></div>`;
   document.querySelectorAll('.per button').forEach(b=>b.onclick=()=>{PER=b.dataset.k;intro();document.querySelector(`.per button[data-k="${PER}"]`).focus()});
-  $('go').onclick=()=>{setPeriod(PER);S.phase='play';play()};}
+  $('go').onclick=()=>{setPeriod(PER);S.phase='play';ev('start',{d7:d7()});play()};}
 
 function play(){
   const p=PROMPTS[S.i];S.picks[S.i]=S.picks[S.i]||[];S.amt[S.i]=S.amt[S.i]||[];S.at[S.i]=S.at[S.i]||[];left=SECS;scene(COL[S.i%COL.length]);
@@ -391,6 +398,7 @@ function broke(){
 function roundEnd(){
   const p=PROMPTS[S.i],mine=S.picks[S.i],g=roundTot(S.i);
   const last=S.i===PROMPTS.length-1;
+  ev('round',{r:S.i+1,cat:p.id,n:mine.length,g:Math.round(g)});
   const board=p.items.map((it,i)=>[it,i,pnl(it)]).sort((a,b)=>b[2]-a[2]);
   $('stage').innerHTML=`<div class="split"><div class="side"><p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)} · time's up</p>
    <h2 style="margin-top:10px">${esc(p.q)}</h2>
@@ -482,6 +490,7 @@ let CMP=null;
 function end(){
   scene(HOME);
   const c=cmp(CROWD,false);CMP=c;
+  ev('finish',{bank:Math.round(S.bank),broke:S.broke>=0?S.broke+1:0});
   $('stage').innerHTML=`<div class="end split"><div class="side"><p class="k">${esc(DAY)} · ${esc(PROMPTS[0].y)} · Your $10,000 became</p>
    <p class="big" id="total" tabindex="-1" style="--n:${fmt(S.bank).length}">${fmt(S.bank)}</p>
    <p class="lead" id="lead" aria-live="polite">${esc(c.lead)}</p>
@@ -493,8 +502,8 @@ function end(){
    <h3>Round by round</h3><p class="note">Tap a pick to see every answer for that round.</p>
    <div class="ledger">${ledger()}</div></div></div>`;
   document.querySelectorAll('#stage [data-r]').forEach(e=>e.onclick=()=>sheet(+e.dataset.r,+e.dataset.i,e));
-  $('share').onclick=async()=>{try{await navigator.clipboard.writeText(shareTxt());toast('Copied. Paste it anywhere.')}catch{toast('Copy blocked here')}};
-  $('again').onclick=()=>{closeSheet(true);clearTimeout(tickT);cancelAnimationFrame(raf);S=fresh();shown=START;$('bank').textContent=fmt(START);intro()};
+  $('share').onclick=async()=>{ev('share');try{await navigator.clipboard.writeText(shareTxt());toast('Copied. Paste it anywhere.')}catch{toast('Copy blocked here')}};
+  $('again').onclick=()=>{ev('again');closeSheet(true);clearTimeout(tickT);cancelAnimationFrame(raf);S=fresh();shown=START;$('bank').textContent=fmt(START);intro()};
   const to=new Promise(r=>setTimeout(()=>r(null),10000));
   $('total').focus();
   const run=S;Promise.race([realScores(S.bank),to]).then(v=>{if(run!==S)return;if(v&&v.length>=REAL_MIN&&$('cmp')){const r=cmp(v,true);CMP=r;$('cmp').innerHTML=r.html;$('lead').textContent=r.lead}else if(v&&$('cmp')){const n=$('cmp').querySelector('.note');if(n)n.textContent+=` ${v.length} so far.`}}).catch(()=>{});

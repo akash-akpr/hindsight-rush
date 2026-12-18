@@ -1,0 +1,17 @@
+# Cloudflare Worker for Stockpile usage events. Deploy from this folder:
+#   npx wrangler login     (once)
+#   npx wrangler deploy
+# GitHub Pages keeps serving the game; only /api/event goes to this Worker.
+name = "stockpile-events"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "stockpilegame.app/api/event", zone_name = "stockpilegame.app" }]
+
+[[analytics_engine_datasets]]
+binding = "EVENTS"
+dataset = "stockpile_events"
+
+# No request logs: the Worker stores nothing beyond the dataset rows.
+[observability]
+enabled = false

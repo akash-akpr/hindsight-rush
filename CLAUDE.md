@@ -29,7 +29,13 @@ Ask the user before republishing the live game or changing scoring rules.
 ## Conventions
 
 - `make` rebuilds data/prompts.json and dist/index.html. Never hand-edit those two.
-- The page stays one self-contained HTML file: no external scripts or network calls.
+- The page stays one self-contained HTML file: no external scripts, fonts,
+  trackers or third-party requests. One exception: anonymous game events sent
+  with `navigator.sendBeacon` to our own `/api/event`, only when
+  `location.hostname` is `stockpilegame.app`. No cookies, no user ID, nothing
+  the player types; a failed send never affects the game. dev.html, local
+  serving and tests/play.cjs send nothing. See docs/roadmap.md "Usage
+  analytics".
 - Git remote: GitHub repo `origin` (akash-akpr/stockpile). Work on a
   branch and open a PR; never push to main directly. On the shared mount, git may
   need `-c safe.directory='*'`.

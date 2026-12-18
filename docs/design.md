@@ -88,7 +88,8 @@ Tokens:
 
 ## Constraints
 
-- The page is one self-contained HTML file with no network calls. A custom
+- The page is one self-contained HTML file with no third-party requests
+  (the only call is the anonymous event beacon in CLAUDE.md). A custom
   font must be inlined as a subset woff2 (keep it under ~60 KB total) or
   replaced with a good system fallback stack.
 - Works at 375 px wide and by keyboard, with WCAG AA contrast in light and

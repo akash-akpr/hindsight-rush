@@ -130,6 +130,37 @@ All five "Now" items from the 2026-12-17 review, in one PR.
 
 ## Later
 
+### Usage analytics: page views and anonymous game events *(In review)*
+
+- **Why:** we can't see how many people play, finish all five rounds, share
+  or come back, or which categories stump players. game-balance has only
+  simulated players to work from.
+- **Evidence:** user request, 2026-12-17. Nothing on the page reports usage
+  today.
+- **Scope:**
+  - Step 1 (no code): use Cloudflare's dashboard traffic analytics for the
+    proxied stockpilegame.app. It's counted from Cloudflare's logs, with no
+    script. Don't turn on Cloudflare Web Analytics' injected script.
+  - Step 2: a Cloudflare Worker on `stockpilegame.app/api/event` (GitHub
+    Pages keeps serving the page) writing to Workers Analytics Engine. The
+    page sends `navigator.sendBeacon` events: `start` (day, period),
+    `round_end` (category id, answer count, round result), `finish` (total),
+    `share`, `again`. No cookies, no user ID, no IP stored, no typed names.
+    For returns, send a coarse count the page keeps locally (days played in
+    the last 7), not an identifier.
+  - Only `location.hostname === 'stockpilegame.app'` sends. dev.html, local
+    serving and tests/play.cjs send nothing, and a failed send is ignored.
+  - The CLAUDE.md page rule allows exactly this call (changed 2026-12-17).
+  - Built in PR #25: `worker/` and the `ev()` hook in `src/index.html`.
+    The Worker still has to be deployed (`worker/README.md`).
+- **Effort:** small (step 1), medium (step 2: Worker, deploy, page hook).
+- **Who:** builder (Worker, page hook), game-balance and product-manager
+  (reading the data), reviewer (privacy check).
+- **Measure:** a week of live data gives the finish rate, share rate,
+  rounds with no answers per category and the 7-day return rate. The play
+  test still passes and sends no events.
+- **Later use:** the same Worker can host the score service below.
+
 ### Trace the stock's chart on each guess
 
 - **Why:** a correct guess now shows a number. Drawing that company's price
