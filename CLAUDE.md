@@ -21,7 +21,9 @@ Agents live in `.claude/agents/`. Start the main session with
 A change merges to main only after tester PASS and reviewer APPROVE, plus
 designer PASS for anything players see. Small changes (copy, a one-line CSS
 fix, an alias, docs) only need tester PASS; see coordinator.md.
-Every agent is on Sonnet except reviewer (Opus), to keep usage down.
+Every agent is on Sonnet except reviewer and game-balance (Opus), to keep usage
+down. Reviewer is the last gate before merge; game-balance does statistics no
+test can check, and runs rarely.
 Ask the user before republishing the live game or changing scoring rules.
 
 ## Conventions
