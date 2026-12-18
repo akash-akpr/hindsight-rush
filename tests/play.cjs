@@ -170,6 +170,7 @@ const vaultMirror=(k,seed)=>{const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.
   await page.waitForSelector('.big');
   await page.clock.fastForward(2000);
   const total=await page.textContent('.big');
+  const picksMade=await page.locator('.ledger .pk').count();
   const want=exp.flat().map(pay).reduce((a,b)=>a+b,10000);
   ok(`${btn} end total`,Math.abs(money(total)-want)<=exp.flat().length*.5+1,`${total} vs ${want}`);
   ok(`${btn} header bank matches end total`,(await page.textContent('#bank'))===total);
@@ -228,6 +229,21 @@ const vaultMirror=(k,seed)=>{const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.
   await page.clock.fastForward(2000);
   ok(`${btn} play again resets to $10,000`,(await page.textContent('#bank'))==='$10,000'&&await page.locator('#go').count()===1);
   if(V)ok(`${btn} play again stays in the Vault`,await page.locator('#pers').count()===1);
+  // Daily: opening the game again today goes straight to the saved result (this device only); a Vault run is never saved.
+  await page.goto(URL);await page.clock.fastForward(2000);
+  if(V)ok(`${btn} reload after a Vault run shows the start screen`,await page.locator('#go').count()===1);
+  else{ok(`${btn} reload today reopens the saved result`,await page.locator('#go').count()===0&&(await page.textContent('.big'))===total&&(await page.textContent('#bank'))===total&&await page.locator('#back').count()===1,await page.textContent('#stage'));
+   ok(`${btn} reopened result keeps every pick`,await page.locator('.ledger .pk').count()===picksMade,`${await page.locator('.ledger .pk').count()} vs ${picksMade}`);
+   ok(`${btn} once today's Daily is done, the second button offers the Vault`,(await page.textContent('#again')).trim()==='Play the Vault');
+   await page.click('#again');
+   ok(`${btn} Play the Vault opens the Vault start screen`,await page.getAttribute('#modes button[data-k=vault]','aria-checked')==='true'&&(await page.textContent('#go')).trim()==='Start with $10,000');
+   await page.click('#modes button[data-k=daily]');
+   ok(`${btn} Daily start button reads View results once played`,(await page.textContent('#go')).trim()==='View results');
+   await page.click('#go');
+   ok(`${btn} View results reopens the saved result`,await page.locator('#q').count()===0&&(await page.textContent('.big'))===total&&await page.locator('#back').count()===1);
+   await page.evaluate(()=>localStorage.removeItem('hr_daily'));await page.click('#again');await page.click('#modes button[data-k=daily]');
+   ok(`${btn} with no save the Daily start button starts a run`,(await page.textContent('#go')).trim()==='Start with $10,000');
+   await page.evaluate(()=>localStorage.removeItem('hr_daily'))}
  }
  // Cross-pool names: a guess that is exactly another company's name, alias or ticker (or a no-stock brand)
  // anywhere in the pool must never score, or be offered, as a different company in any category.

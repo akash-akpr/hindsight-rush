@@ -400,10 +400,12 @@ function intro(){
   ${V?`<p class="k">Returns for</p>${radios('pers','Returns for',VAULT.map(p=>[p.id,p.button]),VPER)}
   <p class="k day">5 random categories · new every run</p>`
   :`<p class="k day">Today's set · ${esc(DAY)}<br>Returns ${esc(dfmt(DAILY.start))} – ${esc(dfmt(DAILY.end))}</p>`}
-  <button class="p" id="go">Start with $10,000</button></div></div></div>`;
+  <button class="p" id="go">${!V&&doneToday()?'View results':'Start with $10,000'}</button></div></div></div>`;
   const pick=(id,set)=>$(id)&&$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.k);intro();$(id).querySelector(`button[data-k="${b.dataset.k}"]`).focus()});
   pick('modes',k=>{MODE=k});pick('pers',k=>{VPER=k});
-  $('go').onclick=()=>{begin();S.phase='play';ev('start',{d7:d7()});play()};}
+  // Today's Daily already finished: the button reopens that result instead of starting over.
+  $('go').onclick=()=>{if(!V&&doneToday()&&loadRun()){shown=S.bank;$('bank').textContent=fmt(S.bank);end(true);return}
+    begin();S.phase='play';ev('start',{d7:d7()});play()};}
 
 function play(){
   const p=PROMPTS[S.i];S.picks[S.i]=S.picks[S.i]||[];S.amt[S.i]=S.amt[S.i]||[];S.at[S.i]=S.at[S.i]||[];left=SECS;scene(COL[S.i%COL.length]);
@@ -480,10 +482,10 @@ function sim(){const g=rng(hash(MODE==='vault'?'crowd|vault|'+VSEED+'|'+PER:'cro
 // Real scores exist only inside a Claude artifact (window.claude); the public site always compares with the simulated crowd.
 let DB=null,UID=null;const REAL_MIN=20;
 (async()=>{try{const c=window.claude;if(!c||!c.use)return;const [db,u]=await Promise.all([c.use('db'),c.use('user')]);if(db&&u){UID=await u.id();DB=db}}catch(e){}})();
-async function realScores(bank){if(!DB||!UID||MODE==='vault')return null;  // Vault sets are random, so there is no shared board
+async function realScores(bank,look){if(!DB||!UID||MODE==='vault')return null;  // Vault sets are random, so there is no shared board
  const key='best_'+DAY+'_'+PER+'_s'+STAKE;
   const ref=DB.doc('scores/'+UID),snap=await ref.get(),d=snap.exists?{...snap.data()}:{};
-  if(!(d[key]>=bank))d[key]=Math.round(bank);d.runs=(d.runs||0)+1;await ref.set(d);
+  if(!look){if(!(d[key]>=bank))d[key]=Math.round(bank);d.runs=(d.runs||0)+1;await ref.set(d)}  // look: reopening a saved run, already recorded
   const qs=await DB.collection('scores').get();return qs.docs.map(x=>x.data()[key]).filter(v=>Number.isFinite(v))}
 // Share: one line with no company names (everyone plays the same set today), ending with a
 // share link. The link carries only numbers and our own ids (mode, period, day, total, beat %,
@@ -563,17 +565,36 @@ function sheet(k,i,from){
   const sh=$('sheet');$('shx').onclick=()=>closeSheet();$('scrim').onclick=()=>closeSheet();
   $('shx').focus();const f=sh.querySelector('.row.foc');if(f)sh.scrollTop=f.offsetTop-sh.clientHeight/2;
 }
+// Today's finished Daily run, kept on this device only (localStorage, never sent anywhere), so opening
+// the game again the same day goes straight to the result. Only the first finished run of the day is kept;
+// Play again still works. Picks are stored by ticker, so a rebuilt answer list can't mix them up: if a
+// ticker is no longer in today's set, the save is ignored and the player gets the start screen.
+const SAVE='hr_daily';
+function saveRun(){if(MODE!=='daily')return;try{const o=JSON.parse(localStorage.getItem(SAVE)||'null');if(o&&o.day===DAY)return;
+  localStorage.setItem(SAVE,JSON.stringify({day:DAY,per:PER,bank:S.bank,broke:S.broke,picks:PROMPTS.map((p,k)=>(S.picks[k]||[]).map(i=>p.items[i][0])),amt:S.amt,at:S.at}))}catch(e){}}
+function doneToday(){try{const o=JSON.parse(localStorage.getItem(SAVE)||'null');return !!o&&o.day===today()&&o.per===DAILY.id}catch(e){return false}}
+function loadRun(){try{const o=JSON.parse(localStorage.getItem(SAVE)||'null'),d=today();if(!o||o.day!==d||o.per!==DAILY.id)return false;
+  MODE='daily';DAY=d;PER=DAILY.id;SET=dailySet(DAY);setPeriod(PER);
+  const num=a=>Array.isArray(a)&&a.every(v=>Array.isArray(v)&&v.every(Number.isFinite));
+  if(!Array.isArray(o.picks)||o.picks.length!==PROMPTS.length||!num(o.amt)||!num(o.at)||!Number.isFinite(o.bank)||!Number.isInteger(o.broke))return false;
+  const picks=o.picks.map((p,k)=>(Array.isArray(p)?p:[]).map(t=>PROMPTS[k].items.findIndex(it=>it[0]===t)));
+  if(picks.some((p,k)=>p.includes(-1)||p.length!==(o.amt[k]||[]).length))return false;
+  S={...fresh(),i:o.broke>=0?o.broke:PROMPTS.length-1,bank:o.bank,broke:o.broke,picks,amt:o.amt,at:o.at,phase:'end'};return true}catch(e){return false}}
 let CMP=null;
-function end(){
+// back: reopening today's saved Daily run (no finish event, no second score record).
+function end(back){
   scene(HOME);
   const c=cmp(CROWD,false);CMP=c;
-  ev('finish',{bank:Math.round(S.bank),broke:S.broke>=0?S.broke+1:0});
+  if(!back){ev('finish',{bank:Math.round(S.bank),broke:S.broke>=0?S.broke+1:0});saveRun()}
+  // Once today's Daily is done, the Daily start screen only reopens it, so the second button offers the Vault.
+  const vaultNext=MODE==='daily'&&VAULT.length>0&&doneToday();
   $('stage').innerHTML=`<div class="end split"><div class="side"><p class="k">${MODE==='vault'?'Vault':esc(DAY)} · ${esc(PROMPTS[0].y)} · Your $10,000 became</p>
    <p class="big" id="total" tabindex="-1" style="--n:${fmt(S.bank).length}">${fmt(S.bank)}</p>
    <p class="lead" id="lead" aria-live="polite">${esc(c.lead)}</p>
    ${S.broke>=0?`<p class="note"><strong>${brokeTxt()}.</strong> The run ended there.</p>`:''}
+   ${back?`<p class="note" id="back">You've played today's set. A new one starts at midnight.</p>`:''}
    <div id="cmp">${c.html}</div>
-   <div class="btns"><button class="p" id="share">Share</button><button id="again">Play again</button></div></div>
+   <div class="btns"><button class="p" id="share">Share</button><button id="again">${vaultNext?'Play the Vault':'Play again'}</button></div></div>
    <div class="main"><h3>Your money by round</h3>
    ${curve()}
    <h3>Round by round</h3><p class="note">Tap a pick to see every answer for that round.</p>
@@ -583,13 +604,13 @@ function end(){
    <button id="share2">Share</button></aside>`;
   document.querySelectorAll('#stage [data-r]').forEach(e=>e.onclick=()=>sheet(+e.dataset.r,+e.dataset.i,e));
   $('share').onclick=share;$('share2').onclick=share;
-  $('again').onclick=()=>{ev('again');closeSheet(true);clearTimeout(tickT);cancelAnimationFrame(raf);S=fresh();shown=START;$('bank').textContent=fmt(START);intro()};
+  $('again').onclick=()=>{ev('again');if(vaultNext)MODE='vault';closeSheet(true);clearTimeout(tickT);cancelAnimationFrame(raf);S=fresh();shown=START;$('bank').textContent=fmt(START);intro()};
   const to=new Promise(r=>setTimeout(()=>r(null),10000));
   $('total').focus();
-  const run=S;Promise.race([realScores(S.bank),to]).then(v=>{if(run!==S)return;if(v&&v.length>=REAL_MIN&&$('cmp')){const r=cmp(v,true);CMP=r;$('cmp').innerHTML=r.html;$('lead').textContent=r.lead}else if(v&&$('cmp')){const n=$('cmp').querySelector('.note');if(n)n.textContent+=` ${v.length} so far.`}}).catch(()=>{});
+  const run=S;Promise.race([back?realScores(S.bank,true):realScores(S.bank),to]).then(v=>{if(run!==S)return;if(v&&v.length>=REAL_MIN&&$('cmp')){const r=cmp(v,true);CMP=r;$('cmp').innerHTML=r.html;$('lead').textContent=r.lead}else if(v&&$('cmp')){const n=$('cmp').querySelector('.note');if(n)n.textContent+=` ${v.length} so far.`}}).catch(()=>{});
 }
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
-intro();
+if(loadRun()){shown=S.bank;$('bank').textContent=fmt(S.bank);end(true)}else intro();
 }
 </script>
 </body>
