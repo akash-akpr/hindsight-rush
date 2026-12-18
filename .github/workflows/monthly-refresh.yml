@@ -1,6 +1,6 @@
 # Refreshes prices on the 1st of every month (and on demand from the Actions tab):
 #   1. scripts/roll_periods.py moves config/periods.json forward to yesterday
-#      (the YTD period's end date; new years roll in each January)
+#      (the "Last 12 months" window ends on that day; Vault years roll in each January)
 #   2. downloads every ticker's prices from Yahoo, then validates and rebuilds the page
 #   3. plays the new page headless with tests/play.cjs
 #   4. opens a PR with the new periods.json, prompts.json and dist/ pages

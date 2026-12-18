@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Stockpile</title>
-<meta name="claude:search" content="Stockpile is a fast stock trivia game built on real returns. Each 30-second round names a category, like restaurant chains, for 2026 year to date or another period you pick; brands, company names or tickers all count, and every company you type gets $2,500 of your pretend money at its real return, and lesser-known stocks carry 2x or 3x leverage. Five rounds end with every answer ranked, your total, a shareable emoji grid and how you compare with other players, like Krillion or a daily trivia game.">
+<meta name="claude:search" content="Stockpile is a fast stock trivia game built on real returns. Each 30-second round names a category, like restaurant chains, with returns over the last 12 months, or a past year in the Vault with random categories; brands, company names or tickers all count, and every company you type gets $2,500 of your pretend money at its real return, and lesser-known stocks carry 2x or 3x leverage. Five rounds end with every answer ranked, your total, a one-line result to share and how you compare with other players, like Krillion or a daily trivia game.">
 <style>
 :root{color-scheme:light dark;--c:#ffd23f;--ink:#111;
 --bg:light-dark(var(--c),var(--ink));--fg:light-dark(var(--ink),var(--c));
@@ -217,7 +217,11 @@ const GAME_URL='https://stockpilegame.app/';  // the share link; global so tests
 const START=10000,STAKE=2500,SECS=30;
 const PERIODS=DATA.periods.map(p=>[p.id,p.label,p.button]);
 const ROUNDS=5;
-let PER=DATA.periods[0].id,DAY='',SET=[],PROMPTS=[],KEYS=[],NOSTOCK=[],CROWD=[];
+// Two modes. Daily: today's 5 categories over the "Last 12 months" period. Vault: the player
+// picks a past year (or 5 years) and each run deals 5 random categories.
+const DAILY=DATA.periods.find(p=>p.mode==='daily')||DATA.periods[0],VAULT=DATA.periods.filter(p=>p!==DAILY);
+let MODE='daily',VPER=(VAULT[0]||DAILY).id,VSEED=0;
+let PER=DAILY.id,DAY='',SET=[],PROMPTS=[],KEYS=[],NOSTOCK=[],CROWD=[];
 const $=s=>document.getElementById(s);
 const fmt=v=>(v<0?'−':'')+'$'+Math.round(Math.abs(v)).toLocaleString('en-US');
 const sfmt=v=>(Math.round(v)===0?'':Math.round(v)>0?'+':'−')+'$'+Math.round(Math.abs(v)).toLocaleString('en-US');
@@ -277,9 +281,20 @@ function dailySet(day){const ids=RAW.map((p,k)=>[p.id||String(k),k]).sort((a,b)=
     if(set.length<n)set.push(...ids.filter(k=>!set.includes(k)).sort((a,b)=>idle(b)-idle(a)).slice(0,n-set.length));
     set.forEach(k=>last.set(k,d))}
   return set}
+// Vault set: ROUNDS categories drawn at random (from seed) among those with at least VMIN answers
+// priced in period k, at most one per `group`. If that leaves too few, any category fills the rest.
+const VMIN=8;
+function vaultSet(k,seed){const g=rng(seed),grp=n=>RAW[n].group||'',ok=n=>RAW[n].items.filter(it=>it[3][k]).length>=VMIN;
+  let pool=RAW.map((_,n)=>n).filter(ok);const set=[];
+  while(set.length<ROUNDS&&pool.length){const n=pool[Math.floor(g()*pool.length)],gn=grp(n);set.push(n);pool=pool.filter(x=>x!==n&&!(gn&&grp(x)===gn))}
+  if(set.length<ROUNDS)set.push(...RAW.map((_,n)=>n).filter(n=>!set.includes(n)&&ok(n)).slice(0,ROUNDS-set.length));
+  return set}
+// Pick the run's period and categories for the current mode.
+function begin(){if(MODE==='vault'){PER=VPER;VSEED=Math.floor(Math.random()*4294967296);SET=vaultSet(PER,VSEED)}else{PER=DAILY.id;SET=dailySet(DAY)}setPeriod(PER)}
 // items: playable this period; gone: in the category but no prices for this period (kept so the name is recognised)
+// y names the period on its own ("2023", "Last 12 months"); yin names it inside a sentence ("the last 12 months").
 function setPeriod(k){PER=k;const lab=PERIODS.find(x=>x[0]===k)[1],pd=DATA.periods.find(x=>x.id===k);
-  PROMPTS=SET.map(n=>{const p=RAW[n];return {q:p.q,icon:p.icon,rule:p.rule||'',letter:p.letter||'',y:lab,
+  PROMPTS=SET.map(n=>{const p=RAW[n];return {q:p.q,icon:p.icon,rule:p.rule||'',letter:p.letter||'',y:lab,yin:pd.phrase||lab,
     items:p.items.filter(it=>it[3][k]).map(it=>[it[0],it[1],it[2],it[3][k][0],it[3][k][1],it[4],(DATA.paths&&DATA.paths[it[0]]||{})[k]]),
     gone:p.items.filter(it=>!it[3][k]).map(it=>[it[0],it[1],it[2],it[5]||'',it[6]||0]),
     no_stock:p.no_stock||[]}});
@@ -306,9 +321,9 @@ function match(raw){
   return null}
 // Relisted tickers (it[4]) have price history that starts after the company was first public, so the first day says nothing.
 function goneMsg(it,p){const f=it[4]?'':it[3];
-  if(f&&f>p.end)return `${it[1]} wasn't public yet in ${p.y}, so it can't count this round`;
-  if(f&&f>=p.start)return `${it[1]} only went public partway through ${p.y}, so it can't count this round`;
-  return `We don't have ${p.y} prices for ${it[1]}, so it can't count this round`}
+  if(f&&f>p.end)return `${it[1]} wasn't public yet in ${p.yin}, so it can't count this round`;
+  if(f&&f>=p.start)return `${it[1]} only went public partway through ${p.yin}, so it can't count this round`;
+  return `We don't have prices for ${it[1]} over ${p.yin}, so it can't count this round`}
 
 // Size the big type to the part of the screen you can see, so the on-screen
 // keyboard doesn't push the timer out of view. Scale is factored out so pinch zoom doesn't shrink it.
@@ -332,24 +347,28 @@ function spark(it){const p=it[6];if(!p)return '';const [lo,hi,s]=p,v=[...s].map(
   v[0]=1;v[v.length-1]=1+it[3];const a=Math.min(.9,...v),b=Math.max(1.1,...v),X=i=>+(i/(v.length-1)*100).toFixed(1),Y=x=>+(3+(b-x)/(b-a)*30).toFixed(1),n=v.length-1;
   return `<svg class="spark" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="${Y(1)}" y2="${Y(1)}"/><polyline points="${v.map((x,i)=>X(i)+','+Y(x)).join(' ')}"/><line class="end" x1="${X(n)}" x2="${X(n)}" y1="${Y(v[n])}" y2="${Y(v[n])}"/></svg>`}
 const row=(it,v,mine,y,sp)=>(sp=sp&&it[6],`<div class="row${mine?' mine':''}${sp?' sp tr':''}">${mine?'<span class="vh">Your pick: </span>':''}<span class="tk">${esc(it[0])}</span><span>${nm(it)}<small>${chg(it[3])}${y?' in '+esc(y):''}${it[5]?' · stretch':''}</small></span>${sp?spark(it):''}<em class="${Math.round(v)>=0?'w':'l'}">${sfmt(v)}</em></div>`);
+const dfmt=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const radios=(id,lab,opts,cur)=>`<div class="per" id="${id}" role="radiogroup" aria-label="${lab}">${opts.map(([k,t])=>`<button role="radio" aria-checked="${k===cur}" data-k="${k}" class="${k===cur?'on':''}">${esc(t)}</button>`).join('')}</div>`;
 function intro(){
-  scene(HOME);DAY=today();SET=dailySet(DAY);
+  scene(HOME);DAY=today();const V=MODE==='vault';
   $('stage').innerHTML=`<div class="intro"><div class="split"><div><h2>5 rounds.<br>30 seconds.</h2>
   <p class="tag">Name stocks fast. Get paid in real returns.</p></div>
-  <div><ol class="rules">
-   <li><b>1</b><span>Each round names a category, like <strong>Restaurant chains</strong>. Everyone gets the same 5 categories each day. Returns are for the period you pick below.</span></li>
+  <div>${VAULT.length?radios('modes','Mode',[['daily','Daily'],['vault','Vault']],MODE):''}
+  <ol class="rules">
+   <li><b>1</b><span>Each round names a category, like <strong>Restaurant chains</strong>. ${V?'The Vault deals 5 random categories every run, with returns for the year you pick below.':'Everyone gets the same 5 categories each day, with returns over the last 12 months.'}</span></li>
    <li><b>2</b><span>Type as many companies as you can. Brands, company names and tickers all count: <strong>Chili's</strong>, <strong>Brinker</strong> or <strong>EAT</strong>. Each one puts <strong>$2,500</strong> of your money in that stock.</span></li>
    <li><b>3</b><span>Lesser-known stocks get <strong>2× or 3×</strong> leverage. Big wins, bigger risks. You can lose at most $2,500 per name. Hit $0 and the run ends.</span></li></ol>
-  <p class="k" id="perl">Returns for</p>
-  <div class="per" role="radiogroup" aria-labelledby="perl">${PERIODS.map(([k,l,btn])=>`<button role="radio" aria-checked="${k===PER}" data-k="${k}" class="${k===PER?'on':''}">${esc(btn)}</button>`).join('')}</div>
-  <p class="k day">Today's set · ${esc(DAY)}</p>
+  ${V?`<p class="k">Returns for</p>${radios('pers','Returns for',VAULT.map(p=>[p.id,p.button]),VPER)}
+  <p class="k day">5 random categories · new every run</p>`
+  :`<p class="k day">Today's set · ${esc(DAY)}<br>Returns ${esc(dfmt(DAILY.start))} – ${esc(dfmt(DAILY.end))}</p>`}
   <button class="p" id="go">Start with $10,000</button></div></div></div>`;
-  document.querySelectorAll('.per button').forEach(b=>b.onclick=()=>{PER=b.dataset.k;intro();document.querySelector(`.per button[data-k="${PER}"]`).focus()});
-  $('go').onclick=()=>{setPeriod(PER);S.phase='play';play()};}
+  const pick=(id,set)=>$(id)&&$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.k);intro();$(id).querySelector(`button[data-k="${b.dataset.k}"]`).focus()});
+  pick('modes',k=>{MODE=k});pick('pers',k=>{VPER=k});
+  $('go').onclick=()=>{begin();S.phase='play';play()};}
 
 function play(){
   const p=PROMPTS[S.i];S.picks[S.i]=S.picks[S.i]||[];S.amt[S.i]=S.amt[S.i]||[];S.at[S.i]=S.at[S.i]||[];left=SECS;scene(COL[S.i%COL.length]);
-  $('stage').innerHTML=`<div class="play split"><div class="side"><p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)}</p>
+  $('stage').innerHTML=`<div class="play split"><div class="side"><p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${MODE==='vault'?'Vault ':''}${esc(p.y)}</p>
    <div class="qh"><p class="secs"><span id="secs">${SECS}</span><span class="vh"> seconds left</span></p>
    <h2 class="q">${esc(p.q)}</h2></div>
    ${p.rule?`<p class="rule">${esc(p.rule)}</p>`:''}</div>
@@ -378,7 +397,7 @@ function submit(){
   const g=Math.max(pnl(it),-S.bank);S.picks[S.i].push(i);S.amt[S.i].push(g);S.at[S.i].push(+(SECS-left).toFixed(1));S.bank+=g;m.textContent='';
   // One trace at a time: a new guess jumps the one still playing to its end.
   document.querySelectorAll('#chips .tr').forEach(e=>e.classList.remove('tr'));clearTimeout(tickT);tickT=setTimeout(tick,CALM.matches?0:440);if(S.bank>0)sfx(g>=STAKE?'big':g>=0?'gain':'loss');
-  $('chips').insertAdjacentHTML('afterbegin',row(it,g,false,PROMPTS[S.i].y,true));
+  $('chips').insertAdjacentHTML('afterbegin',row(it,g,false,PROMPTS[S.i].yin,true));
   if(S.bank<=0)broke();
 }
 // Out of money: stop the clock, say so, then go straight to the results.
@@ -403,22 +422,25 @@ function roundEnd(){
 }
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const W={1:8,2:3,3:1};
-// Simulated crowd: SIM_N players on today's PROMPTS (today's categories, selected period).
-// Seeded by date+period so the same score always gets the same % on replay.
+// Simulated crowd: SIM_N players on this run's PROMPTS (its categories and period).
+// Daily runs are seeded by date+period so the same score always gets the same % on replay;
+// Vault runs by the run's own seed.
 const SIM_N=2000;
-function sim(){const g=rng(hash('crowd|'+DAY+'|'+PER)),o=[];for(let j=0;j<SIM_N;j++){let b=START;for(const p of PROMPTS){const pool=p.items.slice(),k=1+Math.floor(g()*4);for(let n=0;n<k&&pool.length;n++){const tot=pool.reduce((a,it)=>a+W[it[4]],0);let r=g()*tot,x=0;while((r-=W[pool[x][4]])>0)x++;b+=Math.max(pnl(pool[x]),-b);pool.splice(x,1);if(b<=0)break}if(b<=0)break}o.push(b)}return o.sort((a,b)=>a-b)}
+function sim(){const g=rng(hash(MODE==='vault'?'crowd|vault|'+VSEED+'|'+PER:'crowd|'+DAY+'|'+PER)),o=[];for(let j=0;j<SIM_N;j++){let b=START;for(const p of PROMPTS){const pool=p.items.slice(),k=1+Math.floor(g()*4);for(let n=0;n<k&&pool.length;n++){const tot=pool.reduce((a,it)=>a+W[it[4]],0);let r=g()*tot,x=0;while((r-=W[pool[x][4]])>0)x++;b+=Math.max(pnl(pool[x]),-b);pool.splice(x,1);if(b<=0)break}if(b<=0)break}o.push(b)}return o.sort((a,b)=>a-b)}
 // Real scores exist only inside a Claude artifact (window.claude); the public site always compares with the simulated crowd.
 let DB=null,UID=null;const REAL_MIN=20;
 (async()=>{try{const c=window.claude;if(!c||!c.use)return;const [db,u]=await Promise.all([c.use('db'),c.use('user')]);if(db&&u){UID=await u.id();DB=db}}catch(e){}})();
-async function realScores(bank){if(!DB||!UID)return null;const key='best_'+DAY+'_'+PER+'_s'+STAKE;
+async function realScores(bank){if(!DB||!UID||MODE==='vault')return null;  // Vault sets are random, so there is no shared board
+ const key='best_'+DAY+'_'+PER+'_s'+STAKE;
   const ref=DB.doc('scores/'+UID),snap=await ref.get(),d=snap.exists?{...snap.data()}:{};
   if(!(d[key]>=bank))d[key]=Math.round(bank);d.runs=(d.runs||0)+1;await ref.set(d);
   const qs=await DB.collection('scores').get();return qs.docs.map(x=>x.data()[key]).filter(v=>Number.isFinite(v))}
-// Copy result: one line with no company names, since everyone plays the same set today,
-// ending with the published game's link (GAME_URL, set at the top) so a friend can play.
-const shareTxt=()=>{const y=PROMPTS[0].y;
-  return S.broke>=0?`I lost all ${fmt(START)} on Stockpile today (${y}): out of money in round ${S.broke+1} of ${PROMPTS.length}. Your turn: ${GAME_URL}`
-    :`I turned ${fmt(START)} into ${fmt(S.bank)} on Stockpile today (${y}). Beat ${CMP.beat}% of ${CMP.real?'players':'simulated players'}. Your turn: ${GAME_URL}`};
+// Copy result: one line with no company names (everyone plays the same set today), ending with
+// the published game's link (GAME_URL, set at the top) so a friend can play. A Vault run names
+// the Vault and its year instead of "today".
+const shareTxt=()=>{const where=MODE==='vault'?`in the Stockpile Vault (${PROMPTS[0].y})`:'on Stockpile today';
+  return S.broke>=0?`I lost all ${fmt(START)} ${where}: out of money in round ${S.broke+1} of ${PROMPTS.length}. Your turn: ${GAME_URL}`
+    :`I turned ${fmt(START)} into ${fmt(S.bank)} ${where}. Beat ${CMP.beat}% of ${CMP.real?'players':'simulated players'}. Your turn: ${GAME_URL}`};
 function cmp(pool,real){
   const beat=Math.round(100*pool.filter(v=>v<S.bank).length/pool.length);
   const so=pool.slice().sort((a,b)=>a-b),lo=Math.min(so[0],S.bank),hi=Math.max(so[so.length-1],S.bank)+1,N=30,bins=Array(N).fill(0);
@@ -426,10 +448,10 @@ function cmp(pool,real){
   const mb=Math.min(N-1,Math.max(0,Math.floor((S.bank-lo)/(hi-lo)*N))),mx=Math.max(...bins);
   const med=so[Math.floor(so.length/2)],you=`You · ${fmt(S.bank)}`;
   const who=real?pool.length.toLocaleString('en-US')+(pool.length===1?' player':' players'):SIM_N.toLocaleString('en-US')+' simulated players';
-  return {beat,real,n:pool.length,lead:`Beat ${beat}% of ${who} today`,html:`<h3>Where you landed</h3>
+  return {beat,real,n:pool.length,lead:`Beat ${beat}% of ${who}${MODE==='vault'?' on this set':' today'}`,html:`<h3>Where you landed</h3>
    <div class="dist" aria-hidden="true">${bins.map((v,k)=>`<i class="${k===mb?'me':''}" style="height:${Math.max(3,v/mx*100)}%"></i>`).join('')}<span class="you" style="left:clamp(64px,${((mb+.5)/N*100).toFixed(1)}%,calc(100% - 64px));bottom:${Math.max(3,bins[mb]/mx*100).toFixed(1)}%">${you}</span></div>
    <div class="axis" aria-hidden="true"><span>${fmt(lo)}</span><span>Median ${fmt(med)}</span><span>${fmt(hi-1)}</span></div>
-   <p class="note">${real?`Best scores from every player for ${esc(DAY)}, ${esc(PROMPTS[0].y)}.`:`Compared with ${SIM_N.toLocaleString('en-US')} simulated players who name 1 to 4 mostly famous companies per round.${DB?` Real players replace them once ${REAL_MIN} people have played today's set for this period at these stakes.`:''}`}</p>`}}
+   <p class="note">${real?`Best scores from every player for ${esc(DAY)}, ${esc(PROMPTS[0].y)}.`:`Compared with ${SIM_N.toLocaleString('en-US')} simulated players who name 1 to 4 mostly famous companies per round.${DB&&MODE!=='vault'?` Real players replace them once ${REAL_MIN} people have played today's set for this period at these stakes.`:''}`}</p>`}}
 const kfmt=x=>x<1e4?fmt(x):'$'+(x/1e3).toFixed(x<1e5?1:0).replace(/\.0$/,'')+'K';
 // Money over the whole run: one dot per guess, placed at the second it was made
 // (each round is a fifth of the x axis), joined by straight lines. The x axis always
@@ -482,7 +504,7 @@ let CMP=null;
 function end(){
   scene(HOME);
   const c=cmp(CROWD,false);CMP=c;
-  $('stage').innerHTML=`<div class="end split"><div class="side"><p class="k">${esc(DAY)} · ${esc(PROMPTS[0].y)} · Your $10,000 became</p>
+  $('stage').innerHTML=`<div class="end split"><div class="side"><p class="k">${MODE==='vault'?'Vault':esc(DAY)} · ${esc(PROMPTS[0].y)} · Your $10,000 became</p>
    <p class="big" id="total" tabindex="-1" style="--n:${fmt(S.bank).length}">${fmt(S.bank)}</p>
    <p class="lead" id="lead" aria-live="polite">${esc(c.lead)}</p>
    ${S.broke>=0?`<p class="note"><strong>${brokeTxt()}.</strong> The run ended there.</p>`:''}

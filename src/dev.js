@@ -38,8 +38,8 @@ document.head.appendChild(css);
 const P=document.createElement('div');P.id='dev';P.setAttribute('aria-label','Dev tools');document.body.appendChild(P);
 
 const stopClock=()=>clearInterval(timer);
-// Make sure a period is loaded before jumping past the intro.
-const ensure=()=>{if(!PROMPTS.length||S.phase==='intro'){SET=dailySet(DAY=today());setPeriod(PER);S.phase='play'}};
+// Make sure a run (period and categories, for the mode picked on the intro) is loaded before jumping past it.
+const ensure=()=>{if(!PROMPTS.length||S.phase==='intro'){DAY=today();begin();S.phase='play'}};
 const goRound=k=>{stopClock();ensure();S.phase='play';S.i=k;play()};
 const goEnd=()=>{stopClock();ensure();S.phase='end';end()};
 const restart=()=>{stopClock();S=fresh();shown=START;$('bank').textContent=fmt(START);intro()};
@@ -67,7 +67,7 @@ function render(){
    <div class="dr"><b>Round</b><button data-a="stop">Stop clock</button><button data-a="up">Time's up</button><button data-a="best">Play best 3</button><button data-a="all">Play all</button></div>
    <div class="dr"><b>Money</b><input type="number" id="dvB" value="${Math.round(S.bank)}" step="500" aria-label="Set money"><button data-a="bank">Set</button><button data-a="zero">Set $1</button></div>
    <div class="dr"><b>Day</b><input type="date" id="dvD" value="${esc(DAY||today())}" aria-label="Play as date"><button data-a="day">Use</button><button data-a="now">Today</button></div>
-   <div class="dr"><b>Run</b><button data-a="restart">Restart</button><span class="ds">${esc(DAY||today())}${D.day?' (override)':''} · ${esc(PER)}</span></div>
+   <div class="dr"><b>Run</b><button data-a="restart">Restart</button><span class="ds">${esc(DAY||today())}${D.day?' (override)':''} · ${esc(MODE)} · ${esc(PER)}</span></div>
    <div>${answers()}</div>
   </div>`}
 

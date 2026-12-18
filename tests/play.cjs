@@ -22,6 +22,9 @@ const warn=(n,c,d='')=>{res.push([c?'PASS':'WARN',n,d]);if(!c)console.log('WARN'
 const money=s=>Number(String(s).replace('−','-').replace(/[$,+\s]/g,''));
 const pay=it=>Math.max(-2500,Math.round(2500*it.r*it.l));
 const strip=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const lev=(a,b)=>{const d=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+// A name from another round that the matcher could fairly take for one of this round's (a typo or prefix away), so not a cross-round leak.
+const near=(o,items)=>{const x=strip(o);return items.some(it=>[it.n,...it.a].map(strip).some(k=>k.startsWith(x)||x.startsWith(k)||(x.length>=5&&lev(x,k)<=2)))};
 // Today's daily set (category indexes into RAW, in play order), mirroring dailySet() in src/index.html:
 // walk days from EPOCH, skip categories played in the previous GAP days, draw weighted by idle days.
 const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -41,6 +44,14 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   if(set.length<n)set.push(...ids.filter(k=>!set.includes(k)).sort((a,b)=>idle(b)-idle(a)).slice(0,n-set.length));
   set.forEach(k=>last.set(k,x))}
  return {day,set}};
+// A Vault run's categories, mirroring vaultSet() in src/index.html: 5 drawn at random from seed among
+// categories with 8+ answers priced in period k, at most one per `group`.
+const vaultMirror=(k,seed)=>{const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const g=rng(seed),grp=n=>RAW[n].group||'',ok=n=>RAW[n].items.filter(it=>it[3][k]).length>=8;
+ let pool=RAW.map((_,n)=>n).filter(ok);const set=[];
+ while(set.length<5&&pool.length){const n=pool[Math.floor(g()*pool.length)],gn=grp(n);set.push(n);pool=pool.filter(x=>x!==n&&!(gn&&grp(x)===gn))}
+ if(set.length<5)set.push(...RAW.map((_,n)=>n).filter(n=>!set.includes(n)&&ok(n)).slice(0,5-set.length));
+ return set};
 
 (async()=>{
  const b=await chromium.launch(CH?{executablePath:CH,headless:true}:{headless:true});
@@ -52,7 +63,9 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
  page.on('request',r=>{if(!r.url().startsWith(URL)&&!r.url().startsWith('data:'))reqs.push(r.url())});
  await page.clock.install();
  await page.goto(URL);
- const periods=await page.evaluate(()=>DATA.periods.map(p=>[p.id,p.button,p.label]));
+ const periods=await page.evaluate(()=>DATA.periods.map(p=>[p.id,p.button,p.label,p.mode]));
+ const daily=periods.filter(p=>p[3]==='daily'),vault=periods.filter(p=>p[3]==='vault');
+ ok('one daily period ("Last 12 months") and some Vault periods',daily.length===1&&daily[0][2]==='Last 12 months'&&vault.length>0,JSON.stringify(periods));
  // The share link, read from the page so the test can't drift from it.
  const GAME_URL=await page.evaluate('GAME_URL'),reURL=GAME_URL.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&');
  ok(`share link is the live site (${GAME_URL})`,/^https:\/\/[^/]+\/$/.test(GAME_URL));
@@ -71,30 +84,49 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
  if(poolN>=40){const bad=[];days.forEach(([d,a],i)=>{for(let j=Math.max(0,i-7);j<i;j++)a.forEach(k=>{if(days[j][1].includes(k))bad.push(d+' '+RAW[k].id)})});
   ok('rotation: no category repeats within 7 days',!bad.length,bad.slice(0,5).join(', '));
   const seen=new Set(days.flatMap(x=>x[1]));ok(`rotation: every category plays within 120 days (${seen.size}/${poolN})`,seen.size===poolN)}
- ok(`intro has ${periods.length} period radios`,await page.locator('.per button[role=radio]').count()===periods.length);
+ ok('intro: Daily and Vault mode radios, Daily picked, no period picker',await page.locator('#modes button[role=radio]').count()===2&&await page.getAttribute('#modes button[data-k=daily]','aria-checked')==='true'&&await page.locator('#pers').count()===0);
+ // Vault draws: 5 distinct categories, at most one per group, each with 8+ answers in the period; seeds differ.
+ {const v=await page.evaluate(`(()=>{const vm=${vaultMirror};const out=[];for(const p of DATA.periods.filter(p=>p.mode==='vault'))for(let s=1;s<=60;s++)out.push([p.id,vm(p.id,s*2654435761>>>0)]);return out})()`);
+  const grp=await page.evaluate(()=>RAW.map(p=>p.group||'')),cnt=await page.evaluate(()=>Object.fromEntries(DATA.periods.map(p=>[p.id,RAW.map(c=>c.items.filter(it=>it[3][p.id]).length)])));
+  ok('vault: 5 distinct categories every draw',v.every(([,a])=>new Set(a).size===5));
+  ok('vault: at most one category per group',v.every(([,a])=>a.every((k,i)=>!grp[k]||a.findIndex(x=>grp[x]===grp[k])===i)));
+  ok('vault: every category has 8+ answers in its year',v.every(([p,a])=>a.every(k=>cnt[p][k]>=8)));
+  ok('vault: draws vary',new Set(v.map(([p,a])=>p+a.join())).size>=v.length*0.9)}
 
- for(const [pid,btn,label] of periods){
+ const todaySet=set;
+ for(const [pid,btn,label,mode] of periods){
   await page.goto(URL);
-  await page.locator(`.per button[data-k="${pid}"]`).focus();await page.keyboard.press('Enter');
-  const sel=page.locator(`.per button[data-k="${pid}"]`);
-  ok(`${btn}: aria-checked after keyboard`,await sel.getAttribute('aria-checked')==='true'&&await page.locator('.per button[aria-checked=true]').count()===1);
-  warn(`${btn}: focus kept on selected period (keyboard users)`,await page.evaluate(()=>document.activeElement&&document.activeElement.dataset.k)===pid);
+  const V=mode==='vault';let set0=todaySet;
+  if(V){
+   await page.locator('#modes button[data-k=vault]').focus();await page.keyboard.press('Enter');
+   ok(`${btn}: Vault picked after keyboard, period picker shown`,await page.getAttribute('#modes button[data-k=vault]','aria-checked')==='true'&&await page.locator('#pers button[role=radio]').count()===vault.length);
+   await page.locator(`#pers button[data-k="${pid}"]`).focus();await page.keyboard.press('Enter');
+   const sel=page.locator(`#pers button[data-k="${pid}"]`);
+   ok(`${btn}: aria-checked after keyboard`,await sel.getAttribute('aria-checked')==='true'&&await page.locator('#pers button[aria-checked=true]').count()===1);
+   warn(`${btn}: focus kept on selected period (keyboard users)`,await page.evaluate(()=>document.activeElement&&document.activeElement.dataset.k)===pid);
+   // Pin Math.random so the run's seed, and so its categories, are known.
+   const r=([...pid].reduce((a,c)=>a*31+c.charCodeAt(0),7)%1000+1)/1001;
+   await page.evaluate(r=>{Math.random=()=>r},r);
+   set0=await page.evaluate(`(${vaultMirror})('${pid}',${Math.floor(r*4294967296)})`);
+  }
   await page.click('#go');
+  const set=set0;
   const data=await page.evaluate(([pid,set])=>set.map(k=>RAW[k]).map(p=>({q:p.q,L:(p.letter||'').toLowerCase(),items:p.items.filter(i=>i[3][pid]).map(i=>({t:i[0],n:i[1],a:i[2],r:i[3][pid][0],l:i[3][pid][1]}))})),[pid,set]);
 
-  const exp=[];
+  const exp=[];let bank=10000;
   for(let r=0;r<data.length;r++){
    const items=data[r].items;
-   ok(`${btn} R${r+1} is today's category`,(await page.textContent('h2')).trim().toLowerCase()===data[r].q.toLowerCase(),`${await page.textContent('h2')} vs ${data[r].q}`);
-   const other=data.filter((_,k)=>k!==r).flatMap(d=>d.items.filter(o=>!items.some(x=>x.n===o.n||x.t===o.t||x.a.includes(o.n))));
+   ok(`${btn} R${r+1} is ${V?'the drawn':"today's"} category`,(await page.textContent('h2')).trim().toLowerCase()===data[r].q.toLowerCase(),`${await page.textContent('h2')} vs ${data[r].q}`);
+   const other=data.filter((_,k)=>k!==r).flatMap(d=>d.items.filter(o=>!items.some(x=>x.n===o.n||x.t===o.t||x.a.includes(o.n))&&!near(o.n,items)));
    const picked=[];
    const count=()=>page.locator('#chips .row').count();
    const tryIn=async txt=>{await page.fill('#q',txt);await page.keyboard.press('Enter');return page.textContent('#msg')};
-   const pick=async(it,txt,label)=>{const c0=await count();const m=await tryIn(txt);const c1=await count();
-    ok(`${btn} R${r+1} ${label} "${txt}" -> ${it.n}`,c1===c0+1&&m==='',m);if(c1===c0+1)picked.push(it)};
+   const pick=async(it,txt,label)=>{if(bank+pay(it)<=0)return;const c0=await count();const m=await tryIn(txt);const c1=await count();
+    ok(`${btn} R${r+1} ${label} "${txt}" -> ${it.n}`,c1===c0+1&&m==='',m);if(c1===c0+1){picked.push(it);bank+=pay(it)}};
    if(items[0])await pick(items[0],items[0].n.toUpperCase(),'name caps');
    // Letter rounds only take what starts with the letter, so type a ticker that does.
-   const L=data[r].L,tk=L?items.find(x=>x!==items[0]&&x!==items[2]&&x.t.toLowerCase().startsWith(L)):items[1];
+   // One-letter tickers (M, F) aren't typing keys, so pick one with 2+ letters.
+   const L=data[r].L,tk=items.find(x=>x!==items[0]&&x!==items[2]&&x.t.length>1&&(!L||x.t.toLowerCase().startsWith(L)));
    if(tk)await pick(tk,tk.t.toLowerCase(),'ticker');
    if(items[2]&&items[2].a[0])await pick(items[2],items[2].a[0],'alias');
    else if(items[2])await pick(items[2],items[2].n.toLowerCase(),'name');
@@ -166,16 +198,19 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   await page.click('#share');
   const clip=await page.evaluate(()=>navigator.clipboard.readText());
   const lead=(await page.textContent('#lead')).trim(),beat=(lead.match(/^Beat (\d+)%/)||[])[1],who=/simulated/.test(lead)?'simulated players':'players';
-  const wantClip=money(total)>0?`I turned $10,000 into ${total} on Stockpile today (${label}). Beat ${beat}% of ${who}. Your turn: ${GAME_URL}`:null;
-  ok(`${btn} copy text is the one-line result`,wantClip?clip===wantClip:new RegExp('^I lost all \\$10,000 on Stockpile today \\(.+\\): out of money in round \\d of \\d\\. Your turn: '+reURL+'$').test(clip),clip);
+  const where=V?`in the Stockpile Vault (${label})`:'on Stockpile today';
+  const wantClip=money(total)>0?`I turned $10,000 into ${total} ${where}. Beat ${beat}% of ${who}. Your turn: ${GAME_URL}`:null;
+  ok(`${btn} copy text is the one-line result`,wantClip?clip===wantClip:clip.startsWith(`I lost all $10,000 ${where}: out of money in round `)&&clip.endsWith(`. Your turn: ${GAME_URL}`),clip);
   ok(`${btn} copy text names no company`,!data.some(d=>d.items.some(it=>clip.includes(it.n)||new RegExp('\\b'+it.t+'\\b').test(clip.replace(/Stockpile/,'').replace(/https:\S+/,'')))),clip);
-  ok(`${btn} end screen leads with today's comparison`,/^Beat \d+% of .* today$/.test((await page.textContent('#lead')).trim()));
+  ok(`${btn} end screen leads with the comparison`,(V?/^Beat \d+% of .* on this set$/:/^Beat \d+% of .* today$/).test((await page.textContent('#lead')).trim()));
+  ok(`${btn} end screen names the mode and period`,(await page.textContent('.end .side .k')).startsWith(`${V?'Vault':day} · ${label} · `));
   ok(`${btn} public page promises no real-player ranking`,!/real players/i.test(await page.textContent('#cmp')));
   ok(`${btn} toast shown`,await page.locator('#toast.on').count()===1);
   if(pid===periods[0][0])await page.screenshot({path:`${SHOTS}/end_1280.png`,fullPage:true});
   await page.click('#again');
   await page.clock.fastForward(2000);
   ok(`${btn} play again resets to $10,000`,(await page.textContent('#bank'))==='$10,000'&&await page.locator('#go').count()===1);
+  if(V)ok(`${btn} play again stays in the Vault`,await page.locator('#pers').count()===1);
  }
  // Letter rounds ("Starts with C"), played on the first day from today whose set has one, via dev.html?day=.
  {const c=await b.newContext({viewport:{width:1280,height:900}});const p=await c.newPage();await p.clock.install();await p.goto(URL);
@@ -208,6 +243,8 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
     return {sw:d.scrollWidth,iw:innerWidth,bad}});
    ok(`${w}px ${tag}: no horizontal overflow`,o.sw<=o.iw&&o.bad.length===0,JSON.stringify(o))};
   await chk('intro');await p.screenshot({path:`${SHOTS}/intro_${w}.png`});
+  await p.click('#modes button[data-k=vault]');await chk('vault intro');await p.screenshot({path:`${SHOTS}/intro_vault_${w}.png`});
+  await p.click('#modes button[data-k=daily]');
   await p.click('#go');
   for(const n of await p.evaluate(`RAW[(${daySet})().set[0]].items.slice(0,6).map(i=>i[1])`)){await p.fill('#q',n);await p.press('#q','Enter')}
   await chk('mid-round');await p.screenshot({path:`${SHOTS}/round_${w}.png`});
