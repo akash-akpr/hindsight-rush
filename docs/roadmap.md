@@ -114,13 +114,28 @@ All five "Now" items from the 2026-12-17 review, in one PR.
 - **Measure:** unit tests run in CI, the play test still passes, and the
   page still rebuilds byte for byte apart from the planned changes.
 
-### Stop committing dist/; build it in CI from a price snapshot
+### Stop committing dist/; build it in CI from a price snapshot *(In review)*
 
 - **Why:** a bad download can currently replace good data in a committed
   build. Building in CI from a saved snapshot makes deploys reproducible.
-- **Scope:** keep a dated price snapshot (a release asset or a cached
-  artifact). Build `dist/index.html` in the deploy job, and stop tracking
-  it in git. The monthly refresh updates the snapshot through a PR.
+- **Built:**
+  - `scripts/prices_snapshot.py` packs `data/raw/` into a byte-for-byte
+    reproducible tarball (1,348 tickers, about 57 MB). It's stored as a
+    release on a **private** repo, because it's Yahoo's raw prices (see
+    "License and data terms"), and pinned by sha256 in the committed
+    `data/prices.lock.json`. `make prices-pull` and `make snapshot` wrap it.
+    Checked: a pulled snapshot rebuilds the committed `data/prompts.json`
+    byte for byte.
+  - `checks.yml` pulls the pinned snapshot, runs the full validator and
+    fails if `data/prompts.json` isn't what those prices build.
+  - `dist/` is no longer in git. `pages.yml` builds it in the deploy job
+    and deploys when `src/`, `data/prompts.json` or `scripts/build_page.py`
+    changes. The monthly refresh uploads a new snapshot and commits the lock
+    instead of `dist/`.
+  - **Still to do (user):** create the private repo, pin the first snapshot
+    and add the `PRICES_TOKEN` secret (docs/development.md "Price
+    snapshot"). Until then the answer key check is skipped, and the monthly
+    refresh opens its PR without storing a snapshot (with a warning).
 - **Effort:** medium. **Who:** builder, market-data.
 - **Depends on:** the build guard and CI items above.
 

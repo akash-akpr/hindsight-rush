@@ -2,9 +2,12 @@
 #   1. shrink guard: the answer key didn't lose 5%+ of its answers against the base
 #      (add the `allow-shrink` label to a PR that removes categories on purpose)
 #   2. category validator, config checks only (data/raw/ prices aren't in git)
-#   3. dist/index.html and dist/dev.html are what `make page` builds from src/ and
-#      data/prompts.json (nobody hand-edited them or forgot to rebuild)
-#   4. the headless play test, tests/play.cjs
+#   3. the answer key: data/prompts.json is what build_data.py makes from the pinned
+#      price snapshot (data/prices.lock.json), plus the full validator on those prices.
+#      Needs the PRICES_TOKEN secret (read access to the private prices repo); without
+#      it, or before the first snapshot is pinned, the step says so and is skipped.
+#   4. builds dist/ from src/ and data/prompts.json (dist/ isn't in git) and plays it
+#      headless with tests/play.cjs
 # Make the "checks" job a required status check on main (Settings > Branches).
 # Note: PRs opened by the monthly refresh use GITHUB_TOKEN, which doesn't start
 # other workflows; that workflow runs the play test itself.
@@ -55,13 +58,28 @@ jobs:
       - name: Validate categories (config only)
         run: python3 scripts/validate_categories.py --no-prices
 
-      - name: Built page matches the source
+      - name: Answer key matches the price snapshot
+        env:
+          GH_TOKEN: ${{ secrets.PRICES_TOKEN }}
         run: |
-          python3 scripts/build_page.py
-          git diff --stat --exit-code -- dist/ || {
-            echo "::error::dist/ is out of date. Run \`make page\` (or \`make\`) and commit dist/."
+          if [ ! -f data/prices.lock.json ]; then
+            echo "::notice::No price snapshot pinned yet (data/prices.lock.json); skipping."
+            exit 0
+          fi
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::No PRICES_TOKEN secret (forks don't get it); skipping the answer key check."
+            exit 0
+          fi
+          python3 scripts/prices_snapshot.py pull
+          python3 scripts/validate_categories.py
+          python3 scripts/build_data.py --allow-shrink
+          git diff --stat --exit-code -- data/prompts.json || {
+            echo "::error::data/prompts.json isn't what the pinned prices build. Run \`make prices-pull\` then \`make\`, or after downloading new prices \`make snapshot\` and commit data/prices.lock.json."
             exit 1
           }
+
+      - name: Build the page
+        run: python3 scripts/build_page.py
 
       - name: Install Playwright outside the repo
         run: |
