@@ -9,6 +9,8 @@ const WIDE=matchMedia('(min-width:1100px)');
 const D={day:'',open:WIDE.matches};
 // Dev runs never save scores: the real-player comparison stays clean.
 realScores=async()=>null;
+// Dev runs save and reopen the Daily run like the real page (keyed by the dev date). The Saved row
+// in the panel shows what's stored and clears it.
 // Date override: a different date gives that day's 5 categories.
 const realToday=today;today=()=>D.day||realToday();
 try{const q=new URLSearchParams(location.search).get('day');if(/^\d{4}-\d{2}-\d{2}$/.test(q||''))D.day=q}catch(e){}
@@ -73,6 +75,7 @@ function render(){
    <div class="dr"><b>Round</b><button data-a="stop">Stop clock</button><button data-a="up">Time's up</button><button data-a="best">Play best 3</button><button data-a="all">Play all</button></div>
    <div class="dr"><b>Money</b><input type="number" id="dvB" value="${Math.round(S.bank)}" step="500" aria-label="Set money"><button data-a="bank">Set</button><button data-a="zero">Set $1</button></div>
    <div class="dr"><b>Day</b><input type="date" id="dvD" value="${esc(DAY||today())}" aria-label="Play as date"><button data-a="day">Use</button><button data-a="now">Today</button></div>
+   <div class="dr"><b>Saved</b><button data-a="unsave">Clear saved day</button><span class="ds">${(()=>{try{const o=JSON.parse(localStorage.getItem('hr_daily')||'null');return o?esc(o.day)+' · '+fmt(o.bank):'nothing'}catch(e){return 'nothing'}})()}</span></div>
    <div class="dr"><b>Run</b><button data-a="restart">Restart</button><span class="ds">${esc(DAY||today())}${D.day?' (override)':''} · ${esc(MODE)} · ${esc(PER)}</span></div>
    <div>${answers()}</div>
   </div>`}
@@ -92,6 +95,7 @@ P.addEventListener('click',e=>{
   else if(a==='bank'||a==='zero'){const v=a==='zero'?1:Math.round(+$('dvB').value);if(Number.isFinite(v)){S.bank=v;tick()}}
   else if(a==='day'){const v=$('dvD').value;if(v){D.day=v;restart()}}
   else if(a==='now'){D.day='';restart()}
+  else if(a==='unsave'){try{localStorage.removeItem('hr_daily')}catch(e){}toast('Saved day cleared')}
   if(a!=='r'&&a!=='end'&&a!=='intro')render();
 });
 P.addEventListener('keydown',e=>{if(e.target.id==='dvT'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();D.open=!D.open;render()}});
