@@ -126,6 +126,30 @@ All five "Now" items from the 2026-12-17 review, in one PR.
 
 ## Later
 
+### Share link with a chat preview, and a pinned Share bar *(In review, PR #32)*
+
+- **Why:** sharing was one plain line behind a button at the very bottom of
+  the phone end screen, under the whole ledger. A shared link showed nothing
+  of the run.
+- **Evidence:** user request, 2026-12-18. The user picked option D (link
+  preview) and end-screen layout 2 (sticky share bar) from the share mocks.
+- **Scope:**
+  - The copied line ends with `stockpilegame.app/r/<mode>/<period>/<day>/<total>/<beat>/<rounds>`:
+    numbers and our period ids only, no company names, nothing typed, no ID.
+  - The Worker answers `/r/*` with preview tags and a 1200 x 630 card drawn
+    with no libraries (`worker/src/share.js`), then sends people to the game.
+    Nothing is stored. See `worker/README.md` "Share links".
+  - One Share button: the share sheet on touch screens, copy elsewhere. On
+    screens under 1000 px it sits in a bar pinned to the bottom, with a small
+    card of the total.
+  - Deploy the Worker before merging, or shared links open GitHub's 404.
+- **Effort:** medium. **Who:** builder, designer (bar and card), reviewer
+  (privacy of the link).
+- **Measure:** share rate (the `share` event) before and after, and whether
+  shared links bring new players (Cloudflare traffic on `/r/`).
+- **Later:** show the sharer's score to the friend who opens the link
+  ("Beat $14,820"), which turns a share into a challenge.
+
 ### Usage analytics: page views and anonymous game events *(In review)*
 
 - **Why:** we can't see how many people play, finish all five rounds, share

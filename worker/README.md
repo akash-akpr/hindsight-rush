@@ -1,6 +1,11 @@
-# Usage events Worker
+# Stockpile Worker: usage events and share previews
 
-A Cloudflare Worker on `stockpilegame.app/api/event`. The live page sends an
+A Cloudflare Worker on two paths of `stockpilegame.app`: `/api/event` (below)
+and `/r/*`, the share links (see "Share links").
+
+## Usage events
+
+On `/api/event`, The live page sends an
 anonymous beacon at a few points in the game. The Worker checks each one and
 writes one row to the Workers Analytics Engine dataset `stockpile_events`.
 GitHub Pages still serves the game; only this one path goes to the Worker.
@@ -16,12 +21,46 @@ when it is served from `stockpilegame.app`, so `dev.html`, `make dev` and
 | `start` | Start pressed | `d7`: days played in the last 7 on this device, counted in the browser |
 | `round` | A round's clock runs out | `r` round number, `cat` category id, `n` names given, `g` round result in dollars |
 | `finish` | Result screen | `bank` final money, `broke` round the run ended in (0 = finished) |
-| `share` | Copy result pressed | none |
+| `share` | Share pressed (share sheet or copy) | none |
 | `again` | Play again pressed | none |
 
 Columns: `blob1` event, `blob2` day, `blob3` period, `blob4` category;
 `double1` r, `double2` n, `double3` g, `double4` bank, `double5` broke,
 `double6` d7. Analytics Engine keeps rows for about three months.
+
+## Share links
+
+The end screen's Share button sends a link that carries the result in its path:
+
+```
+https://stockpilegame.app/r/d/12m/20261218/14820/82s/1960_-1240_3410_310_380
+                            │ │   │        │     │   └ each round's result, _ between
+                            │ │   │        │     └ beat 82% of (s)imulated or (r)eal players
+                            │ │   │        └ final money
+                            │ │   └ day played
+                            │ └ period id (12m, a year, 5y)
+                            └ d daily, v Vault
+```
+
+- `GET /r/<...>` returns a small page with Open Graph and Twitter preview
+  tags, so iMessage, WhatsApp, Slack, X and others show a card. A person who
+  opens it is sent straight on to the game (`location.replace('/')`).
+- `GET /r/<...>.png` is that card, 1200 x 630, drawn in `src/share.js` with
+  no libraries: `src/raster.js` fills polygons and writes a 4-bit palette PNG
+  (about 20 KB), and the text comes from Barlow Condensed ExtraBold outlines
+  in `src/glyphs.js` (SIL Open Font License, `fonts/OFL.txt`; rebuild with
+  `scripts/build_glyphs.py`). Images are kept in Cloudflare's cache for a year,
+  since the same link always draws the same card.
+- Only digits, `_`, `-` and short period ids are accepted, so a link can't
+  put words on the card. Anything else redirects to the game.
+- Nothing is stored or logged: the result lives only in the link.
+- A card takes about 8 to 9 ms of CPU once warm (measured in Node). The Workers
+  Free plan allows 10 ms per request, so a cold start can go over and that one
+  preview shows without its picture; the title and description still show.
+  The Paid plan has no such limit.
+
+Check it in Node (no account needed), saving the sample cards to look at:
+`node worker/test.mjs /tmp/cards`
 
 ## Deploy
 
@@ -31,12 +70,15 @@ npx wrangler login     # once, in the Cloudflare account that has stockpilegame.
 npx wrangler deploy
 ```
 
-Deploy the Worker before merging a page change that sends events. Until it's
-deployed, beacons get an error from GitHub Pages and are silently dropped.
+Deploy the Worker before merging a page change that sends events or share
+links. Until it's deployed, beacons get an error from GitHub Pages and are
+silently dropped, and share links open GitHub's 404 page with no preview.
 
 Check it:
 `curl -i -X POST https://stockpilegame.app/api/event -d '{"t":"share"}'`
-returns 204.
+returns 204, and
+`curl -s https://stockpilegame.app/r/d/12m/20261218/14820/82s/1960_-1240_3410_310_380 | grep og:image`
+shows the card's address.
 
 ## Query
 

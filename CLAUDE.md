@@ -36,6 +36,10 @@ Ask the user before republishing the live game or changing scoring rules.
   the player types; a failed send never affects the game. dev.html, local
   serving and tests/play.cjs send nothing. See docs/roadmap.md "Usage
   analytics".
+  Share links (`stockpilegame.app/r/...`) are not requests from the page: the
+  player sends them. They carry only the result as numbers and our period ids,
+  never company names, typed text or an ID; our Worker draws the preview card
+  from the link and stores nothing (worker/README.md "Share links").
 - Git remote: GitHub repo `origin` (akash-akpr/stockpile). Work on a
   branch and open a PR; never push to main directly. On the shared mount, git may
   need `-c safe.directory='*'`.
