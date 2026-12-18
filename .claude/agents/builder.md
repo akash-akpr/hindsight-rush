@@ -13,7 +13,9 @@ You change game code. You get one specific task from the coordinator.
 - The game is one self-contained file, src/index.html (all CSS and JS
   inline). Data goes in at the `/*__DATA__*/null` marker; keep exactly one.
   Don't add external scripts, fonts or network calls: dist/index.html must
-  work offline and as a Claude artifact.
+  work offline and as a Claude artifact. The only exception is the event
+  beacon in CLAUDE.md (same-origin `/api/event`, live host only, fails
+  silently).
 - Escape anything shown from data or user input with esc(). Keep it usable
   on a phone (no horizontal scroll at 375px wide) and by keyboard.
 - Don't edit config/categories.json, config/periods.json or data/; that's

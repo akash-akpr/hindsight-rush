@@ -13,6 +13,12 @@ realScores=async()=>null;
 const realToday=today;today=()=>D.day||realToday();
 try{const q=new URLSearchParams(location.search).get('day');if(/^\d{4}-\d{2}-\d{2}$/.test(q||''))D.day=q}catch(e){}
 document.title='DEV · '+document.title;
+// Test hook for tests/play.cjs: run the real match() on any category (index into RAW), as if it were the
+// current round. Returns {t: ticker} for a company, {ns: brand} for a no-stock brand, {ask: ticker} for a
+// "Did you mean" near miss, or null.
+window.devMatch=(k,q)=>{const p=RAW[k],its=p.items,r=match(q,its.map(it=>[...keys(it)]),(p.no_stock||[]).map(norm),its.map(it=>it[0]));
+  return !r?null:r.ns!==undefined?{ns:p.no_stock[r.ns]}:r.ask?{ask:its[r.i][0]}:{t:its[r.i][0]}};
+window.devNorm=norm;
 
 const css=document.createElement('style');
 css.textContent=`#dev{position:fixed;right:12px;bottom:12px;z-index:99;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:#1d1f24;color:#e8e8e8;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;box-shadow:0 6px 24px rgba(0,0,0,.4);border:2px solid #ff3df5}

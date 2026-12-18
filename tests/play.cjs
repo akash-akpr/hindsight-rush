@@ -56,16 +56,21 @@ const vaultMirror=(k,seed)=>{const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.
 (async()=>{
  const b=await chromium.launch(CH?{executablePath:CH,headless:true}:{headless:true});
  const ctx=await b.newContext({viewport:{width:1280,height:900},permissions:['clipboard-read','clipboard-write']});
- const errs=[],reqs=[];
+ const errs=[],reqs=[];let evs=0;
  const page=await ctx.newPage();
  page.on('console',m=>{if(m.type()==='error'&&!/favicon\.ico$/.test(m.location().url||''))errs.push(m.text()+' '+(m.location().url||''))});
  page.on('pageerror',e=>errs.push(String(e)));
- page.on('request',r=>{if(!r.url().startsWith(URL)&&!r.url().startsWith('data:'))reqs.push(r.url())});
+ page.on('request',r=>{if(r.url().includes('/api/event'))evs++;if(!r.url().startsWith(URL)&&!r.url().startsWith('data:'))reqs.push(r.url())});
  await page.clock.install();
  await page.goto(URL);
  const periods=await page.evaluate(()=>DATA.periods.map(p=>[p.id,p.button,p.label,p.mode]));
  const daily=periods.filter(p=>p[3]==='daily'),vault=periods.filter(p=>p[3]==='vault');
  ok('one daily period ("Last 12 months") and some Vault periods',daily.length===1&&daily[0][2]==='Last 12 months'&&vault.length>0,JSON.stringify(periods));
+ // Every name, alias, ticker and no-stock brand in the pool, normalised like the page (from dev.html's devNorm).
+ // A prefix or typo the test types must not be one of these: that is another company's exact name, so a miss.
+ const POOL=await (async()=>{const c=await b.newContext(),p=await c.newPage();await p.goto(URL.replace(/[^/]*$/,'')+'dev.html');
+  const k=await p.evaluate(()=>{const s=new Set();RAW.forEach(c=>{c.items.forEach(it=>{[it[1],...it[2]].forEach(n=>s.add(devNorm(n)));s.add(it[0].toLowerCase())});(c.no_stock||[]).forEach(n=>s.add(devNorm(n)))});return [...s]});
+  await c.close();return new Set(k)})();
  // The share link, read from the page so the test can't drift from it.
  const GAME_URL=await page.evaluate('GAME_URL'),reURL=GAME_URL.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&');
  ok(`share link is the live site (${GAME_URL})`,/^https:\/\/[^/]+\/$/.test(GAME_URL));
@@ -130,8 +135,14 @@ const vaultMirror=(k,seed)=>{const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.
    if(tk)await pick(tk,tk.t.toLowerCase(),'ticker');
    if(items[2]&&items[2].a[0])await pick(items[2],items[2].a[0],'alias');
    else if(items[2])await pick(items[2],items[2].n.toLowerCase(),'name');
-   const ty=items.slice(3).find(i=>!picked.includes(i)&&strip(i.n).length>=9);
-   if(ty){const s=ty.n.toLowerCase();await pick(ty,s.slice(0,4)+s.slice(5),'1-typo')}
+   const ty=items.slice(3).find(i=>{const s=i.n.toLowerCase();return !picked.includes(i)&&strip(i.n).length>=9&&!POOL.has(s.slice(0,4)+s.slice(5))&&bank+pay(i)>0});
+   // A typo asks "Did you mean…?" and scores only on confirm: Enter on the empty box, or (every other round) a tap.
+   if(ty){const s=ty.n.toLowerCase(),txt=s.slice(0,4)+s.slice(5),c0=await count(),m=await tryIn(txt),tap=r%2===1;
+    ok(`${btn} R${r+1} 1-typo "${txt}" asks before scoring`,await count()===c0&&/^Did you mean .+\? Tap it or press Enter to count it\.$/.test(m),m);
+    if(tap)await page.click('#msg .ask');else{await page.fill('#q','');await page.keyboard.press('Enter')}
+    ok(`${btn} R${r+1} 1-typo confirmed by ${tap?'tap':'Enter'} -> ${ty.n}`,await count()===c0+1,await page.textContent('#msg'));
+    if(await count()===c0+1){picked.push(ty);bank+=pay(ty)}
+    if(tap)ok(`${btn} R${r+1} focus stays in the box after a tap`,await page.evaluate(()=>document.activeElement.id==='q'))}
    if(picked[0]){const c0=await count();const m=await tryIn(picked[0].n);ok(`${btn} R${r+1} duplicate rejected`,!!m&&await count()===c0,m)}
    if(L){const off=items.find(x=>!picked.includes(x)&&!x.t.toLowerCase().startsWith(L));
     if(off){const c0=await count();const m=await tryIn(off.t.toLowerCase());ok(`${btn} R${r+1} letter round rejects off-letter ticker ${off.t}`,await count()===c0&&/has to start with/.test(m),m)}}
@@ -141,7 +152,7 @@ const vaultMirror=(k,seed)=>{const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.
    for(const o of other.slice(0,30)){await page.fill('#q',o.t);await page.keyboard.press('Enter');if(await count()!==picked.length){bad++;console.log('cross-round ticker matched:',o.t)}}
    ok(`${btn} R${r+1} other-round names/tickers rejected`,bad===0);
    const pf=items.find(it=>!picked.includes(it)&&strip(it.n).length>=6&&(()=>{const p=it.n.toLowerCase().replace(/[^a-z0-9 ]/g,'').slice(0,4);
-     return p.trim().length===4&&!p.includes(' ')&&items.filter(o=>o!==it&&[o.n,...o.a,o.t].some(x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,'').startsWith(p))).length===0})());
+     return p.trim().length===4&&!p.includes(' ')&&!POOL.has(p)&&items.filter(o=>o!==it&&[o.n,...o.a,o.t].some(x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,'').startsWith(p))).length===0})());
    if(pf)await pick(pf,pf.n.toLowerCase().replace(/[^a-z0-9 ]/g,'').slice(0,4),'4-prefix');
    const rt=picked.map(pay).reduce((a,b)=>a+b,0);
    await page.clock.fastForward(31000);
@@ -212,6 +223,18 @@ const vaultMirror=(k,seed)=>{const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.
   ok(`${btn} play again resets to $10,000`,(await page.textContent('#bank'))==='$10,000'&&await page.locator('#go').count()===1);
   if(V)ok(`${btn} play again stays in the Vault`,await page.locator('#pers').count()===1);
  }
+ // Cross-pool names: a guess that is exactly another company's name, alias or ticker (or a no-stock brand)
+ // anywhere in the pool must never score, or be offered, as a different company in any category.
+ {const c=await b.newContext();const p=await c.newPage();await p.goto(URL.replace(/[^/]*$/,'')+'dev.html');
+  const bad=await p.evaluate(()=>{const own=new Map(),add=(k,t)=>{if(k){if(!own.has(k))own.set(k,new Set());own.get(k).add(t)}};
+   RAW.forEach(c=>{c.items.forEach(it=>{[it[1],...it[2]].forEach(n=>add(devNorm(n),it[0]));if(it[0].length>1)add(it[0].toLowerCase(),it[0])});(c.no_stock||[]).forEach(n=>add(devNorm(n),''))});
+   const out=[];let n=0;RAW.forEach((c,k)=>{const L=(c.letter||'').toLowerCase();
+    for(const [q,ts] of own){if(L&&!q.startsWith(L))continue;const m=devMatch(k,q),hit=m&&(m.t||m.ask);n++;if(hit&&!ts.has(hit))out.push(`${c.id}: "${q}" -> ${hit}`)}});return {n,out}});
+  ok(`cross-pool: no exact name from elsewhere scores a different company (${bad.n} guesses)`,bad.out.length===0,bad.out.slice(0,8).join('; '));
+  // The review's examples, in rounds where the real company isn't an answer.
+  const ex=await p.evaluate(()=>[['food','apple'],['stores','vicks'],['car-brands','lodge']].map(([id,q])=>{const k=RAW.findIndex(c=>c.id===id);return [id,q,k<0?'no category':devMatch(k,q)]}));
+  ok('cross-pool: "apple" isn\'t Applebee\'s, "vicks" isn\'t Dick\'s, "lodge" isn\'t Dodge',ex.every(x=>x[2]===null),JSON.stringify(ex));
+  await c.close()}
  // Letter rounds ("Starts with C"), played on the first day from today whose set has one, via dev.html?day=.
  {const c=await b.newContext({viewport:{width:1280,height:900}});const p=await c.newPage();await p.clock.install();await p.goto(URL);
   const found=await p.evaluate(`(()=>{const ms=new Date().setHours(12);for(let i=0;i<60;i++){const d=new Date(ms+i*864e5),s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -233,6 +256,7 @@ const vaultMirror=(k,seed)=>{const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.
   await c.close()}
  ok('no console or page errors',errs.length===0,errs.join(' | '));
  ok('no external requests',reqs.length===0,reqs.join(', '));
+ ok('no usage events sent off the live site',evs===0,String(evs));
 
  // Layout: no horizontal overflow at 375 and 320 px on each screen.
  for(const w of [375,320]){
