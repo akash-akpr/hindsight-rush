@@ -38,8 +38,18 @@ Output:
   the lowest and highest of those ratios; shape has one character per point,
   its index in PATH_ABC giving the level between lo (0) and hi (63). Each
   ticker is stored once, however many categories list it.
+
+Shrink guard: data/raw/ is git-ignored, so on a fresh clone every ticker is
+skipped and the build would write an empty answer key. Before writing, the new
+answer count is compared with the committed data/prompts.json (git HEAD, else
+the file on disk). The build stops with exit 1, writing nothing, if it falls
+below MIN_KEEP of the old count or to 0; it prints the categories that lost
+answers. Pass --allow-shrink to write anyway (for example after removing
+categories on purpose).
+  python3 scripts/build_data.py --check OLD.json NEW.json   # guard only, no build
+compares two answer keys without prices (CI runs it against the base branch).
 """
-import json, datetime, pathlib, re, sys, unicodedata
+import json, datetime, pathlib, re, subprocess, sys, unicodedata
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from letters import expand  # letter categories ("Starts with C") filled from the pool
@@ -48,6 +58,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEV_CUTS = (0.40, 0.75)  # quantiles of dollar volume for the 2x and 1x tiers
 PATH_N = 32  # points per price path
 PATH_ABC = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_"  # 64 levels
+MIN_KEEP = 0.95  # the shrink guard's floor: new answers / old answers
 
 
 def norm(s):
@@ -112,7 +123,53 @@ def period_path(d, start, end):
     return [round(lo, 3), round(hi, 3), shape]
 
 
+def counts(data):
+    """Answers per category id in a prompts.json dict."""
+    return {p["id"]: len(p["items"]) for p in data.get("prompts", [])}
+
+
+def committed():
+    """The committed data/prompts.json (git HEAD), else the file on disk, else None."""
+    try:
+        txt = subprocess.run(["git", "show", "HEAD:data/prompts.json"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        f = ROOT / "data/prompts.json"
+        txt = f.read_text() if f.exists() else ""
+    try:
+        return json.loads(txt) if txt else None
+    except ValueError:
+        return None
+
+
+def shrink(old, new):
+    """Problems if the answer key shrank too far from old to new, else []."""
+    if old is None:
+        return []
+    a, b = counts(old), counts(new)
+    n_old, n_new = sum(a.values()), sum(b.values())
+    if n_new and n_new >= MIN_KEEP * n_old:
+        return []
+    lost = sorted(((a[k] - b.get(k, 0), k) for k in a if b.get(k, 0) < a[k]), reverse=True)
+    out = [f"answer key shrank from {n_old} to {n_new} answers (floor {MIN_KEEP:.0%}). "
+           "Is data/raw/ empty? Run `make prices` first, or pass --allow-shrink if this is on purpose."]
+    out += [f"  {k}: {a[k]} -> {b.get(k, 0)}" + ("" if k in b else " (category gone)") for _, k in lost[:40]]
+    if len(lost) > 40:
+        out.append(f"  ... and {len(lost) - 40} more categories")
+    return out
+
+
+def check(old_file, new_file):
+    probs = shrink(json.loads(pathlib.Path(old_file).read_text()), json.loads(pathlib.Path(new_file).read_text()))
+    for line in probs:
+        print(line, file=sys.stderr)
+    if not probs:
+        print(f"shrink guard ok: {sum(counts(json.loads(pathlib.Path(new_file).read_text())).values())} answers")
+    sys.exit(1 if probs else 0)
+
+
 def main():
+    if sys.argv[1:2] == ["--check"]:
+        return check(*sys.argv[2:4])
     cats = expand(json.loads((ROOT / "config/categories.json").read_text()))
     periods = json.loads((ROOT / "config/periods.json").read_text())
     # Stats per distinct ticker, so a ticker in several categories is ranked once.
@@ -157,7 +214,14 @@ def main():
         out.append({"id": cat["id"], "q": cat["title"], "icon": cat["icon"], "rule": cat.get("rule", ""),
                     "no_stock": no_stock(cat), "items": items, **({"letter": cat["letter"].upper()} if cat.get("letter") else {}),
                     **({"group": cat["group"]} if cat.get("group") else {})})
-    (ROOT / "data/prompts.json").write_text(json.dumps({"periods": periods, "prompts": out, "paths": {t: paths[t] for t in sorted(paths) if out_stats[t]}}, ensure_ascii=False, separators=(",", ":")))
+    data = {"periods": periods, "prompts": out, "paths": {t: paths[t] for t in sorted(paths) if out_stats[t]}}
+    probs = shrink(committed(), data)
+    if probs and "--allow-shrink" not in sys.argv:
+        for line in probs:
+            print(line, file=sys.stderr)
+        print("data/prompts.json NOT written.", file=sys.stderr)
+        sys.exit(1)
+    (ROOT / "data/prompts.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     n = sum(len(p["items"]) for p in out)
     print("wrote data/prompts.json:", len(out), "categories,", n, "companies,", len(tickers), "tickers,", len(periods), "periods")
     for p in periods:

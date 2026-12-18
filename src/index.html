@@ -210,6 +210,7 @@ h2,h2.q{font-size:clamp(72px,7.4vw,200px)}
 <script>
 const DATA=/*__DATA__*/null;
 const RAW=DATA.prompts;
+const GAME_URL='https://stockpilegame.app/';  // the share link; global so tests/play.cjs can read it
 </script>
 <script>
 {
@@ -406,6 +407,7 @@ const W={1:8,2:3,3:1};
 // Seeded by date+period so the same score always gets the same % on replay.
 const SIM_N=2000;
 function sim(){const g=rng(hash('crowd|'+DAY+'|'+PER)),o=[];for(let j=0;j<SIM_N;j++){let b=START;for(const p of PROMPTS){const pool=p.items.slice(),k=1+Math.floor(g()*4);for(let n=0;n<k&&pool.length;n++){const tot=pool.reduce((a,it)=>a+W[it[4]],0);let r=g()*tot,x=0;while((r-=W[pool[x][4]])>0)x++;b+=Math.max(pnl(pool[x]),-b);pool.splice(x,1);if(b<=0)break}if(b<=0)break}o.push(b)}return o.sort((a,b)=>a-b)}
+// Real scores exist only inside a Claude artifact (window.claude); the public site always compares with the simulated crowd.
 let DB=null,UID=null;const REAL_MIN=20;
 (async()=>{try{const c=window.claude;if(!c||!c.use)return;const [db,u]=await Promise.all([c.use('db'),c.use('user')]);if(db&&u){UID=await u.id();DB=db}}catch(e){}})();
 async function realScores(bank){if(!DB||!UID)return null;const key='best_'+DAY+'_'+PER+'_s'+STAKE;
@@ -413,8 +415,7 @@ async function realScores(bank){if(!DB||!UID)return null;const key='best_'+DAY+'
   if(!(d[key]>=bank))d[key]=Math.round(bank);d.runs=(d.runs||0)+1;await ref.set(d);
   const qs=await DB.collection('scores').get();return qs.docs.map(x=>x.data()[key]).filter(v=>Number.isFinite(v))}
 // Copy result: one line with no company names, since everyone plays the same set today,
-// ending with the published game's link so a friend can play.
-const GAME_URL='https://stockpilegame.app/';
+// ending with the published game's link (GAME_URL, set at the top) so a friend can play.
 const shareTxt=()=>{const y=PROMPTS[0].y;
   return S.broke>=0?`I lost all ${fmt(START)} on Stockpile today (${y}): out of money in round ${S.broke+1} of ${PROMPTS.length}. Your turn: ${GAME_URL}`
     :`I turned ${fmt(START)} into ${fmt(S.bank)} on Stockpile today (${y}). Beat ${CMP.beat}% of ${CMP.real?'players':'simulated players'}. Your turn: ${GAME_URL}`};
@@ -428,7 +429,7 @@ function cmp(pool,real){
   return {beat,real,n:pool.length,lead:`Beat ${beat}% of ${who} today`,html:`<h3>Where you landed</h3>
    <div class="dist" aria-hidden="true">${bins.map((v,k)=>`<i class="${k===mb?'me':''}" style="height:${Math.max(3,v/mx*100)}%"></i>`).join('')}<span class="you" style="left:clamp(64px,${((mb+.5)/N*100).toFixed(1)}%,calc(100% - 64px));bottom:${Math.max(3,bins[mb]/mx*100).toFixed(1)}%">${you}</span></div>
    <div class="axis" aria-hidden="true"><span>${fmt(lo)}</span><span>Median ${fmt(med)}</span><span>${fmt(hi-1)}</span></div>
-   <p class="note">${real?`Best scores from every player for ${esc(DAY)}, ${esc(PROMPTS[0].y)}.`:`Compared with ${SIM_N.toLocaleString('en-US')} simulated players who name 1 to 4 mostly famous companies per round. Real players replace them once ${REAL_MIN} people have played today's set for this period at these stakes.`}</p>`}}
+   <p class="note">${real?`Best scores from every player for ${esc(DAY)}, ${esc(PROMPTS[0].y)}.`:`Compared with ${SIM_N.toLocaleString('en-US')} simulated players who name 1 to 4 mostly famous companies per round.${DB?` Real players replace them once ${REAL_MIN} people have played today's set for this period at these stakes.`:''}`}</p>`}}
 const kfmt=x=>x<1e4?fmt(x):'$'+(x/1e3).toFixed(x<1e5?1:0).replace(/\.0$/,'')+'K';
 // Money over the whole run: one dot per guess, placed at the second it was made
 // (each round is a fifth of the x axis), joined by straight lines. The x axis always

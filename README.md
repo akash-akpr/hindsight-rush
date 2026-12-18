@@ -14,12 +14,13 @@ A fast stock trivia game built on real returns. Each 30-second round names a cat
 | `scripts/build_data.py` | Computes each ticker's return and leverage per period into `data/prompts.json`, plus a 32-point price path per ticker and period for the chart drawn on each guess. |
 | `src/dev.js` | Dev tools, pasted into `dist/dev.html` only (see [Dev build](#dev-build)). |
 | `scripts/build_page.py` | Inlines the data into the page and writes `dist/index.html` and `dist/dev.html`. |
-| `scripts/validate_categories.py` | Checks the category config against downloaded prices: dead or delisted tickers, names or aliases that mean two companies in one round, and thin rounds. `--names` lists every ticker with Yahoo's name for it. Run after `make prices`; exits 1 on any FAIL. |
+| `scripts/validate_categories.py` | Checks the category config against downloaded prices: dead or delisted tickers, names or aliases that mean two companies in one round, and thin rounds. `--names` lists every ticker with Yahoo's name for it; `--no-prices` runs only the checks that don't need `data/raw/` (as CI does). Run after `make prices`; exits 1 on any FAIL. |
 | `scripts/analysis/balance.py` | Flags thin or lopsided rounds per category and period in `data/prompts.json` and compares returns and leverage with an older build. Run from the repo root after `make` (see below). |
 | `reports/balance/` | Saved balance reports. |
 | `dist/index.html` | The built, self-contained game. Open it in a browser or host it anywhere. |
 | `dist/dev.html` | The same game plus a dev panel. Not for players. |
-| `.github/workflows/pages.yml` | Publishes `dist/index.html` (only) to GitHub Pages when it changes on main. |
+| `.github/workflows/checks.yml` | On every PR and push to main: the shrink guard against the base branch, the validator (`--no-prices`), a check that `dist/` matches `make page`, and `tests/play.cjs`. No secrets needed. |
+| `.github/workflows/pages.yml` | Runs `checks.yml`, then publishes `dist/index.html` (only) to GitHub Pages when it changes on main. |
 | `.github/workflows/monthly-refresh.yml` | On the 1st of each month: rolls the periods, downloads prices, validates, rebuilds, plays the page and opens a PR. |
 
 ## Build
@@ -33,6 +34,8 @@ make dev      # rebuild the page, serve it locally and open dist/dev.html
 ```
 
 To add a company or category, add it to `config/categories.json`, run `make prices`, then `python3 scripts/validate_categories.py --names` (fix every FAIL and check the names), then `make`. To add a period, add it to `config/periods.json` (widen `--start`/`--end` in `fetch_prices.py` if needed) and run `make`.
+
+`build_data.py` refuses to write `data/prompts.json` if the answer count falls below 95% of the committed one (or to 0), which is what happens when `data/raw/` is empty, for example on a fresh clone. It lists the categories that lost answers and exits 1. Pass `--allow-shrink` when the drop is on purpose; on a PR, add the `allow-shrink` label so CI's guard skips it.
 
 To check balance against the previous build, save the old answer key and compare:
 
@@ -83,7 +86,7 @@ The page ships every category (108). Each day it picks 5 of them, seeded from th
 
 ## Player comparison
 
-Until 20 real scores exist for a day's set, period and stake, players are compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round, and the page says so. The end screen leads with "Beat X% of … today", and the share text says "Beat X% of players" (or "simulated players"). The simulated crowd plays today's 5 categories and is seeded by date and period, so a replay gets the same percentage. When it runs as a Claude artifact, each player's best score is saved through the artifact database (`scores/<user id>`, field `best_<date>_<period>_s<stake>`), and the comparison switches to real players at 20. On claude.ai only people with edit access can save scores, so a public launch needs its own small backend for scores.
+On the public site, and in an artifact until 20 real scores exist for a day's set, period and stake, players are compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round, and the page says so. The end screen leads with "Beat X% of … today", and the share text says "Beat X% of players" (or "simulated players"). The simulated crowd plays today's 5 categories and is seeded by date and period, so a replay gets the same percentage. When it runs as a Claude artifact, each player's best score is saved through the artifact database (`scores/<user id>`, field `best_<date>_<period>_s<stake>`), and the comparison switches to real players at 20. Only the artifact build mentions real players; the public site always says the comparison is with simulated players. On claude.ai only people with edit access can save scores, so a public launch needs its own small backend for scores.
 
 ## Known limits
 
