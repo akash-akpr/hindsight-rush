@@ -155,6 +155,8 @@ All five "Now" items from the 2026-12-17 review, in one PR.
 - **Measure:** a week of live data gives the finish rate, share rate,
   rounds with no answers per category and the 7-day return rate. The play
   test still passes and sends no events.
+  `d7` counts any day with a start, Daily or Vault; split by `per`
+  (`12m` is Daily, a year or `5y` is the Vault) when reading return rates.
 - **Later use:** the same Worker can host the score service below.
 
 ### Trace the stock's chart on each guess

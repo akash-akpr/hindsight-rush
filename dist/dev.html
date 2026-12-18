@@ -290,7 +290,8 @@ function dailySet(day){const ids=RAW.map((p,k)=>[p.id||String(k),k]).sort((a,b)=
     set.forEach(k=>last.set(k,d))}
   return set}
 // Vault set: ROUNDS categories drawn at random (from seed) among those with at least VMIN answers
-// priced in period k, at most one per `group`. If that leaves too few, any category fills the rest.
+// priced in period k, at most one per `group`. If that leaves too few, any other category with VMIN+
+// answers fills the rest, ignoring groups.
 const VMIN=8;
 function vaultSet(k,seed){const g=rng(seed),grp=n=>RAW[n].group||'',ok=n=>RAW[n].items.filter(it=>it[3][k]).length>=VMIN;
   let pool=RAW.map((_,n)=>n).filter(ok);const set=[];
@@ -441,7 +442,7 @@ function roundEnd(){ASK=null;
   const last=S.i===PROMPTS.length-1;
   ev('round',{r:S.i+1,cat:p.id,n:mine.length,g:Math.round(g)});
   const board=p.items.map((it,i)=>[it,i,pnl(it)]).sort((a,b)=>b[2]-a[2]);
-  $('stage').innerHTML=`<div class="split"><div class="side"><p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${esc(p.y)} · time's up</p>
+  $('stage').innerHTML=`<div class="split"><div class="side"><p class="k">Round ${S.i+1} of ${PROMPTS.length} · ${MODE==='vault'?'Vault ':''}${esc(p.y)} · time's up</p>
    <h2 style="margin-top:10px">${esc(p.q)}</h2>
    <div class="sum"><div><p class="k">Names</p><b>${mine.length}</b></div><div><p class="k">This round</p><b class="${Math.round(g)>=0?'w':'l'}">${sfmt(g)}</b></div></div>
    <button class="p nxd" id="nx">${last?'See your result':'Next round →'}</button></div>
