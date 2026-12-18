@@ -228,8 +228,15 @@ const vaultMirror=(k,seed)=>{const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.
   if(V)ok(`${btn} reload after a Vault run shows the start screen`,await page.locator('#go').count()===1);
   else{ok(`${btn} reload today reopens the saved result`,await page.locator('#go').count()===0&&(await page.textContent('.big'))===total&&(await page.textContent('#bank'))===total&&await page.locator('#back').count()===1,await page.textContent('#stage'));
    ok(`${btn} reopened result keeps every pick`,await page.locator('.ledger .pk').count()===picksMade,`${await page.locator('.ledger .pk').count()} vs ${picksMade}`);
-   await page.click('#again');await page.click('#go');await page.waitForSelector('#q');
-   ok(`${btn} play again after reopening starts a run`,(await page.textContent('#bank'))==='$10,000');
+   ok(`${btn} once today's Daily is done, the second button offers the Vault`,(await page.textContent('#again')).trim()==='Play the Vault');
+   await page.click('#again');
+   ok(`${btn} Play the Vault opens the Vault start screen`,await page.getAttribute('#modes button[data-k=vault]','aria-checked')==='true'&&(await page.textContent('#go')).trim()==='Start with $10,000');
+   await page.click('#modes button[data-k=daily]');
+   ok(`${btn} Daily start button reads View results once played`,(await page.textContent('#go')).trim()==='View results');
+   await page.click('#go');
+   ok(`${btn} View results reopens the saved result`,await page.locator('#q').count()===0&&(await page.textContent('.big'))===total&&await page.locator('#back').count()===1);
+   await page.evaluate(()=>localStorage.removeItem('hr_daily'));await page.click('#again');await page.click('#modes button[data-k=daily]');
+   ok(`${btn} with no save the Daily start button starts a run`,(await page.textContent('#go')).trim()==='Start with $10,000');
    await page.evaluate(()=>localStorage.removeItem('hr_daily'))}
  }
  // Cross-pool names: a guess that is exactly another company's name, alias or ticker (or a no-stock brand)
