@@ -19,6 +19,7 @@ A fast stock trivia game built on real returns. Each 30-second round names a cat
 | `reports/balance/` | Saved balance reports. |
 | `dist/index.html` | The built, self-contained game. Open it in a browser or host it anywhere. |
 | `dist/dev.html` | The same game plus a dev panel. Not for players. |
+| `worker/` | Cloudflare Worker for anonymous usage events on `/api/event`. Deploy and query steps in `worker/README.md`. |
 | `.github/workflows/pages.yml` | Publishes `dist/index.html` (only) to GitHub Pages when it changes on main. |
 | `.github/workflows/monthly-refresh.yml` | On the 1st of each month: rolls the periods, downloads prices, validates, rebuilds, plays the page and opens a PR. |
 

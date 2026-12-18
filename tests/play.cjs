@@ -45,11 +45,11 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
 (async()=>{
  const b=await chromium.launch(CH?{executablePath:CH,headless:true}:{headless:true});
  const ctx=await b.newContext({viewport:{width:1280,height:900},permissions:['clipboard-read','clipboard-write']});
- const errs=[],reqs=[];
+ const errs=[],reqs=[];let evs=0;
  const page=await ctx.newPage();
  page.on('console',m=>{if(m.type()==='error'&&!/favicon\.ico$/.test(m.location().url||''))errs.push(m.text()+' '+(m.location().url||''))});
  page.on('pageerror',e=>errs.push(String(e)));
- page.on('request',r=>{if(!r.url().startsWith(URL)&&!r.url().startsWith('data:'))reqs.push(r.url())});
+ page.on('request',r=>{if(r.url().includes('/api/event'))evs++;if(!r.url().startsWith(URL)&&!r.url().startsWith('data:'))reqs.push(r.url())});
  await page.clock.install();
  await page.goto(URL);
  const periods=await page.evaluate(()=>DATA.periods.map(p=>[p.id,p.button,p.label]));
@@ -194,6 +194,7 @@ const daySet=dayArg=>{const d=new Date(),day=dayArg||d.getFullYear()+'-'+String(
   await c.close()}
  ok('no console or page errors',errs.length===0,errs.join(' | '));
  ok('no external requests',reqs.length===0,reqs.join(', '));
+ ok('no usage events sent off the live site',evs===0,String(evs));
 
  // Layout: no horizontal overflow at 375 and 320 px on each screen.
  for(const w of [375,320]){
