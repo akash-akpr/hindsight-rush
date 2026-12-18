@@ -1,102 +1,41 @@
-# Stockpile
+<h1 align="center">STOCKPILE</h1>
 
-A fast stock trivia game built on real returns. Each 30-second round names a category ("Restaurant chains", "Apps on your phone") with a one-line rule for what counts. There are two modes. **Daily**: everyone gets the same 5 categories each day, picked from the full pool, with returns over the last 12 months. **Vault**: you pick a past year (or the last 5 full years) and get 5 random categories, new every run. Every company you type puts $2,500 of a pretend $10,000 into that stock over the period. Lesser-known stocks carry 2x or 3x leverage, and a loss is capped at $2,500 per name. Each correct guess draws that stock's price line over the period before its result lands. After 5 rounds you get your total, how you compare with other players, your money over the run, every answer ranked and a one-line result to share.
+<p align="center">
+  <b>5 rounds. 30 seconds each. Name stocks fast, get paid in real returns.</b>
+</p>
 
-## Layout
+<p align="center">
+  <a href="https://stockpilegame.app"><b>▶ Play now at stockpilegame.app</b></a>
+</p>
 
-| Path | What it is |
-| --- | --- |
-| `src/index.html` | The game: one HTML file with all CSS and JS. The data goes in at the `/*__DATA__*/null` marker. |
-| `config/categories.json` | The category pool. Each has a `rule`, an optional `group` for the daily set (see [Daily set](#daily-set)) shown under the round title, a `no_stock` list of brands with no US-listed stock (private or listed abroad), written as players should see them ("M&M's", "OpenAI"), and companies with display names (brands people know), typing aliases, an optional `stretch` flag and an optional `relisted` flag (the ticker's price history starts later than the company was actually public, so its first trading day isn't an IPO date), and an optional `listed` date (the day a company that went public through a SPAC merger started trading as itself; periods starting before it are left out, since the ticker's earlier prices belong to the shell company). Both apply to the ticker in every category. The same ticker can appear in several categories with its own name and aliases there. |
-| `config/periods.json` | The periods, written by `scripts/roll_periods.py`: one with `"mode": "daily"` ("Last 12 months", id `12m`, the daily game's only period) and the Vault's full years and 5-year span (`"mode": "vault"`). An optional `phrase` names a period inside a sentence ("the last 12 months"). |
-| `scripts/letters.py` | Fills letter categories ("Starts with C"): a category with a `letter` field lists no companies; the build adds every ticker in the pool whose company name or one of its brands starts with that letter, named like "Cheetos (PepsiCo)", plus the pool's no-stock brands with that letter. Used by `build_data.py` and `validate_categories.py`. Parent names come from the display names, with a short override list (`PARENT`) where that picks a brand. |
-| `scripts/fetch_prices.py` | Downloads daily prices from Yahoo Finance into `data/raw/` (git-ignored). |
-| `scripts/build_data.py` | Computes each ticker's return and leverage per period into `data/prompts.json`, plus a 32-point price path per ticker and period for the chart drawn on each guess. |
-| `src/dev.js` | Dev tools, pasted into `dist/dev.html` only (see [Dev build](#dev-build)). |
-| `scripts/build_page.py` | Inlines the data into the page and writes `dist/index.html` and `dist/dev.html`. |
-| `scripts/validate_categories.py` | Checks the category config against downloaded prices: dead or delisted tickers, names or aliases that mean two companies in one round, and thin rounds. `--names` lists every ticker with Yahoo's name for it; `--no-prices` runs only the checks that don't need `data/raw/` (as CI does). Run after `make prices`; exits 1 on any FAIL. |
-| `scripts/analysis/balance.py` | Flags thin or lopsided rounds per category and period in `data/prompts.json` and compares returns and leverage with an older build. Run from the repo root after `make` (see below). |
-| `reports/balance/` | Saved balance reports. |
-| `dist/index.html` | The built, self-contained game. Open it in a browser or host it anywhere. |
-| `dist/dev.html` | The same game plus a dev panel. Not for players. |
-| `.github/workflows/checks.yml` | On every PR and push to main: the shrink guard against the base branch, the validator (`--no-prices`), a check that `dist/` matches `make page`, and `tests/play.cjs`. No secrets needed. |
-| `.github/workflows/pages.yml` | Runs `checks.yml`, then publishes `dist/index.html` (only) to GitHub Pages when it changes on main. |
-| `.github/workflows/monthly-refresh.yml` | On the 1st of each month: rolls the periods, downloads prices, validates, rebuilds, plays the page and opens a PR. |
+<p align="center">
+  <img src="docs/img/start.png" width="200" alt="Start screen: play the Daily or open the Vault">
+  <img src="docs/img/round.png" width="200" alt="A round in progress: each guess draws its price line and payout">
+  <img src="docs/img/board.png" width="200" alt="End of a round: every answer ranked best to worst">
+  <img src="docs/img/results.png" width="200" alt="Results: final money, where you landed and money by round">
+</p>
 
-## Build
+---
 
-Needs Python 3.9 or later and no packages.
+**Stockpile** is a daily trivia game where your answers are investments. Each round names a category, like *Things that fly* or *Retail stores*, and gives you 30 seconds to type every company you can think of. Each name puts $2,500 of your $10,000 into that stock, and you get its **real return**.
 
-```sh
-make prices   # download price history (skips tickers already downloaded)
-make          # build data/prompts.json and dist/index.html (and dist/dev.html)
-make dev      # rebuild the page, serve it locally and open dist/dev.html
-```
+- **Brands count.** Type *Chili's*, *Brinker* or *EAT*. *Cheetos* is PepsiCo.
+- **Deep cuts pay.** Lesser-known stocks carry **2x or 3x leverage**. Big wins, bigger risks. A name can lose at most $2,500, and if you hit $0 your run is over.
+- **Watch it land.** Each guess draws the stock's price line before its payout shows up.
+- **Daily:** everyone gets the same 5 categories, picked from more than 100, with returns over the last 12 months. New set every day.
+- **Vault:** pick a past year (or the last 5 years) and get 5 random categories, new every run. How would you have done in 2022?
+- **Brag about it.** The end screen shows your total, where you landed against a crowd of simulated players, every answer ranked and a one-line result to share.
 
-To add a company or category, add it to `config/categories.json`, run `make prices`, then `python3 scripts/validate_categories.py --names` (fix every FAIL and check the names), then `make`. To add a period, add it to `config/periods.json` (widen `--start`/`--end` in `fetch_prices.py` if needed) and run `make`.
+No sign-up, no ads, no app. One HTML page, prices built in.
 
-`build_data.py` refuses to write `data/prompts.json` if the answer count falls below 95% of the committed one (or to 0), which is what happens when `data/raw/` is empty, for example on a fresh clone. It lists the categories that lost answers and exits 1. Pass `--allow-shrink` when the drop is on purpose; on a PR, add the `allow-shrink` label so CI's guard skips it.
+## Under the hood
 
-To check balance against the previous build, save the old answer key and compare:
+Prices are adjusted daily closes (splits and dividends included), refreshed every month. The whole game is a single self-contained HTML file built by a few dependency-free Python scripts:
 
 ```sh
-git show main:data/prompts.json > /tmp/old.json
-python3 scripts/analysis/balance.py /tmp/old.json
+make prices   # download price history
+make          # build the answer key and dist/index.html
+make dev      # serve it locally with a dev panel
 ```
 
-## Hosting and monthly refresh
-
-The live game is `dist/index.html` on GitHub Pages. `pages.yml` deploys it whenever a merge to main changes it (or from the Actions tab: "Deploy to GitHub Pages" > Run workflow). `dist/dev.html` is never deployed.
-
-Prices are baked into the page, so `monthly-refresh.yml` runs at 14:00 UTC on the 1st of every month. It runs `scripts/roll_periods.py` ("Last 12 months" ends yesterday; each January the finished year joins the Vault, the oldest Vault year drops off and the 5-year window moves on), downloads every ticker, runs the validator, `make`, `tests/play.cjs` and the balance comparison, then opens a PR "Monthly price refresh: prices through …". Merging it updates the site. If the validator or the play test fails, the PR is still opened with the output, and the run is marked failed: fix the PR branch (often a delisted ticker to remove from `config/categories.json`) or close it. Run it early from the Actions tab: "Monthly price refresh" > Run workflow.
-
-One-time setup: Settings > Pages > Source "GitHub Actions"; Settings > Actions > General > tick "Allow GitHub Actions to create and approve pull requests". GitHub turns off scheduled workflows after 60 days with no commits, so merge the monthly PRs.
-
-## Dev build
-
-`make` also writes `dist/dev.html`: the game built from the same `src/index.html` and data, plus a panel from `src/dev.js` pasted in at the `/*__DEV__*/` marker. Because it is built from the same source, it always matches what's on main. `dist/index.html` never contains it.
-
-Run `make dev` to rebuild the page, serve `dist/` on 127.0.0.1 (port 8765; change it with `make dev PORT=9000`) and open `dev.html` in your browser. Ctrl-C stops the server. It rebuilds only the page; after a data change, run `make` first.
-
-The panel is docked on the right on wide screens. On narrow screens it is a DEV tab. Press `` ` `` to show or hide it. It can:
-
-- **Go to** the intro, any round or the results screen.
-- **Round:** stop the clock, end the round now ("Time's up"), or play the 3 best (or all) remaining answers.
-- **Money:** set your money to any amount, or to $1 to test going broke.
-- **Day:** play as another date to get that day's 5 categories (or open `dev.html?day=2026-01-02`).
-- **Answers:** every answer for the current round, best to worst, with ticker, aliases, return, leverage and payout, plus the names with no prices and the no-stock brands. Click one to play it through the real name matcher.
-
-Dev runs never save scores.
-
-## Daily set
-
-The page ships every category (108). Each day it picks 5 of them, seeded from the player's local calendar date (`YYYY-MM-DD`), so everyone playing on the same date gets the same 5, and replaying that day gives the same 5. The pick is a rotation: starting from 2026-12-01 the page replays the schedule one day at a time, never picks a category that was played in the previous 7 days (14 days from 2026-12-18), and draws the rest weighted by how long each has been idle, so every category comes round regularly. From 2026-12-18 a day also takes at most one category from each `group` in `config/categories.json`: `hard` (niche categories such as Landlords or Tickers that spell words), `food` (food categories that share most of their answers), `apps`, `screen` and `sports`. Days before 2026-12-18 keep the original rules, so dates already played don't change. It needs no server or saved state. Daily returns are always over the last 12 months. The date shows on the start and result screens.
-
-## Vault
-
-The Vault plays the 5 most recent full calendar years one at a time, or all 5 together ("5 years"). The player picks one on the start screen, and each run draws 5 categories at random (a fresh random seed every run) from those with at least 8 priced answers in that period, at most one per `group`. Vault runs compare against simulated players on the same 5 categories, never save scores, and share as "I turned $10,000 into … in the Stockpile Vault (2023)". Prices are downloaded from 2020-01-01 and a period needs a close before it starts, so 2021 is the oldest year possible without fetching older prices. Adding, removing or renaming category ids changes the schedule for every date.
-
-## How scoring works
-
-- **Return:** the adjusted close on the period's last trading day divided by the adjusted close just before it starts, minus 1. Splits and dividends are included.
-- **Leverage:** average daily dollar volume in the period, ranked across every distinct ticker in the game (a ticker listed in several categories counts once): top 25% get 1x, the next 35% get 2x and the bottom 40% get 3x. This stands in for how famous a stock is until there are real answer counts, which would allow Krillion-style rarity scoring.
-- **Payout per name:** `$2,500 × return × leverage`, rounded to the dollar, with a floor of −$2,500. Return and leverage belong to the ticker, so they're the same in every category that lists it.
-- **Going broke:** your money can't go below $0. A loss larger than what you have left takes only what is left, and hitting $0 ends the run and goes straight to the results. Simulated players follow the same rule.
-- **Stretch answers:** a company marked `stretch` is a looser fit for its category. It scores exactly like any other answer; the answer list just labels it "stretch".
-- **No-stock brands:** typing a brand on the round's `no_stock` list (brands with no US-listed stock, private or listed abroad) says "Heineken isn't a US-listed stock, so it can't count" and records nothing, which is different from a name that isn't on the list.
-- **Missing prices:** a company with no prices for a period (for example, it went public later) is left out of that period. The page still recognises its name and says why it can't count, such as "wasn't public yet in 2023", and records nothing. For a company marked `relisted` it says only that there are no prices for that period, since the first trading day isn't when it went public. A company with no prices for any period is dropped at build time.
-- **Letter rounds:** in a letter category ("Starts with C"), what you type has to start with the letter, so a ticker like PEP can't score there; a brand counts for the company that owns it (Cheetos for PepsiCo). There are 7: C, A, S, B, T, M and P, the letters with the most companies. Their answer lists are much longer than other rounds' (about 100 to 200).
-- **Name matching:** ticker, display name or alias, ignoring case, punctuation and "the". It also accepts a unique 4+ letter prefix, 1 to 2 typos on longer names, and a name followed by extra words ("diet coke", "coors light"), except a single word that starts many companies' names ("american", "first"). No-stock brands also match a unique 4+ letter start or their last word ("kaiser", "yankees"). Matching only looks at the current round's companies and no-stock brands, with two guards:
-  - A guess that is exactly the name, alias or ticker of another company, or a no-stock brand, anywhere in the pool is a miss, never a near match ("apple" is Apple, so it doesn't count as Applebee's). The one exception is when the near match is the same company (same ticker).
-  - A typo match doesn't score straight away. It asks "Did you mean …?", and the player confirms with Enter on the empty box or a tap on the name. Typing anything else drops the question.
-
-  `tests/play.cjs` types every name, alias and ticker in the pool into every category (through `devMatch` in `dist/dev.html`) and fails if one scores, or is offered, as a different company.
-
-## Player comparison
-
-On the public site, and in an artifact until 20 real scores exist for a day's set, period and stake, players are compared with 2,000 simulated players who name 1 to 4 mostly famous companies per round, and the page says so. The end screen leads with "Beat X% of … today" ("… on this set" in the Vault), and the share text says "Beat X% of players" (or "simulated players"). The simulated crowd plays the run's 5 categories; daily it is seeded by date and period, so a replay gets the same percentage, and in the Vault by the run's seed. When it runs as a Claude artifact, each player's best score is saved through the artifact database (`scores/<user id>`, field `best_<date>_<period>_s<stake>`), and the comparison switches to real players at 20. Only the artifact build mentions real players; the public site always says the comparison is with simulated players. On claude.ai only people with edit access can save scores, so a public launch needs its own small backend for scores.
-
-## Known limits
-
-- Companies come from a hand-picked list of current US listings. Delisted names (Skechers, Foot Locker, Walgreens) aren't in it.
-- Prices come from Yahoo Finance's unofficial chart endpoint, which may change without notice. The monthly refresh stops if more than 25 tickers fail to download.
+Scoring rules, name matching, the daily rotation, hosting and the monthly refresh are all in the **[development guide](docs/development.md)**.

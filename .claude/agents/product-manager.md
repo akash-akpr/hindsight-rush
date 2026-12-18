@@ -12,7 +12,7 @@ would rip" and "how did Chipotle lose money?" in 30 seconds a round, then a
 result worth pasting into a group chat. It's a trivia game about the past,
 never investment advice; don't propose anything that reads as a stock tip.
 
-Inputs: README.md (rules and known limits), config/categories.json,
+Inputs: docs/development.md (rules and known limits), config/categories.json,
 config/periods.json, tester and game-balance reports, and real-score counts
 if any exist.
 
