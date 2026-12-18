@@ -114,7 +114,7 @@ All five "Now" items from the 2026-12-17 review, in one PR.
 - **Measure:** unit tests run in CI, the play test still passes, and the
   page still rebuilds byte for byte apart from the planned changes.
 
-### Stop committing dist/; build it in CI from a price snapshot *(In review)*
+### Stop committing dist/; build it in CI from a price snapshot *(In review, PR #35)*
 
 - **Why:** a bad download can currently replace good data in a committed
   build. Building in CI from a saved snapshot makes deploys reproducible.
