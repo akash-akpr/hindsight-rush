@@ -19,8 +19,11 @@ Check:
   `/*__DATA__*/null` marker is still there exactly once; generated files
   (data/prompts.json, dist/index.html) were rebuilt, not hand-edited.
 - Page safety: text from data or input goes through esc(); no innerHTML with
-  raw input; no external scripts, trackers or network calls; nothing secret
-  committed (data/raw/ stays git-ignored).
+  raw input; no external scripts, trackers or third-party requests; nothing
+  secret committed (data/raw/ stays git-ignored). The one allowed call is
+  sendBeacon to same-origin `/api/event`, gated on the stockpilegame.app
+  host: check it sends no cookies, IDs or typed text, and that a failed
+  send can't break the game.
 - Honesty: the page never presents simulated players as real ones, never
   reads as investment advice, and "better than X%" says who X% is.
 - Scope: no unrelated changes, no new dependency the coordinator didn't approve,
