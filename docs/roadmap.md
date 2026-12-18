@@ -57,7 +57,7 @@ All five "Now" items from the 2026-12-17 review, in one PR.
 - **Measure:** adding a category leaves today and all already-scheduled
   days unchanged (a test checks this).
 
-### Name matching: exact match first, then "Did you mean…?" *(In review, PR #PRNUM)*
+### Name matching: exact match first, then "Did you mean…?" *(In review, PR #27)*
 
 - A guess that exactly names another company, alias, ticker or no-stock
   brand anywhere in the pool is a miss instead of a fuzzy hit, unless the
