@@ -60,6 +60,7 @@ input.bad{animation:shake .25s var(--out)}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .msg{min-height:26px;font-weight:700;font-size:15px;margin:8px 0 6px}
 .msg.info{font-weight:500;border-left:4px solid var(--fg);padding-left:10px}
+.msg .ask{min-height:0;padding:0 1px;font:inherit;font-weight:800;text-transform:none;letter-spacing:0;box-shadow:inset 0 -3px 0 var(--fg)}
 .rule{font-weight:500;font-size:16px;margin:8px 0 0;max-width:36em}
 .day{margin:0 0 12px;font-variant-numeric:tabular-nums}
 .lead{font:800 clamp(24px,6vw,32px)/1.05 var(--cond);text-transform:uppercase;margin:-10px 0 22px}
@@ -217,7 +218,7 @@ const GAME_URL='https://stockpilegame.app/';  // the share link; global so tests
 const START=10000,STAKE=2500,SECS=30;
 const PERIODS=DATA.periods.map(p=>[p.id,p.label,p.button]);
 const ROUNDS=5;
-let PER=DATA.periods[0].id,DAY='',SET=[],PROMPTS=[],KEYS=[],NOSTOCK=[],CROWD=[];
+let PER=DATA.periods[0].id,DAY='',SET=[],PROMPTS=[],KEYS=[],TICK=[],NOSTOCK=[],CROWD=[],ASK=null;
 const $=s=>document.getElementById(s);
 const fmt=v=>(v<0?'−':'')+'$'+Math.round(Math.abs(v)).toLocaleString('en-US');
 const sfmt=v=>(Math.round(v)===0?'':Math.round(v)>0?'+':'−')+'$'+Math.round(Math.abs(v)).toLocaleString('en-US');
@@ -284,15 +285,26 @@ function setPeriod(k){PER=k;const lab=PERIODS.find(x=>x[0]===k)[1],pd=DATA.perio
     gone:p.items.filter(it=>!it[3][k]).map(it=>[it[0],it[1],it[2],it[5]||'',it[6]||0]),
     no_stock:p.no_stock||[]}});
   PROMPTS.forEach(p=>{p.start=pd.start;p.end=pd.end});
-  KEYS=PROMPTS.map(p=>[...p.items,...p.gone].map(it=>[...keys(it)]));
+  KEYS=PROMPTS.map(p=>[...p.items,...p.gone].map(it=>[...keys(it)]));TICK=PROMPTS.map(p=>[...p.items,...p.gone].map(it=>it[0]));
   NOSTOCK=PROMPTS.map(p=>p.no_stock.map(norm));CROWD=sim()}
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
-// Matching is scoped to the current round: its companies (KEYS[S.i]) and its no-stock brands (NOSTOCK[S.i]).
-// Returns {i} for a company (i >= items.length means no prices this period), {ns} for a no-stock brand, or null.
-function match(raw){
-  const q=norm(raw);if(!q)return null;const K=KEYS[S.i],N=NOSTOCK[S.i];
+// Every name, alias and ticker in the whole pool and every no-stock brand, each with its owners (tickers; '' for a brand).
+let POOLK=null;const poolKeys=()=>POOLK||(POOLK=(()=>{const m=new Map(),add=(k,t)=>{if(k){if(!m.has(k))m.set(k,new Set());m.get(k).add(t)}};
+  RAW.forEach(p=>{p.items.forEach(it=>keys(it).forEach(k=>add(k,it[0])));(p.no_stock||[]).forEach(b=>add(norm(b),''))});return m})());
+// Matching is scoped to the current round: its companies (KEYS[S.i], tickers TICK[S.i]) and no-stock brands (NOSTOCK[S.i]).
+// Returns {i} for a company (i >= items.length means no prices this period), {i, ask:1} for a near miss to confirm
+// ("Did you mean…?"), {ns} for a no-stock brand, or null.
+// A guess that is exactly another company's or brand's name somewhere in the pool ("apple" is Apple, not Applebee's)
+// never counts as a near miss: it's a miss, unless the near match is that same company (same ticker).
+function match(raw,K=KEYS[S.i],N=NOSTOCK[S.i],T=TICK[S.i]){
+  const q=norm(raw);if(!q)return null;
   let i=K.findIndex(ks=>ks.includes(q));if(i>=0)return {i};
   let n=N.indexOf(q);if(n>=0)return {ns:n};
+  const own=poolKeys().get(q),r=near(q,K,N);
+  if(own)return r&&r.i!==undefined&&own.has(T[r.i])?{i:r.i}:null;
+  return r}
+// Everything short of an exact name: prefixes, extra words, short forms and typos.
+function near(q,K,N){
   const hits=q.length>=4?K.map((ks,j)=>ks.some(k=>k.startsWith(q))?j:-1).filter(j=>j>=0):[];if(hits.length===1)return {i:hits[0]};
   // A guess that adds words to a name ("diet coke", "coors light", "geico gecko"): the longest 4+ character
   // company or no-stock name it starts with, followed by a space.
@@ -301,7 +313,7 @@ function match(raw){
   N.forEach((k,j)=>{if(ok(k)){bl=k.length;bx={ns:j}}});if(bx)return bx;
   // Short forms of no-stock brands: a unique 4+ letter start ("kaiser") or 5+ letter last word(s) ("yankees").
   if(q.length>=4&&!hits.length){const nh=N.map((k,j)=>k.startsWith(q)||(q.length>=5&&k.endsWith(' '+q))?j:-1).filter(j=>j>=0);if(nh.length===1)return {ns:nh[0]}}
-  if(q.length>=5){const tol=q.length>=9?2:1;let best=-1,bd=9;K.forEach((ks,j)=>ks.forEach(k=>{if(k.length<4)return;const d=lev(q,k);if(d<bd){bd=d;best=j}}));if(bd<=tol)return {i:best};
+  if(q.length>=5){const tol=q.length>=9?2:1;let best=-1,bd=9;K.forEach((ks,j)=>ks.forEach(k=>{if(k.length<4)return;const d=lev(q,k);if(d<bd){bd=d;best=j}}));if(bd<=tol)return {i:best,ask:1};
     let nb=-1,nd=9;N.forEach((k,j)=>{if(k.length<4)return;const d=lev(q,k);if(d<nd){nd=d;nb=j}});if(nd<=tol)return {ns:nb}}
   return null}
 // Relisted tickers (it[4]) have price history that starts after the company was first public, so the first day says nothing.
@@ -363,7 +375,9 @@ function play(){
   timer=setInterval(()=>{left=Math.max(0,SECS-(performance.now()-t0)/1000);const lo=left<6;$('bar').style.transform=`scaleX(${left/SECS})`;$('secs').parentNode.className='secs'+(lo?' low':'');$('secs').textContent=Math.ceil(left);if(left<=0){clearInterval(timer);roundEnd()}},100);
 }
 function submit(){
-  const inp=$('q'),raw=inp.value;if(!raw.trim())return;
+  const inp=$('q'),raw=inp.value,ask=ASK;ASK=null;
+  // Enter on an empty box confirms a "Did you mean…?" from the last guess.
+  if(!raw.trim()){if(ask&&ask.r===S.i&&left>0)take(ask.i);return}
   const r=match(raw),m=$('msg'),P=PROMPTS[S.i];inp.value='';m.className='msg';
   const bad=t=>{sfx('miss');m.textContent=t;inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad')};
   const info=t=>{sfx('info');m.textContent=t;m.className='msg info'};
@@ -374,7 +388,15 @@ function submit(){
   const i=r.i;if(i>=P.items.length)return info(goneMsg(P.gone[i-P.items.length],P));
   const it=P.items[i];
   if(S.picks[S.i].includes(i))return bad(`You already have ${it[1]}`);
-  if(S.bank<=0)return;
+  if(r.ask){sfx('info');ASK={i,r:S.i};m.className='msg info';
+    m.innerHTML=`Did you mean <button type="button" class="ask">${esc(it[1])}</button>? Tap it or press Enter to count it.`;
+    const b=m.querySelector('.ask');b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{ASK=null;take(i);inp.focus()};return}
+  take(i);
+}
+// Score company i of this round.
+function take(i){
+  const m=$('msg'),it=PROMPTS[S.i].items[i];m.className='msg';
+  if(S.picks[S.i].includes(i)||S.bank<=0)return;
   const g=Math.max(pnl(it),-S.bank);S.picks[S.i].push(i);S.amt[S.i].push(g);S.at[S.i].push(+(SECS-left).toFixed(1));S.bank+=g;m.textContent='';
   // One trace at a time: a new guess jumps the one still playing to its end.
   document.querySelectorAll('#chips .tr').forEach(e=>e.classList.remove('tr'));clearTimeout(tickT);tickT=setTimeout(tick,CALM.matches?0:440);if(S.bank>0)sfx(g>=STAKE?'big':g>=0?'gain':'loss');
@@ -388,7 +410,7 @@ function broke(){
   $('msg').textContent="You're out of money. This run is over.";
   setTimeout(()=>{if(S.phase==='end'&&S.broke>=0)end()},1600);
 }
-function roundEnd(){
+function roundEnd(){ASK=null;
   const p=PROMPTS[S.i],mine=S.picks[S.i],g=roundTot(S.i);
   const last=S.i===PROMPTS.length-1;
   const board=p.items.map((it,i)=>[it,i,pnl(it)]).sort((a,b)=>b[2]-a[2]);
@@ -515,6 +537,12 @@ realScores=async()=>null;
 const realToday=today;today=()=>D.day||realToday();
 try{const q=new URLSearchParams(location.search).get('day');if(/^\d{4}-\d{2}-\d{2}$/.test(q||''))D.day=q}catch(e){}
 document.title='DEV · '+document.title;
+// Test hook for tests/play.cjs: run the real match() on any category (index into RAW), as if it were the
+// current round. Returns {t: ticker} for a company, {ns: brand} for a no-stock brand, {ask: ticker} for a
+// "Did you mean" near miss, or null.
+window.devMatch=(k,q)=>{const p=RAW[k],its=p.items,r=match(q,its.map(it=>[...keys(it)]),(p.no_stock||[]).map(norm),its.map(it=>it[0]));
+  return !r?null:r.ns!==undefined?{ns:p.no_stock[r.ns]}:r.ask?{ask:its[r.i][0]}:{t:its[r.i][0]}};
+window.devNorm=norm;
 
 const css=document.createElement('style');
 css.textContent=`#dev{position:fixed;right:12px;bottom:12px;z-index:99;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:#1d1f24;color:#e8e8e8;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;box-shadow:0 6px 24px rgba(0,0,0,.4);border:2px solid #ff3df5}
