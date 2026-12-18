@@ -96,6 +96,70 @@ All five "Now" items from the 2026-12-17 review, in one PR.
   buyouts), or leave such companies out of that period.
 - **Effort:** small. **Who:** market-data, builder.
 
+### Hosted price store and a daily, automated data pipeline *(Next; needs a policy decision)*
+
+- **Why:** the live game only changes when a person merges the monthly
+  refresh PR. Daily mode is the "Last 12 months" period, so between
+  refreshes it doesn't roll: players on the 20th see the 1st's window. A
+  daily update makes Daily true to its name and gives people a reason to
+  return. It also fixes how history is kept today: ~231 MB in git-ignored
+  `data/raw/` on whichever machine builds, so every CI run starts empty.
+- **Evidence:** user request, 2026-12-18. `monthly-refresh.yml` (14:00 UTC
+  on the 1st) re-downloads every ticker from scratch via
+  `scripts/fetch_prices.py` (Yahoo's unofficial chart endpoint), then
+  validates, builds, runs `tests/play.cjs` and the balance comparison, and
+  opens a PR. Its first scheduled run is 2027-01-01 and hasn't happened yet.
+  `build_data.py` turns the raw prices into `data/prompts.json` (1.3 MB,
+  committed), which is baked into the self-contained `dist/index.html`
+  (1.4 MB).
+- **Scope:**
+  1. **Price store.** Keep the price history in Cloudflare R2 (we already
+     run a Worker on stockpilegame.app). `fetch_prices.py` reads the stored
+     history, downloads only new trading days and appends. Gains: no full
+     re-download per run, less chance Yahoo blocks us, one source of truth,
+     and local dev can pull it instead of fetching 231 MB. Alternative: the
+     GitHub Actions cache (free, no new service, but entries expire and
+     can't be read from a laptop).
+  2. **Daily workflow.** A separate scheduled workflow every weekday after
+     the US close: incremental fetch, roll the 12-month period, validate,
+     `make`, `tests/play.cjs`, balance guard (including the shrink guard).
+     All green: publish with no human merge. Any failure: don't publish,
+     open a PR or alert a person. Keep `monthly-refresh.yml`, or fold it
+     in, for the January Vault roll.
+  3. **Page stays one self-contained HTML file**, rebuilt daily. Serving
+     `prompts.json` separately from our own domain is an option only if the
+     page grows a lot, because it breaks the one-file rule.
+- **Open decisions (user):**
+  - **Publishing policy.** Auto-publishing conflicts with CLAUDE.md ("never
+    push to main directly", "ask before republishing"). It needs an
+    explicit rule change. Suggested: a bot opens a data-only PR and
+    auto-merges it when checks pass, and the data-only limit is enforced (the
+    PR may touch only `data/prompts.json` and `dist/index.html`).
+  - R2 or the Actions cache.
+  - Whether the daily score and share text should show "prices through
+    <date>", so a score is tied to the data it was played on.
+  - Yahoo's endpoint is unofficial and can change or block us without
+    notice. Consider a fallback source, and make a failed fetch fail loud
+    rather than publish stale or partial data. See also "License and data
+    terms" below.
+  - Cost: R2's free tier (10 GB, no egress fees) should cover this; the
+    store is a few hundred MB.
+- **Risks:** a bad day of data going live unseen (hence the guards above and
+  no publish on any failure); a daily rebuild changes the Daily answers
+  mid-day for players who started before it (rebuild after the close, and
+  see "Freeze the daily schedule"); delisted tickers that download "ok"
+  with one data point (the validator must stay in the pipeline).
+- **Effort:** large. **Who:** builder (workflow, incremental fetch, R2
+  access), market-data (fetch and validate rules, fallback source), tester
+  (dry run on a branch), reviewer (secrets and permissions).
+- **Measure:** the live page's data date is never more than one trading day
+  old; the share of daily runs that publish with no human step; failed runs
+  alert within the hour; tester confirms a run that fails a guard publishes
+  nothing; game-balance reruns the spread check on a few daily snapshots.
+- **Related:** "Stop committing dist/; build it in CI from a price
+  snapshot" (this store is that snapshot), the monthly refresh, and "Usage
+  analytics" (same Cloudflare account and Worker).
+
 ## Then: structure, before more features
 
 ### Split the game file into modules, with unit tests
@@ -121,6 +185,7 @@ All five "Now" items from the 2026-12-17 review, in one PR.
 - **Scope:** keep a dated price snapshot (a release asset or a cached
   artifact). Build `dist/index.html` in the deploy job, and stop tracking
   it in git. The monthly refresh updates the snapshot through a PR.
+  If the hosted price store above is built, it is the snapshot.
 - **Effort:** medium. **Who:** builder, market-data.
 - **Depends on:** the build guard and CI items above.
 
@@ -235,6 +300,8 @@ All five "Now" items from the 2026-12-17 review, in one PR.
 
 - **Why:** the repo has no license, and Yahoo's terms on redistributing its
   price data haven't been checked. The page ships returns derived from it.
+  Storing the full history in our own bucket (see the daily pipeline item)
+  makes this check more pressing.
 - **Scope:** pick a license for the code. Check whether shipping returns
   (not raw prices) is allowed, and note the answer in docs/development.md.
 - **Effort:** small (mostly reading). **Who:** product-manager.
@@ -244,13 +311,16 @@ All five "Now" items from the 2026-12-17 review, in one PR.
 - `make prices` never refreshes existing files unless `--force` is passed.
   The monthly refresh is fine (CI starts with an empty `data/raw/`), but
   local refreshes go stale. Add a `make prices-refresh` target or refresh
-  files older than the newest period.
+  files older than the newest period. (The incremental fetch in the daily
+  pipeline item would cover this.)
 
 ## Not doing
 
-- React or another framework, a database for prices, or more agents. The
-  agent setup already has more process than the code has automated checks.
-  Once CI runs on every PR, look at slimming the merge gates.
+- React or another framework, a database for prices (a plain file store
+  such as R2, per the daily pipeline item, is not a database), or more
+  agents. The agent setup already has more process than the code has
+  automated checks. Once CI runs on every PR, look at slimming the merge
+  gates.
 
 ## Done
 
