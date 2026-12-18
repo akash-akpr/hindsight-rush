@@ -44,6 +44,12 @@ Ask the user before republishing the live game or changing scoring rules.
   already checked locally before the PR). Each posts a verdict comment, and
   its check fails on FAIL / CHANGES. It needs the repo secret
   CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY.
+- When you open a PR, add the `run-agents` label (`gh pr create --label
+  run-agents`) unless there's a reason not to, and say which in the PR body:
+  you already ran tester, reviewer (and designer, if players see it) locally
+  and got PASS / APPROVE, or it's a small change that only needs tester PASS
+  (copy, one-line CSS, an alias, docs, agent instructions). The label costs
+  API usage, so don't spend it twice.
 - `.github/workflows/pages.yml` publishes dist/index.html to GitHub Pages on merge;
   `.github/workflows/monthly-refresh.yml` opens a price-refresh PR on the 1st of each
   month (see docs/development.md "Hosting and monthly refresh"). Merging either kind of PR that
